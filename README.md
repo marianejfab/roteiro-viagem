@@ -2,7 +2,29 @@
 
 Um site simples para planejar passeios. Você escolhe as cidades e quantos dias fica em cada uma. O site escolhe os melhores passeios de cada dia, coloca na ordem em que você anda menos e mostra o caminho num mapa colorido.
 
-Tudo fica num arquivo só: **`index.html`**. Não precisa instalar nada.
+O site principal é o **`index.html`**. Não precisa instalar nada.
+
+**Site no ar:** https://marianejfab.github.io/roteiro-viagem/
+
+### Instalar como app (PWA)
+
+O site também funciona como **app instalável** (PWA, *Progressive Web App*): ganha ícone próprio e abre em tela cheia, sem a barra do navegador.
+
+- **No computador (Chrome ou Edge):** abra o link e clique no botão branco **Instalar como app**, no topo. Também dá pelo ícone de instalar na barra de endereço.
+- **No Android (Chrome):** abra o link, toque no menu ⋮ e depois em **Instalar app** (ou **Adicionar à tela inicial**).
+- **No iPhone (Safari):** toque em **Compartilhar** e depois em **Adicionar à Tela de Início**.
+
+O app precisa de internet para buscar passeios, mapas e rotas. Sem internet, ele abre e mostra o último roteiro, mas o mapa pode não carregar.
+
+### Arquivos do projeto
+
+| Arquivo | Para que serve |
+|---|---|
+| `index.html` | O site inteiro: a tela, o visual e o funcionamento. |
+| `manifest.webmanifest` | A "ficha" do app: nome, cores e ícones. É o que permite instalar. |
+| `sw.js` | O *service worker*: um ajudante que guarda a parte fixa do app para abrir rápido. |
+| `icons/` | Os ícones do app, em vários tamanhos. |
+| `README.md` | Este guia. |
 
 ---
 
