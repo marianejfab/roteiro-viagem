@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="t">
+  <title id="t">Meu Roteiro: trilha com as paradas 1, 2 e 3</title>
+  <rect width="512" height="512" fill="#0f4c5c"/>
+  <!-- trilha -->
+  <path d="M14 452 C36 410 60 384 90 360 C176 300 270 392 360 380 C410 372 404 220 420 124 C440 90 468 66 504 50"
+        fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" opacity=".9"/>
+  <!-- nome -->
+  <g font-family="Outfit, Poppins, Arial Black, sans-serif" font-weight="800" font-size="112" fill="#ffffff">
+    <text x="18" y="140" textLength="214" lengthAdjust="spacingAndGlyphs">meu</text>
+    <text x="18" y="244" textLength="352" lengthAdjust="spacingAndGlyphs">roteiro</text>
+  </g>
+  <!-- paradas -->
+  <g font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="106" text-anchor="middle" fill="#ffffff">
+    <circle cx="90" cy="360" r="62" fill="#d9480f" stroke="#ffffff" stroke-width="12"/>
+    <text x="90" y="398">1</text>
+    <circle cx="360" cy="380" r="62" fill="#1d4ed8" stroke="#ffffff" stroke-width="12"/>
+    <text x="360" y="418">2</text>
+    <circle cx="420" cy="124" r="62" fill="#047857" stroke="#ffffff" stroke-width="12"/>
+    <text x="420" y="162">3</text>
+  </g>
+</svg>

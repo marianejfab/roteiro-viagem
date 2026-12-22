@@ -1,11 +1,12 @@
-// Service worker do Roteiro de viagem.
+// Service worker do Meu Roteiro.
 // Guarda a "casca" do app para ele abrir rápido e até sem internet.
 // Mapas, passeios e rotas continuam vindo da internet (não são guardados).
-const CACHE = 'roteiro-v1';
+const CACHE = 'meu-roteiro-v3';
 const SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
+  './logo.png',
   './icons/icon-192.png',
   './icons/icon-512.png',
   'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css',

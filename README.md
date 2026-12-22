@@ -1,6 +1,6 @@
-# Roteiro de viagem
+# MEU ROTEIRO
 
-Um site simples para planejar passeios. Você escolhe as cidades e quantos dias fica em cada uma. O site escolhe os melhores passeios de cada dia, coloca na ordem em que você anda menos e mostra o caminho num mapa colorido.
+**Meu Roteiro** é um site (e app) simples para planejar passeios. Você escolhe as cidades e quantos dias fica em cada uma. O site escolhe os melhores passeios de cada dia, coloca na ordem em que você anda menos e mostra o caminho num mapa colorido.
 
 O site principal é o **`index.html`**. Não precisa instalar nada.
 
@@ -23,14 +23,16 @@ O app precisa de internet para buscar passeios, mapas e rotas. Sem internet, ele
 | `index.html` | O site inteiro: a tela, o visual e o funcionamento. |
 | `manifest.webmanifest` | A "ficha" do app: nome, cores e ícones. É o que permite instalar. |
 | `sw.js` | O *service worker*: um ajudante que guarda a parte fixa do app para abrir rápido. |
-| `icons/` | Os ícones do app, em vários tamanhos. |
+| `logo.png` | O logo do app em alta qualidade. |
+| `logo.svg` | O desenho original do logo, que pode ser editado. |
+| `icons/` | Os ícones do app, em vários tamanhos, feitos a partir do logo. |
 | `README.md` | Este guia. |
 
 ---
 
 ## Parte 1 — Como usar o site
 
-1. Em **Cidade 1**, escreva o nome da cidade com o país, por exemplo `Lisboa, Portugal`.
+1. Em **Cidade 1**, comece a digitar o nome da cidade. A partir da 2ª letra aparece uma lista com cidade, estado e país: clique na certa (ou use as setas ↑ ↓ e Enter).
 2. Use os botões **−** e **+** para escolher quantos dias vai ficar.
 3. Se vai a mais de uma cidade, clique em **+ Adicionar cidade**.
 4. Se quiser, escolha a data do primeiro dia e a hora em que sai para passear.

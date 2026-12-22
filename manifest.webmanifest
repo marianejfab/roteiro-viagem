@@ -1,6 +1,6 @@
 {
-  "name": "Roteiro de viagem",
-  "short_name": "Roteiro",
+  "name": "Meu Roteiro",
+  "short_name": "Meu Roteiro",
   "description": "Escolha cidades e dias e receba os melhores passeios de cada dia, na melhor ordem, com mapa.",
   "lang": "pt-BR",
   "start_url": "./",
