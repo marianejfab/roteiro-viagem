@@ -1,7 +1,7 @@
 // Service worker do Meu Roteiro.
 // Guarda a "casca" do app para ele abrir rápido e até sem internet.
 // Mapas, passeios e rotas continuam vindo da internet (não são guardados).
-const CACHE = 'meu-roteiro-v3';
+const CACHE = 'meu-roteiro-v4';
 const SHELL = [
   './',
   './index.html',

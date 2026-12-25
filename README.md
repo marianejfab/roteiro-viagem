@@ -32,17 +32,22 @@ O app precisa de internet para buscar passeios, mapas e rotas. Sem internet, ele
 
 ## Parte 1 — Como usar o site
 
+**Rastrear voos:** na aba Rastrear voos dá para colocar vários aeroportos de saída e de chegada (a lista aparece a partir de 2 letras), escolher datas exatas ou **datas flexíveis** (um período para sair e quantos dias quer viajar) e ver o gráfico de preços. Ainda é uma prévia: os preços são de exemplo e o rastreio automático vai funcionar quando o app tiver um servidor.
+
+**Cores claras ou escuras:** no cantinho de cima, à direita, há um botão redondo com uma lua 🌙 (muda para o tema escuro) ou um sol ☀️ (muda para o tema claro). O app lembra a sua escolha. Se você nunca tocar nele, o app segue a cor do seu celular ou computador.
+
 1. Em **Cidade 1**, comece a digitar o nome da cidade. A partir da 2ª letra aparece uma lista com cidade, estado e país: clique na certa (ou use as setas ↑ ↓ e Enter).
 2. Use os botões **−** e **+** para escolher quantos dias vai ficar.
 3. Se vai a mais de uma cidade, clique em **+ Adicionar cidade**.
 4. Se quiser, escolha a data do primeiro dia e a hora em que sai para passear.
 5. Escolha:
    - como vai se deslocar: **A pé**, **Metrô** e/ou **De carro**. Pode marcar mais de um. Em cada trecho o app usa o melhor dos marcados: a pé quando é perto (até uns 12 minutos), senão o mais rápido. "Metrô" também usa trem e bonde, se a cidade tiver, com horários reais de um dia útil;
-   - o **ritmo**: Tranquilo (3 passeios por dia), Normal (4) ou Intenso (6);
-   - o **tipo de passeio**: Só gratuitos, Só pagos ou Misturados.
+   - o **número de passeios por dia**: Tranquilo (3), Normal (4) ou Intenso (6);
+   - o **tipo de passeio**: Gratuitos, Pagos ou Misturados.
 6. Clique em **Montar roteiro** e espere de 20 a 40 segundos.
 
-Cada dia aparece num cartão com cor própria, mapa, horário de cada parada e tempo de caminhada entre elas. Em cada parada você pode:
+Os dias aparecem em **cartões lado a lado (carrossel)**, um de cada vez. Para passar de um dia para outro, use as setinhas brancas dos lados, os botões **Dia 1, Dia 2…** ou arraste para o lado com o dedo. Cada cartão tem cor própria, mapa, horário de cada parada e tempo de caminhada entre elas. Em cada parada você pode:
+
 
 | Botão | O que faz |
 |---|---|
@@ -51,20 +56,35 @@ Cada dia aparece num cartão com cor própria, mapa, horário de cada parada e t
 | Remover | Tira a parada do dia |
 | Mover para… | Leva a parada para outro dia |
 | + Adicionar parada | Mostra sugestões e deixa buscar pelo nome (ex.: um restaurante famoso) |
-| Melhor ordem | Reorganiza o dia para você andar menos |
 | Abrir no Google Maps | Abre o caminho do dia no celular, com navegação |
 
 Entre uma parada e outra aparece como ir: por exemplo, *"de metrô · 25 min · metrô linha Azul até Restauradores"*, com o tempo das outras opções logo abaixo. No mapa, a linha contínua é a pé ou de carro, e a **tracejada** é metrô.
 
 ### Colocar um lugar que você quer muito ir
 
-Com o roteiro pronto, use a caixa **"Quer ir a algum lugar que não está no roteiro?"**, que fica logo acima dos dias:
+Com o roteiro pronto, use a caixa **"Quer ir a algum lugar que não está no roteiro?"**, que fica logo abaixo dos dias:
+
 
 1. Escreva o nome do lugar (um restaurante, uma loja, um museu ou um endereço) e clique em **Procurar**.
 2. O app mostra o que encontrou e **sugere o melhor dia**: aquele em que o lugar fica mais perto das outras paradas. Se preferir outro dia, é só escolher na lista.
 3. Clique em **Colocar no roteiro**. O lugar entra no ponto do caminho que menos desvia, a rota é recalculada e o **mapa é atualizado na hora**.
 
-O roteiro fica guardado no navegador do computador. Se fechar e abrir de novo, ele continua lá.
+O roteiro que está na tela fica guardado no navegador. Se fechar e abrir de novo, ele continua lá.
+
+### Salvar roteiros (Meus roteiros)
+
+Você escolhe se quer guardar um roteiro ou não:
+
+1. Com o roteiro pronto, clique no botão verde **Salvar roteiro**.
+2. Escreva o nome que quiser, por exemplo *"Férias em Portugal"*, e clique em **Salvar**. Se deixar em branco, o app usa um nome sugerido, como *"Lisboa e Porto · 3 dias"*.
+3. Para ver os roteiros guardados, clique em **Meus roteiros**, lá no alto da página. O número laranja mostra quantos estão salvos.
+4. Em cada roteiro salvo:
+   - **Abrir** mostra o roteiro de novo, com os mapas. Se mudar alguma coisa, clique em **Salvar alterações**.
+   - O **lápis ✏️** ao lado do nome deixa trocar o nome do roteiro.
+   - **Apagar** tira o roteiro da lista. O app pergunta antes, porque não dá para desfazer.
+
+Montar um roteiro novo não apaga os que estão salvos. Eles ficam guardados **neste aparelho e neste navegador**: o que você salva no computador não aparece no celular.
+
 
 **Importante:** os preços dos passeios pagos são **estimativas**, em reais, por adulto. Confira preço e horário no site oficial antes de ir.
 

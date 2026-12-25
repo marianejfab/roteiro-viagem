@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="t">
   <title id="t">Meu Roteiro: trilha com as paradas 1, 2 e 3</title>
-  <rect width="512" height="512" fill="#0f4c5c"/>
+  <rect width="512" height="512" fill="#0a1f44"/>
   <!-- trilha -->
-  <path d="M14 452 C36 410 60 384 90 360 C176 300 270 392 360 380 C410 372 404 220 420 124 C440 90 468 66 504 50"
+  <path d="M-18 518 L14 452 C36 410 60 384 90 360 C176 300 270 392 360 380 C410 372 404 220 420 124 C440 90 468 66 504 50 L530 38"
         fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" opacity=".9"/>
   <!-- nome -->
   <g font-family="Outfit, Poppins, Arial Black, sans-serif" font-weight="800" font-size="112" fill="#ffffff">
