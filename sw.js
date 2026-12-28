@@ -1,7 +1,7 @@
-// Service worker do Meu Roteiro.
+// Service worker do Slow Jet.
 // Guarda a "casca" do app para ele abrir rápido e até sem internet.
 // Mapas, passeios e rotas continuam vindo da internet (não são guardados).
-const CACHE = 'meu-roteiro-v4';
+const CACHE = 'meu-roteiro-v6';
 const SHELL = [
   './',
   './index.html',

@@ -1,6 +1,6 @@
-# MEU ROTEIRO
+# SLOW JET
 
-**Meu Roteiro** é um site (e app) simples para planejar passeios. Você escolhe as cidades e quantos dias fica em cada uma. O site escolhe os melhores passeios de cada dia, coloca na ordem em que você anda menos e mostra o caminho num mapa colorido.
+**Slow Jet** é um site (e app) simples para planejar passeios. Você escolhe as cidades e quantos dias fica em cada uma. O site escolhe os melhores passeios de cada dia, coloca na ordem em que você anda menos e mostra o caminho num mapa colorido.
 
 O site principal é o **`index.html`**. Não precisa instalar nada.
 
