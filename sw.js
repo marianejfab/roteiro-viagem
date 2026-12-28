@@ -1,7 +1,7 @@
 // Service worker do SLOWJET.
 // Guarda a "casca" do app para ele abrir rápido e até sem internet.
 // Mapas, passeios e rotas continuam vindo da internet (não são guardados).
-const CACHE = 'meu-roteiro-v9';
+const CACHE = 'meu-roteiro-v10';
 const SHELL = [
   './',
   './index.html',
@@ -32,7 +32,7 @@ self.addEventListener('fetch', e => {
   // A página em si: tenta a internet primeiro (para pegar a versão nova), senão usa a guardada.
   if (req.mode === 'navigate') {
     e.respondWith(
-      fetch(req).then(r => { const copy = r.clone(); caches.open(CACHE).then(c => c.put('./index.html', copy)); return r; })
+      fetch(req).then(r => { if (r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put('./index.html', copy)); } return r; })
         .catch(() => caches.match('./index.html'))
     );
     return;

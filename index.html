@@ -2,10 +2,12 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com 'sha256-VaAwUHXzvL+DXe8zj3eSAzqP978gtmzsxy8eiZOFlr8=' 'sha256-hAMePNbORk78vpaN7/GIpkjStTbAoiCB98xHE0EVFUg='; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.wikipedia.org https://*.wikimedia.org https://www.wikidata.org https://query.wikidata.org https://*.openstreetmap.org https://*.openstreetmap.de https://photon.komoot.io https://overpass-api.de https://overpass.private.coffee https://maps.mail.ru https://router.project-osrm.org https://api.transitous.org https://server.arcgisonline.com https://*.arcgisonline.com https://cdnjs.cloudflare.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SLOWJET</title>
 <meta name="description" content="Escolha a cidade e o app monta o roteiro de cada dia, com mapa, caminho e lugares perto.">
 <meta name="theme-color" content="#111214">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <script>try{const t=localStorage.getItem("mr-tema"),l=t==="light"||(t==="auto"&&matchMedia("(prefers-color-scheme: light)").matches);document.documentElement.dataset.theme=l?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -14,7 +16,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha512-h9FcoyWjHcOcmEVkxOfTLnmZFWIH0iZhZT1H2TbOq55xssQGEJHEaIm+PgoUaZbRvQTNTluNOEfb1ZRy6D3BOw==" crossorigin="anonymous" referrerpolicy="no-referrer">
 <style>
 /* Cores: grafite, branco e azul */
 :root{color-scheme:dark;--hi:#fff;--hiink:#111214;--navbg:rgba(27,29,33,.92);--bg:#111214;--card:#1b1d21;--card2:#24272c;--line:#30343a;--ink:#f5f6f7;--mute:#9ba1a9;--blue:#3b82f6;--blue2:#1d4ed8;--blue3:#93b4ff;--ok:#7fdca8;--warn:#ffc48f;--r:24px}
@@ -1165,7 +1167,7 @@ body:is([data-view=entrar],[data-view=privacidade],[data-view=termos],[data-view
       <li><b>Cumprir a lei</b>, como guardar registros de acesso pelo prazo exigido pelo Marco Civil da Internet (art. 7º, II).</li>
     </ul>
     <h2>4. Serviços de terceiros</h2>
-    <p>Para mostrar mapas, lugares, fotos e caminhos, o seu navegador busca informações diretamente em serviços abertos: OpenStreetMap (mapas, Nominatim, Overpass e OSRM), Esri (mapa reserva), Wikipédia e Wikidata, Transitous (transporte público) e cdnjs (partes do código do app). Esses serviços recebem o seu endereço de internet (IP) e o que foi buscado, como o nome de uma cidade, e seguem as suas próprias políticas de privacidade.</p>
+    <p>Para mostrar mapas, lugares, fotos e caminhos, o seu navegador busca informações diretamente em serviços abertos: OpenStreetMap (mapas, Nominatim, Overpass e OSRM), Esri (mapa reserva), Wikipédia e Wikidata, Transitous (transporte público), cdnjs (partes do código do app) e Google Fonts (as letras do app). Esses serviços recebem o seu endereço de internet (IP) e o que foi buscado, como o nome de uma cidade, e seguem as suas próprias políticas de privacidade.</p>
     <p>Quando houver conta, também usaremos um serviço de servidor e banco de dados (Supabase) e um serviço de envio de e-mails (como o Resend). Eles só tratam os dados para prestar esse serviço ao SLOWJET.</p>
     <p>Nós <b>não vendemos</b> nem alugamos os seus dados.</p>
     <h2>5. Dados fora do Brasil</h2>
@@ -1282,7 +1284,7 @@ body:is([data-view=entrar],[data-view=privacidade],[data-view=termos],[data-view
   <a href="#config"><svg viewBox="0 0 24 24" class="ico"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Perfil</a>
 </nav>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
 {
 // ---------- idiomas (português, inglês e espanhol) ----------
@@ -1614,7 +1616,7 @@ async function geocode(q){
   try{
     const p=await fetchJSON(`https://photon.komoot.io/api/?limit=1&q=${encodeURIComponent(q)}`);
     const f=p.features?.[0];if(!f)return null;
-    return{lat:f.geometry.coordinates[1],lon:f.geometry.coordinates[0],cc:(f.properties.countrycode||'').toUpperCase(),label:[f.properties.name,f.properties.country].filter(Boolean).join(', ')};
+    return{lat:+f.geometry.coordinates[1],lon:+f.geometry.coordinates[0],cc:(f.properties.countrycode||'').toUpperCase(),label:[f.properties.name,f.properties.country].filter(Boolean).join(', ')};
   }catch(e){return null}
 }
 async function overpass(q){
@@ -1882,7 +1884,7 @@ async function citySuggest(q){
     let all=(j.features||[]).map((f,k)=>{
       const p=f.properties,cc=(p.countrycode||'').toUpperCase(),country=regionPt(cc)||p.country||'';
       const pr=PLACE_RANK[p.osm_value]??2;
-      return{k,name:p.name,state:p.state&&p.state!==p.name?p.state:'',country,cc,lat:f.geometry.coordinates[1],lon:f.geometry.coordinates[0],small:pr>=4,
+      return{k,name:p.name,state:p.state&&p.state!==p.name?p.state:'',country,cc,lat:+f.geometry.coordinates[1],lon:+f.geometry.coordinates[0],small:pr>=4,
         // nome que começa com o que foi digitado, cidade grande, e um empurrãozinho para Brasil e Portugal
         rank:(norm(p.name||'').startsWith(qn)?0:10)+pr+(cc==='BR'?-0.6:cc==='PT'?-0.3:0)+k*0.02};
     }).filter(x=>{if(!x.name)return false;const id=x.name+'|'+x.state+'|'+x.cc;if(seen.has(id))return false;seen.add(id);return true});
@@ -2044,7 +2046,9 @@ const lon2x=(lon,z)=>(lon+180)/360*2**z;
 const lat2y=(lat,z)=>{const r=lat*Math.PI/180;return(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*2**z};
 const tileUrl=(z,x,y)=>`https://tile.openstreetmap.org/${z}/${x}/${y}.png`;
 const tileAlt=(z,x,y)=>`https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/${z}/${y}/${x}`;
-const tileImg=(z,x,y,style)=>`<img alt="" src="${tileUrl(z,x,y)}" onerror="this.onerror=null;this.src='${tileAlt(z,x,y)}'" style="${style}" loading="lazy" draggable="false">`;
+const tileImg=(z,x,y,style)=>`<img alt="" src="${tileUrl(z,x,y)}" data-alt="${tileAlt(z,x,y)}" style="${style}" loading="lazy" draggable="false">`;
+// mapa reserva sem código dentro do HTML (exigido pela trava de segurança)
+addEventListener('error',e=>{const i=e.target;if(i&&i.tagName==='IMG'&&i.dataset.alt){const a=i.dataset.alt;delete i.dataset.alt;i.src=a}},true);
 
 // ---------- fotos (Wikipédia) ----------
 let PH={};try{PH=JSON.parse(localStorage.getItem('mr-fotos2'))||{}}catch(e){}
@@ -2061,7 +2065,8 @@ function wikiPhoto(t,lang='pt'){
     return u;
   }).catch(()=>''));
 }
-function setBg(el,u){if(!el||!u)return;const i=new Image();i.onload=()=>{el.style.backgroundImage=`url("${u}")`;el.classList.add('has-ph')};i.src=u}
+const cssUrl=u=>/^(https:|data:image\/)/.test(u=String(u||''))?u.replace(/["\\\n\r]/g,encodeURIComponent):'';
+function setBg(el,u){u=cssUrl(u);if(!el||!u)return;const i=new Image();i.onload=()=>{el.style.backgroundImage=`url("${u}")`;el.classList.add('has-ph')};i.src=u}
 // foto de uma cidade: tenta "Santiago", depois "Santiago (Chile)", a Wikipédia em inglês e, por fim, a foto de um dos passeios
 async function cityPhoto(c,pois){
   const s=cityShort(c),cc=c?.cc||c?.geo?.cc,cn=cc?regionPt(cc):'';
@@ -2165,7 +2170,7 @@ function putProf(p){try{localStorage.setItem(PKEY,JSON.stringify(p));return true
 const initials=n=>String(n||'').trim().split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'🙂';
 function paintAv(el,p){
   if(!el)return;
-  if(p.photo){el.style.backgroundImage=`url("${p.photo}")`;el.textContent='';el.classList.add('has-ph')}
+  if(p.photo&&cssUrl(p.photo)){el.style.backgroundImage=`url("${cssUrl(p.photo)}")`;el.textContent='';el.classList.add('has-ph')}
   else{el.style.backgroundImage='';el.classList.remove('has-ph');el.textContent=initials(p.name)}
 }
 function homeExtras(all){
@@ -2446,7 +2451,7 @@ function renderSetup(){
   $('#cities').innerHTML=cs.map((c,i)=>`<li><span class="avatar" aria-hidden="true">🏙️</span>
     <span class="nm">${esc(cityShort(c))}<small>${esc(String(c.name).split(',').slice(1).join(',').trim())}</small></span>
     ${cs.length>1?`<button type="button" class="rm" data-act="crem" data-i="${i}" aria-label="Tirar ${esc(cityShort(c))} da viagem">×</button>`:'<span></span>'}
-    <span class="stepper" role="group" aria-label="Dias em ${esc(cityShort(c))}"><button type="button" data-act="dminus" data-i="${i}" aria-label="Um dia a menos em ${esc(cityShort(c))}">−</button><output aria-live="polite">${c.days} ${c.days>1?'dias':'dia'}</output><button type="button" data-act="dplus" data-i="${i}" aria-label="Um dia a mais em ${esc(cityShort(c))}">+</button></span></li>`).join('');
+    <span class="stepper" role="group" aria-label="Dias em ${esc(cityShort(c))}"><button type="button" data-act="dminus" data-i="${i}" aria-label="Um dia a menos em ${esc(cityShort(c))}">−</button><output aria-live="polite">${+c.days||1} ${c.days>1?'dias':'dia'}</output><button type="button" data-act="dplus" data-i="${i}" aria-label="Um dia a mais em ${esc(cityShort(c))}">+</button></span></li>`).join('');
   cs.forEach((c,i)=>cityPhoto(c).then(u=>setBg($$('#cities .avatar')[i],u)));
   $('#start-date').value=S.set.date||'';
   for(const k of['pace','filter'])for(const r of document.getElementsByName(k))r.checked=r.value===String(S.set[k]);
@@ -2732,7 +2737,7 @@ function pdfHTML(opt){
   </div>`;
 }
 let h2pP=null;
-function loadH2P(){return h2pP||(h2pP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';s.onload=()=>window.html2pdf?ok(window.html2pdf):no(new Error('h2p'));s.onerror=()=>{h2pP=null;s.remove();no(new Error('h2p'))};document.head.appendChild(s)}))}
+function loadH2P(){return h2pP||(h2pP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';s.integrity='sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg==';s.crossOrigin='anonymous';s.referrerPolicy='no-referrer';s.onload=()=>window.html2pdf?ok(window.html2pdf):no(new Error('h2p'));s.onerror=()=>{h2pP=null;s.remove();no(new Error('h2p'))};document.head.appendChild(s)}))}
 async function pdfBuild(opt,step){
   const pal=palOf(opt.cor);
   const h2pJob=loadH2P();
@@ -3330,7 +3335,7 @@ $('#savebox').addEventListener('submit',e=>{
         <div class="tnow"><b>${fmt(now)}</b><span class="${down?'tdown':'tup'}">${down?'↓':'↑'} ${pc}%</span><small>em 7 dias</small></div></div>
         ${spark(vs,down?'#14895a':'#e2531c')}
         <p class="tchips">${t.email?`<span>✉️ ${esc(t.email)}</span>`:''}${t.push?'<span>🔔 Notificação no celular</span>':''}<span>🎯 ${t.target?`Abaixo de ${fmt(t.target)}`:'Sempre que cair'}</span></p>
-        <div class="tacts"><button type="button" class="btn line sm" data-act="tr-edit" data-id="${t.id}">Editar aviso</button>${t.email?`<button type="button" class="btn line sm" data-act="tr-mail" data-id="${t.id}">Ver exemplo do e-mail</button>`:''}<button type="button" class="btn line sm tstop" data-act="tr-stop" data-id="${t.id}">Parar de rastrear</button></div></li>`}).join('');
+        <div class="tacts"><button type="button" class="btn line sm" data-act="tr-edit" data-id="${t.id}">Editar aviso</button><button type="button" class="btn line sm tstop" data-act="tr-stop" data-id="${t.id}">Parar de rastrear</button></div></li>`}).join('');
   }
   function markCards(){
     if(!lastFl)return;const keys=new Set(getTr().map(t=>trKey(t.o,t.d,t.label)));
