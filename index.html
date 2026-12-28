@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Slow Jet</title>
+<title>SLOWJET</title>
 <meta name="description" content="Escolha a cidade e o app monta o roteiro de cada dia, com mapa, caminho e lugares perto.">
 <meta name="theme-color" content="#111214">
 <script>try{const t=localStorage.getItem("mr-tema"),l=t==="light"||(t==="auto"&&matchMedia("(prefers-color-scheme: light)").matches);document.documentElement.dataset.theme=l?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
@@ -167,7 +167,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
 .chips input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .field label{display:block;font-weight:600;font-size:14px;color:var(--mute);margin-bottom:6px}
-input[type=date],input[type=time],input[type=text],input[type=search],select{width:100%;min-height:50px;border-radius:14px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);font:inherit;font-size:16px;padding:10px 12px}
+input[type=date],input[type=time],input[type=text],input[type=search],input[type=email],input[type=password],input[type=number],select{width:100%;min-height:50px;border-radius:14px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);font:inherit;font-size:16px;padding:10px 12px}
 input:focus,select:focus{border-color:var(--blue);outline:none}
 .loading{text-align:center;padding:40px 10px}
 .loading h2{font-size:24px;margin-top:22px}
@@ -762,6 +762,132 @@ input:focus,select:focus,textarea:focus{border-color:rgba(127,140,160,.55);box-s
 .pfoot b{font-family:var(--serif);font-size:16px;letter-spacing:0;text-transform:none;color:var(--pb)}
 /* fotos de Meus roteiros mais baixas */
 .trip .ph{aspect-ratio:21/9}
+/* ===== voos rastreados e janela de aviso (prévia) ===== */
+.trkpanel{margin-bottom:16px}
+.trkpanel h2{margin:0 0 4px}
+.tlist{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}
+.tcard{border:1px solid var(--line);border-radius:18px;padding:14px 16px;background:var(--card2) linear-gradient(160deg,var(--gl1),transparent 55%);box-shadow:inset 0 1px 0 var(--glrim)}
+.thd{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.tinfo{min-width:0}
+.tinfo h3{margin:0;font-size:19px}
+.tinfo p{margin:2px 0 0;color:var(--mute);font-size:13.5px}
+.tnow{text-align:right;flex:none;display:flex;flex-direction:column;align-items:flex-end}
+.tnow b{font-size:20px}
+.tnow span{font-weight:700;font-size:13.5px;margin-top:2px}
+.tnow small{color:var(--mute);font-size:11.5px}
+.tdown{color:var(--tt-gtx)}.tup{color:var(--tt-otx)}
+.tspark{display:block;width:100%;height:44px;margin:10px 0 8px}
+.tchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.tchips span{font-size:12.5px;padding:4px 10px;border-radius:99px;background:rgba(127,140,160,.14);color:var(--ink);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tacts{display:flex;flex-wrap:wrap;gap:8px}
+.tacts .tstop{color:var(--tt-otx)}
+#fl-trk-msg:empty{display:none}
+#fl-trk-msg{margin:-6px 0 14px}
+.flights .savebtn.on{border-color:rgba(var(--tt-green),.6);color:var(--tt-gtx);background:rgba(var(--tt-green),.12)}
+.alform .lbl{margin:6px 0 10px;font-weight:700}
+.alopt{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1.5px solid var(--line);border-radius:16px;margin-bottom:10px;cursor:pointer;position:relative}
+.alopt input{position:absolute;opacity:0;pointer-events:none}
+.alic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:rgba(127,140,160,.14);flex:none}
+.altx{flex:1;min-width:0}.altx b{display:block;font-size:15.5px}.altx small{display:block;color:var(--mute);font-size:13px}
+.alck{width:22px;height:22px;border-radius:7px;border:2px solid var(--line);flex:none;position:relative}
+.alopt:has(input:checked){border-color:#3b82f6;background:rgba(59,130,246,.08)}
+.alopt input:checked~.alck{background:#3b82f6;border-color:#3b82f6}
+.alopt input:checked~.alck::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.alopt:has(input:focus-visible){outline:3px solid #3b82f6;outline-offset:2px}
+.alemail{margin:-2px 0 12px}
+.alform .field label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.alform .field input{width:100%}
+.alform .field input[aria-invalid=true]{border-color:#e2531c}
+.almoney input{flex:1}
+#al-ch-e:empty{display:none}
+.alseg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.alseg label{cursor:pointer}
+.alseg input{position:absolute;opacity:0;pointer-events:none}
+.alseg span{display:block;text-align:center;padding:11px 8px;border:1.5px solid var(--line);border-radius:14px;font-weight:600;font-size:14.5px}
+.alseg input:checked+span{border-color:#3b82f6;background:rgba(59,130,246,.1);color:var(--ink)}
+.alseg input:focus-visible+span{outline:3px solid #3b82f6;outline-offset:2px}
+.almoney{display:flex;align-items:center;gap:8px}
+.almoney span{font-weight:700;color:var(--mute)}
+.alform .btn.big{width:100%;margin-top:6px}
+.alform .hint{text-align:center;margin:10px 0 0}
+/* exemplo do e-mail */
+.mlbox{border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:10px}
+.mlmeta{padding:12px 14px;font-size:13px;color:var(--mute);border-bottom:1px solid var(--line)}
+.mlmeta p{margin:2px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mlmeta b{color:var(--ink)}
+.mlbody{background:#f6f7f9;color:#1f2328;padding:22px 20px 18px;text-align:center}
+.mlbrand{display:flex;align-items:center;justify-content:center;gap:7px;font-weight:800;letter-spacing:.14em;font-size:11px}
+.mlbrand img{width:24px;height:24px}
+.mlkick{margin:16px 0 2px;color:#2f6fe0;text-transform:uppercase;letter-spacing:.2em;font-size:10.5px;font-weight:700}
+.mlbody h3{font-family:Georgia,"Times New Roman",serif;font-size:26px;margin:0 0 8px;color:#1f2328}
+.mlroute{margin:0;font-weight:600}.mlroute small{color:#6b717b;font-weight:400}
+.mlprice{margin:12px 0 4px;display:flex;justify-content:center;align-items:baseline;gap:10px}
+.mlprice s{color:#80868f;font-size:15px}
+.mlprice b{font-family:Georgia,"Times New Roman",serif;font-size:32px;color:#0f6b43}
+.mltag{display:inline-block;margin:2px 0 6px;padding:3px 10px;border-radius:99px;background:#e3f4ea;color:#0f6b43;font-size:12px;font-weight:700}
+.mlbtn{display:block;width:fit-content;margin:12px auto 16px;padding:11px 26px;border-radius:12px;background:#3b82f6;color:#fff;font-weight:700}
+.mlfoot{margin:0;font-size:11.5px;color:#80868f;line-height:1.5}
+/* ===== entrar / criar conta ===== */
+.lgtop{text-align:center;margin:4px 0 18px}
+.lgtop img{width:64px;height:64px;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.lgtop h1{font-size:27px;font-weight:800;margin:12px 0 4px}
+.lgtop p{margin:0 auto;color:var(--mute);max-width:330px;font-size:15px}
+.lgseg button{padding:11px 8px;border:1.5px solid var(--line);border-radius:14px;background:none;color:var(--ink);font:inherit;font-weight:600;font-size:15px;cursor:pointer}
+.lgseg button[aria-selected=true]{border-color:#3b82f6;background:rgba(59,130,246,.1)}
+.lgseg button:focus-visible{outline:3px solid #3b82f6;outline-offset:2px}
+.lgcard{display:grid;gap:14px}
+.lgcard .field{margin:0}
+.lgcard .field input{width:100%}
+.lggoogle{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px;font-weight:600}
+.lgor{display:flex;align-items:center;gap:10px;margin:0;color:var(--mute);font-size:13px}
+.lgor::before,.lgor::after{content:"";flex:1;height:1px;background:var(--line)}
+.lgpw{position:relative}
+.lgpw input{padding-right:52px}
+.lgeye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:none;display:grid;place-items:center;cursor:pointer;border-radius:12px}
+.lgeye svg{width:21px;height:21px;stroke:var(--mute)}
+.lgeye.on svg{stroke:#3b82f6}
+.lgforgot{margin:-8px 0 0;text-align:right}
+.lglink{background:none;border:0;padding:6px 0;color:var(--blue3);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.lgchk{display:flex;align-items:flex-start;gap:12px;cursor:pointer;position:relative;font-size:14.5px;line-height:1.45;margin:2px 0 10px}
+.lgchk input{position:absolute;opacity:0;width:22px;height:22px;margin:0}
+.lgchk i{width:22px;height:22px;border-radius:7px;border:2px solid var(--line);flex:none;position:relative;margin-top:1px;background:var(--card2)}
+.lgchk input:checked+i{background:#3b82f6;border-color:#3b82f6}
+.lgchk input:checked+i::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.lgchk input:focus-visible+i{outline:3px solid #3b82f6;outline-offset:2px}
+.lgchk input[aria-invalid=true]+i{border-color:#e2531c}
+.lgchk a{color:var(--blue3);font-weight:600}
+#lg-terms-e{margin:-6px 0 8px}
+#lg-terms-e:empty,#lg-msg:empty{display:none}
+.lgcard .btn.big{width:100%}
+.lgmsg{margin:0;text-align:center;color:var(--ink)}
+.lgnote{margin:0;text-align:center;font-size:13px}
+.lglegal{display:flex;justify-content:center;gap:10px;margin:16px 0 24px;font-size:14px}
+.lglegal a{color:var(--mute)}
+/* ===== privacidade e termos ===== */
+.legal{padding:22px 20px 26px;line-height:1.6;margin-bottom:24px}
+.legal .lgkick{margin:0;color:var(--blue3);letter-spacing:.2em;font-size:11px;font-weight:800}
+.legal h1{font-size:28px;font-weight:800;margin:4px 0 2px;line-height:1.2}
+.legal .lgver{margin:0 0 14px;color:var(--mute);font-size:13.5px}
+.legal h2{font-size:17px;font-weight:800;margin:22px 0 6px}
+.legal p{margin:0 0 10px;font-size:15px}
+.legal ul{margin:0 0 10px;padding-left:20px;font-size:15px}
+.legal li{margin-bottom:6px}
+.legal a{color:var(--blue3);font-weight:600}
+.lgfill{background:rgba(250,204,21,.22);border:1px dashed rgba(250,204,21,.8);border-radius:6px;padding:0 4px}
+.lgonlypt{display:none;font-style:italic;color:var(--mute)}
+html:not([lang^=pt]) .lgonlypt{display:block}
+/* ===== perfil: privacidade e termos ===== */
+.pvbox p{margin:0 0 8px}
+.pvlinks{display:flex;flex-wrap:wrap;gap:8px 18px}
+.pvlinks a{color:var(--blue3);font-weight:600}
+/* ===== aviso de cookies ===== */
+.ckbar{position:fixed;left:12px;right:12px;bottom:calc(90px + env(safe-area-inset-bottom));z-index:950;max-width:560px;margin:0 auto;padding:16px;border:1px solid var(--line);border-radius:20px;background:var(--navbg);backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);box-shadow:0 14px 40px rgba(0,0,0,.45)}
+body:is([data-view=entrar],[data-view=privacidade],[data-view=termos],[data-view=perfil],[data-view=cidade],[data-view=ajustes]) .ckbar{bottom:calc(12px + env(safe-area-inset-bottom))}
+.ckbar p{margin:0 0 12px;font-size:13.5px;line-height:1.5;color:var(--ink)}
+.ckbar p b{display:block;font-size:15.5px;margin-bottom:2px}
+.ckbar a{color:var(--blue3);font-weight:600}
+.ckacts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ckacts .btn{min-height:46px;font-weight:700}
 </style>
 </head>
 <body>
@@ -770,7 +896,7 @@ input:focus,select:focus,textarea:focus{border-color:rgba(127,140,160,.55);box-s
 <!-- INÍCIO -->
 <section id="v-home" class="view" aria-labelledby="h-home" hidden>
   <div class="top">
-    <a class="brand" href="#inicio" style="color:inherit;text-decoration:none"><img src="logo.png" alt=""><span id="h-home">SLOW JET</span></a>
+    <a class="brand" href="#inicio" style="color:inherit;text-decoration:none"><img src="logo.png" alt=""><span id="h-home">SLOWJET</span></a>
     <div style="display:flex;gap:8px;align-items:center">
       <button type="button" class="btn sm line" id="install-btn" hidden>Instalar app</button>
       <a class="icon-btn" href="#config" aria-label="Configurações"><svg viewBox="0 0 24 24" class="ico"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
@@ -856,8 +982,10 @@ input:focus,select:focus,textarea:focus{border-color:rgba(127,140,160,.55);box-s
         <label><input type="radio" name="lingua" value="es"><span data-noi18n>Español</span></label></div></div></li>
     <li><button type="button" data-act="cfg-open" data-k="st" aria-expanded="false" aria-controls="cfg-st"><span class="ci"><svg viewBox="0 0 24 24" class="ico"><path d="M3 13l2-7h14l2 7M3 13h18v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM7 16h.01M10 16h.01"/></svg></span>Armazenamento<span class="val" id="c-store"></span><span class="chev" aria-hidden="true">›</span></button>
       <div class="cfgp" id="cfg-st" hidden><p class="hint" style="margin:0">Seus roteiros, o perfil e as fotos ficam guardados só neste aparelho, no navegador. Se você limpar os dados do navegador, eles somem.</p></div></li>
+    <li><button type="button" data-act="cfg-open" data-k="pv" aria-expanded="false" aria-controls="cfg-pv"><span class="ci"><svg viewBox="0 0 24 24" class="ico"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>Privacidade e termos<span class="chev" aria-hidden="true">›</span></button>
+      <div class="cfgp" id="cfg-pv" hidden><div class="pvbox"><p class="pvlinks"><a href="#termos">Termos de Uso</a><a href="#privacidade">Política de Privacidade</a></p><p class="hint" id="c-acc"></p><p class="hint" id="c-ck"></p><button type="button" class="btn line sm" data-act="ck-change">Mudar escolha de cookies</button></div></div></li>
     <li><button type="button" data-act="cfg-open" data-k="ab" aria-expanded="false" aria-controls="cfg-ab"><span class="ci"><svg viewBox="0 0 24 24" class="ico"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg></span>Sobre o app<span class="chev" aria-hidden="true">›</span></button>
-      <div class="cfgp" id="cfg-ab" hidden><p class="hint" style="margin:0">Slow Jet · versão 6. Monta o roteiro de cada dia com mapa e caminho, usando dados abertos do OpenStreetMap e da Wikipédia.</p></div></li>
+      <div class="cfgp" id="cfg-ab" hidden><p class="hint" style="margin:0">SLOWJET · versão 6. Monta o roteiro de cada dia com mapa e caminho, usando dados abertos do OpenStreetMap e da Wikipédia.</p></div></li>
     <li><button type="button" data-act="logout" class="out"><span class="ci"><svg viewBox="0 0 24 24" class="ico"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></span>Sair</button></li>
   </ul>
   <p class="hint" id="out-msg" role="status"></p>
@@ -987,9 +1115,124 @@ input:focus,select:focus,textarea:focus{border-color:rgba(127,140,160,.55);box-s
   </div>
 </section>
 
+<!-- ENTRAR / CRIAR CONTA -->
+<section id="v-login" class="view narrow" aria-labelledby="h-login" hidden>
+  <div class="steps"><button type="button" class="back" data-back aria-label="Voltar"><svg viewBox="0 0 24 24" class="ico"><path d="M15 5l-7 7 7 7"/></svg></button><span class="vtitle"></span><span style="width:44px"></span></div>
+  <div class="lgtop"><img src="logo.png" alt=""><h1 id="h-login">Entre no SLOWJET</h1><p>Salve seus roteiros na nuvem e receba avisos quando a passagem baixar.</p></div>
+  <div class="alseg lgseg" role="tablist" aria-label="Entrar ou criar conta">
+    <button type="button" role="tab" id="lg-tab-in" aria-selected="true" data-act="lg-mode" data-m="in">Entrar</button>
+    <button type="button" role="tab" id="lg-tab-up" aria-selected="false" data-act="lg-mode" data-m="up">Criar conta</button>
+  </div>
+  <form id="lg-f" class="card lgcard" novalidate>
+    <button type="button" class="btn line lggoogle" data-act="lg-google"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.7z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.6-4.9h-4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.4 14.4a7.2 7.2 0 0 1 0-4.7V6.6h-4a12 12 0 0 0 0 10.9l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.7 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.4 6.6l4 3.1C6.3 6.9 8.9 4.8 12 4.8z"/></svg><span>Continuar com Google</span></button>
+    <p class="lgor"><span>ou com e-mail</span></p>
+    <div class="field lgup" hidden><label for="lg-name">Seu nome</label><input type="text" id="lg-name" maxlength="40" autocomplete="name" placeholder="Como quer ser chamado(a)" aria-describedby="lg-name-e"><p class="ferr" id="lg-name-e"></p></div>
+    <div class="field"><label for="lg-mail">E-mail</label><input type="email" id="lg-mail" autocomplete="email" inputmode="email" placeholder="voce@email.com" aria-describedby="lg-mail-e"><p class="ferr" id="lg-mail-e"></p></div>
+    <div class="field"><label for="lg-pw">Senha</label><div class="lgpw"><input type="password" id="lg-pw" autocomplete="current-password" placeholder="Pelo menos 8 caracteres" aria-describedby="lg-pw-e"><button type="button" class="lgeye" data-act="lg-eye" aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24" class="ico"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div><p class="ferr" id="lg-pw-e"></p></div>
+    <p class="lgin lgforgot"><button type="button" class="lglink" data-act="lg-forgot">Esqueci minha senha</button></p>
+    <div class="lgup" hidden>
+      <label class="lgchk"><input type="checkbox" id="lg-terms" aria-describedby="lg-terms-e"><i aria-hidden="true"></i><span>Li e aceito os <a href="#termos">Termos de Uso</a> e a <a href="#privacidade">Política de Privacidade</a>.</span></label>
+      <p class="ferr" id="lg-terms-e"></p>
+      <label class="lgchk"><input type="checkbox" id="lg-news"><i aria-hidden="true"></i><span>Quero receber novidades e dicas de viagem por e-mail (opcional).</span></label>
+    </div>
+    <button type="submit" class="btn blue big" id="lg-go">Entrar</button>
+    <p class="hint lgmsg" id="lg-msg" role="status"></p>
+    <p class="hint lgnote">Prévia: as contas de verdade começam quando o app tiver servidor. Por enquanto, seus roteiros continuam salvos neste aparelho.</p>
+  </form>
+  <p class="lglegal"><a href="#termos">Termos de Uso</a><span aria-hidden="true">·</span><a href="#privacidade">Política de Privacidade</a></p>
+</section>
+
+<!-- POLÍTICA DE PRIVACIDADE -->
+<section id="v-priv" class="view narrow" aria-labelledby="h-priv" hidden>
+  <div class="steps"><button type="button" class="back" data-back aria-label="Voltar"><svg viewBox="0 0 24 24" class="ico"><path d="M15 5l-7 7 7 7"/></svg></button><span class="vtitle"></span><span style="width:44px"></span></div>
+  <article class="card legal">
+    <p class="lgkick">SLOWJET</p>
+    <h1 id="h-priv">Política de Privacidade</h1>
+    <p class="lgver">Versão 1 · em vigor desde 28 de dezembro de 2026</p>
+    <p class="lgonlypt">This document is only available in Portuguese.</p>
+    <div data-noi18n>
+    <p>Esta política explica, em linguagem simples, quais dados o SLOWJET usa, para quê e quais são os seus direitos, de acordo com a Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018).</p>
+    <h2>1. Quem é o responsável</h2>
+    <p>O responsável pelos seus dados (o “controlador”, na linguagem da lei) é <span class="lgfill">[nome completo ou razão social e CPF/CNPJ]</span>. Para qualquer dúvida ou pedido sobre seus dados, escreva para <span class="lgfill">[e-mail de contato]</span>.</p>
+    <h2>2. Quais dados usamos</h2>
+    <p><b>Hoje, sem conta:</b> tudo fica guardado só no seu aparelho, no navegador. Isso inclui seus roteiros, o perfil que você preencher (nome, cidade, foto e gostos de viagem), suas preferências (tema, idioma, cores do PDF), os voos que você rastreia e o e-mail que você digitar para os avisos de preço. Nós não recebemos esses dados.</p>
+    <p><b>Quando houver conta:</b> guardaremos no nosso servidor o seu nome, e-mail, os roteiros e voos rastreados que você salvar, o registro do seu aceite destes termos (data, hora e versão) e as suas escolhas de avisos e de cookies. Sua senha é guardada de forma cifrada, e ninguém da equipe consegue lê-la.</p>
+    <h2>3. Para que usamos</h2>
+    <ul>
+      <li><b>Fazer o app funcionar</b> (montar roteiros, salvar na nuvem, rastrear preços): execução do serviço que você pediu (art. 7º, V, da LGPD).</li>
+      <li><b>Avisos de preço por e-mail ou notificação e novidades:</b> só com o seu consentimento, que você pode retirar a qualquer momento (art. 7º, I).</li>
+      <li><b>Cookies opcionais de estatística:</b> só se você aceitar no aviso de cookies (art. 7º, I).</li>
+      <li><b>Cumprir a lei</b>, como guardar registros de acesso pelo prazo exigido pelo Marco Civil da Internet (art. 7º, II).</li>
+    </ul>
+    <h2>4. Serviços de terceiros</h2>
+    <p>Para mostrar mapas, lugares, fotos e caminhos, o seu navegador busca informações diretamente em serviços abertos: OpenStreetMap (mapas, Nominatim, Overpass e OSRM), Esri (mapa reserva), Wikipédia e Wikidata, Transitous (transporte público) e cdnjs (partes do código do app). Esses serviços recebem o seu endereço de internet (IP) e o que foi buscado, como o nome de uma cidade, e seguem as suas próprias políticas de privacidade.</p>
+    <p>Quando houver conta, também usaremos um serviço de servidor e banco de dados (Supabase) e um serviço de envio de e-mails (como o Resend). Eles só tratam os dados para prestar esse serviço ao SLOWJET.</p>
+    <p>Nós <b>não vendemos</b> nem alugamos os seus dados.</p>
+    <h2>5. Dados fora do Brasil</h2>
+    <p>Alguns desses serviços ficam em outros países. Quando isso acontecer, a transferência segue as regras da LGPD (art. 33), com empresas que oferecem proteção adequada.</p>
+    <h2>6. Cookies e armazenamento no aparelho</h2>
+    <p>O SLOWJET usa o armazenamento do navegador para guardar seus roteiros e preferências. Isso é necessário para o app funcionar e não pode ser desligado. Cookies opcionais, como os de estatística de uso, só são usados se você tocar em “Aceitar” no aviso de cookies. Você pode mudar essa escolha quando quiser em Perfil › Privacidade e termos.</p>
+    <h2>7. Por quanto tempo guardamos</h2>
+    <p>Os dados no seu aparelho ficam lá até você apagá-los ou limpar os dados do navegador. Os dados da conta ficam guardados enquanto ela existir. Se você excluir a conta, apagamos os dados em até 30 dias, exceto o que a lei nos obriga a guardar por mais tempo (como registros de acesso, por 6 meses, e o registro do seu aceite, como prova).</p>
+    <h2>8. Seus direitos</h2>
+    <p>Pela LGPD (art. 18), você pode pedir a qualquer momento: confirmação de que tratamos seus dados; acesso a eles; correção; anonimização, bloqueio ou eliminação do que for desnecessário; cópia dos dados para levar a outro serviço (portabilidade); informação sobre com quem compartilhamos; e retirar o consentimento. Basta escrever para <span class="lgfill">[e-mail de contato]</span>. Respondemos em até 15 dias. Você também pode reclamar na Autoridade Nacional de Proteção de Dados (ANPD).</p>
+    <h2>9. Segurança</h2>
+    <p>Usamos conexão protegida (HTTPS), senhas cifradas e acesso restrito aos dados. Nenhum sistema é 100% seguro. Se acontecer um incidente que possa trazer risco a você, avisaremos você e a ANPD.</p>
+    <h2>10. Crianças e adolescentes</h2>
+    <p>O SLOWJET é feito para maiores de 18 anos. Menores só devem usar o app com a autorização e o acompanhamento dos pais ou responsáveis.</p>
+    <h2>11. Mudanças nesta política</h2>
+    <p>Se esta política mudar, a data e a versão no topo serão atualizadas. Se a mudança for importante, avisaremos no app e pediremos um novo aceite.</p>
+    </div>
+  </article>
+</section>
+
+<!-- TERMOS DE USO -->
+<section id="v-terms" class="view narrow" aria-labelledby="h-terms" hidden>
+  <div class="steps"><button type="button" class="back" data-back aria-label="Voltar"><svg viewBox="0 0 24 24" class="ico"><path d="M15 5l-7 7 7 7"/></svg></button><span class="vtitle"></span><span style="width:44px"></span></div>
+  <article class="card legal">
+    <p class="lgkick">SLOWJET</p>
+    <h1 id="h-terms">Termos de Uso</h1>
+    <p class="lgver">Versão 1 · em vigor desde 28 de dezembro de 2026</p>
+    <p class="lgonlypt">This document is only available in Portuguese.</p>
+    <div data-noi18n>
+    <h2>1. Aceite</h2>
+    <p>Ao criar uma conta ou usar o SLOWJET, você concorda com estes Termos de Uso e com a <a href="#privacidade">Política de Privacidade</a>. Se não concordar, não use o app.</p>
+    <h2>2. O que é o SLOWJET</h2>
+    <p>O SLOWJET é um app gratuito para planejar viagens. Ele monta roteiros dia a dia com mapa, mostra e rastreia preços de passagens, gera o roteiro em PDF e permite editá-lo no Google Docs. O app é oferecido por <span class="lgfill">[nome completo ou razão social e CPF/CNPJ]</span>.</p>
+    <h2>3. Sua conta</h2>
+    <p>Você precisa informar dados verdadeiros e manter sua senha em segredo. Tudo o que for feito na sua conta é de sua responsabilidade. Se perceber um uso que não foi seu, avise-nos em <span class="lgfill">[e-mail de contato]</span>.</p>
+    <h2>4. Informações de passeios, horários e preços</h2>
+    <p>Os lugares, horários, distâncias, caminhos e preços vêm de fontes abertas (como OpenStreetMap e Wikipédia) e de estimativas. Eles podem estar desatualizados ou errados. Confira sempre antes de viajar, comprar ingressos ou se deslocar.</p>
+    <p>O SLOWJET <b>não vende passagens</b>. Os preços de voos são informativos e podem mudar a qualquer momento. A compra é feita no site da companhia aérea ou da agência, que tem os seus próprios termos. Os avisos de preço são enviados quando possível, sem garantia de horário ou de entrega.</p>
+    <h2>5. Uso permitido</h2>
+    <p>Você concorda em não usar o SLOWJET para atividades ilegais, não tentar invadir ou sobrecarregar o app e não copiar o serviço de forma automática.</p>
+    <h2>6. Seu conteúdo</h2>
+    <p>Os roteiros, anotações e fotos que você cria continuam sendo seus. Você nos autoriza a guardá-los e mostrá-los a você apenas para fazer o app funcionar.</p>
+    <h2>7. Propriedade intelectual</h2>
+    <p>O nome SLOWJET, a logo e o visual do app pertencem ao responsável pelo app. Os dados de mapas são © colaboradores do OpenStreetMap (licença ODbL), e os textos e fotos da Wikipédia seguem as licenças indicadas lá.</p>
+    <h2>8. Responsabilidade</h2>
+    <p>Fazemos o possível para o app funcionar bem, mas ele pode ter falhas ou ficar fora do ar. Não respondemos por prejuízos causados por informações de terceiros, por mudanças de preço ou por decisões tomadas só com base no app, nos limites permitidos pelo Código de Defesa do Consumidor.</p>
+    <h2>9. Encerramento</h2>
+    <p>Você pode parar de usar o app e pedir a exclusão da sua conta quando quiser. Podemos suspender contas que descumprirem estes termos.</p>
+    <h2>10. Mudanças nestes termos</h2>
+    <p>Se estes termos mudarem, a data e a versão no topo serão atualizadas. Se a mudança for importante, avisaremos no app e pediremos um novo aceite.</p>
+    <h2>11. Lei e foro</h2>
+    <p>Estes termos seguem as leis do Brasil. Qualquer questão pode ser levada ao foro da cidade onde você mora, como garante o Código de Defesa do Consumidor.</p>
+    </div>
+  </article>
+</section>
+
+<!-- AVISO DE COOKIES -->
+<div class="ckbar" id="ckbar" role="region" aria-label="Aviso de cookies" hidden>
+  <p><b>Sua privacidade</b>O SLOWJET guarda seus roteiros e preferências neste aparelho, porque isso é necessário para o app funcionar. Cookies opcionais de estatística nos ajudam a melhorar o app e só são usados se você aceitar. <a href="#privacidade">Política de Privacidade</a></p>
+  <div class="ckacts"><button type="button" class="btn line" data-act="ck-no">Recusar</button><button type="button" class="btn blue" data-act="ck-yes">Aceitar</button></div>
+</div>
+
 <!-- VOOS -->
 <section id="view-flights" class="view flights narrow" aria-labelledby="t-fl" hidden>
-  <div class="top"><a class="brand" href="#inicio" style="color:inherit;text-decoration:none"><img src="logo.png" alt=""><span>SLOW JET</span></a></div>
+  <div class="top"><a class="brand" href="#inicio" style="color:inherit;text-decoration:none"><img src="logo.png" alt=""><span>SLOWJET</span></a></div>
+  <div class="panel trkpanel" id="fl-trk" hidden><h2>Voos rastreados</h2><p class="hint">O app confere o preço todo dia e avisa você quando baixar.</p><ul class="tlist" id="fl-trk-l"></ul></div>
+  <p class="hint" id="fl-trk-msg" role="status"></p>
   <div class="panel fpanel">
     <h2 id="t-fl">Rastrear voos</h2>
     <p class="hint">Coloque um ou mais aeroportos de saída e de chegada. O app compara todas as combinações e mostra como os preços mudam.</p>
@@ -1084,7 +1327,7 @@ const I18={
 '🌙 Escuro':['🌙 Dark','🌙 Oscuro'],'☀️ Claro':['☀️ Light','☀️ Claro'],'📱 Igual ao celular':['📱 Same as phone','📱 Igual que el teléfono'],
 'Idioma':['Language','Idioma'],'Armazenamento':['Storage','Almacenamiento'],'Sobre o app':['About the app','Acerca de la app'],'Sair':['Sign out','Cerrar sesión'],
 'Seus roteiros, o perfil e as fotos ficam guardados só neste aparelho, no navegador. Se você limpar os dados do navegador, eles somem.':['Your trips, profile and photos are stored only on this device, in the browser. If you clear the browser data, they are gone.','Tus itinerarios, perfil y fotos se guardan solo en este dispositivo, en el navegador. Si borras los datos del navegador, se pierden.'],
-'Slow Jet · versão 6. Monta o roteiro de cada dia com mapa e caminho, usando dados abertos do OpenStreetMap e da Wikipédia.':['Slow Jet · version 6. Plans each day of your trip with map and route, using open data from OpenStreetMap and Wikipedia.','Slow Jet · versión 6. Arma cada día del viaje con mapa y ruta, usando datos abiertos de OpenStreetMap y Wikipedia.'],
+'SLOWJET · versão 6. Monta o roteiro de cada dia com mapa e caminho, usando dados abertos do OpenStreetMap e da Wikipédia.':['SLOWJET · version 6. Plans each day of your trip with map and route, using open data from OpenStreetMap and Wikipedia.','SLOWJET · versión 6. Arma cada día del viaje con mapa y ruta, usando datos abiertos de OpenStreetMap y Wikipedia.'],
 'O login vai funcionar quando o app tiver um servidor (já está nos planos). Por enquanto seus roteiros e seu perfil ficam salvos neste aparelho.':['Sign-in will work once the app has a server (it is planned). For now your trips and profile are saved on this device.','El inicio de sesión funcionará cuando la app tenga un servidor (ya está previsto). Por ahora tus itinerarios y tu perfil se guardan en este dispositivo.'],
 'Você ainda não entrou em nenhuma conta, então não há do que sair.':["You haven't signed in to any account, so there is nothing to sign out of.",'Aún no iniciaste sesión en ninguna cuenta, así que no hay de qué salir.'],
 'Pronto! O app aparece junto com os outros programas.':['Done! The app now shows up with your other apps.','¡Listo! La app aparece junto a tus otras apps.'],
@@ -1162,6 +1405,35 @@ const I18={
 'Rastrear este voo':['Track this flight','Seguir este vuelo'],'Ver os preços em tabela':['See prices as a table','Ver los precios en tabla'],
 'O rastreio automático vai funcionar quando o app tiver um servidor. Por enquanto é só a prévia.':['Automatic tracking will work once the app has a server. For now this is just a preview.','El seguimiento automático funcionará cuando la app tenga un servidor. Por ahora es solo una vista previa.'],
 'Data':['Date','Fecha'],
+'Entre no SLOWJET':['Sign in to SLOWJET','Entra en SLOWJET'],'Crie sua conta':['Create your account','Crea tu cuenta'],'Salve seus roteiros na nuvem e receba avisos quando a passagem baixar.':['Save your itineraries in the cloud and get alerts when fares drop.','Guarda tus itinerarios en la nube y recibe avisos cuando baje el pasaje.'],
+'Entrar':['Sign in','Entrar'],'Criar conta':['Create account','Crear cuenta'],'Entrar ou criar conta':['Sign in or create account','Iniciar sesión o crear cuenta'],'Continuar com Google':['Continue with Google','Continuar con Google'],'ou com e-mail':['or with email','o con correo'],
+'E-mail':['Email','Correo'],'Senha':['Password','Contraseña'],'Pelo menos 8 caracteres':['At least 8 characters','Al menos 8 caracteres'],'Mostrar senha':['Show password','Mostrar contraseña'],'Esconder senha':['Hide password','Ocultar contraseña'],'Esqueci minha senha':['Forgot my password','Olvidé mi contraseña'],
+'Li e aceito os':['I have read and accept the','He leído y acepto los'],'Termos de Uso':['Terms of Use','Términos de Uso'],'Política de Privacidade':['Privacy Policy','Política de Privacidad'],
+'Quero receber novidades e dicas de viagem por e-mail (opcional).':['I want to receive news and travel tips by email (optional).','Quiero recibir novedades y consejos de viaje por correo (opcional).'],
+'Prévia: as contas de verdade começam quando o app tiver servidor. Por enquanto, seus roteiros continuam salvos neste aparelho.':['Preview: real accounts start once the app has a server. For now, your itineraries stay saved on this device.','Vista previa: las cuentas reales empiezan cuando la app tenga servidor. Por ahora, tus itinerarios siguen guardados en este dispositivo.'],
+'Digite seu nome.':['Enter your name.','Escribe tu nombre.'],'Digite sua senha.':['Enter your password.','Escribe tu contraseña.'],'A senha precisa ter pelo menos 8 caracteres.':['The password needs at least 8 characters.','La contraseña necesita al menos 8 caracteres.'],
+'Para criar a conta, marque que aceita os Termos de Uso e a Política de Privacidade.':['To create the account, check that you accept the Terms of Use and the Privacy Policy.','Para crear la cuenta, marca que aceptas los Términos de Uso y la Política de Privacidad.'],
+'Seu aceite dos termos foi registrado. Prévia: a conta de verdade será criada quando o app tiver servidor.':['Your acceptance of the terms was recorded. Preview: the real account will be created once the app has a server.','Tu aceptación de los términos quedó registrada. Vista previa: la cuenta real se creará cuando la app tenga servidor.'],
+'Seu aceite dos termos foi registrado. Prévia: o login com Google começa quando o app tiver servidor.':['Your acceptance of the terms was recorded. Preview: Google sign-in starts once the app has a server.','Tu aceptación de los términos quedó registrada. Vista previa: el inicio con Google empieza cuando la app tenga servidor.'],
+'Prévia: o login com Google começa quando o app tiver servidor.':['Preview: Google sign-in starts once the app has a server.','Vista previa: el inicio con Google empieza cuando la app tenga servidor.'],'Prévia: o login começa quando o app tiver servidor.':['Preview: sign-in starts once the app has a server.','Vista previa: el inicio de sesión empieza cuando la app tenga servidor.'],
+'Prévia: quando o app tiver servidor, enviaremos um link para você criar uma nova senha.':['Preview: once the app has a server, we will send you a link to create a new password.','Vista previa: cuando la app tenga servidor, te enviaremos un enlace para crear una nueva contraseña.'],
+'Privacidade e termos':['Privacy and terms','Privacidad y términos'],'Mudar escolha de cookies':['Change cookie choice','Cambiar elección de cookies'],'Você ainda não aceitou os termos. O aceite acontece ao criar uma conta.':['You have not accepted the terms yet. Acceptance happens when you create an account.','Aún no aceptaste los términos. La aceptación ocurre al crear una cuenta.'],
+'Cookies opcionais: você ainda não escolheu.':['Optional cookies: you have not chosen yet.','Cookies opcionales: aún no elegiste.'],'Sua privacidade':['Your privacy','Tu privacidad'],'Recusar':['Decline','Rechazar'],'Aceitar':['Accept','Aceptar'],'Aviso de cookies':['Cookie notice','Aviso de cookies'],
+'O SLOWJET guarda seus roteiros e preferências neste aparelho, porque isso é necessário para o app funcionar. Cookies opcionais de estatística nos ajudam a melhorar o app e só são usados se você aceitar.':['SLOWJET keeps your itineraries and preferences on this device, because the app needs this to work. Optional analytics cookies help us improve the app and are only used if you accept.','SLOWJET guarda tus itinerarios y preferencias en este dispositivo, porque la app lo necesita para funcionar. Las cookies opcionales de estadística nos ayudan a mejorar la app y solo se usan si aceptas.'],
+'Versão 1 · em vigor desde 28 de dezembro de 2026':['Version 1 · effective December 28, 2026','Versión 1 · vigente desde el 28 de diciembre de 2026'],'Entrar ou criar conta':['Sign in or create account','Iniciar sesión o crear cuenta'],
+'Voos rastreados':['Tracked flights','Vuelos seguidos'],'O app confere o preço todo dia e avisa você quando baixar.':['The app checks the price every day and lets you know when it drops.','La app revisa el precio cada día y te avisa cuando baja.'],
+'Editar aviso':['Edit alert','Editar aviso'],'Ver exemplo do e-mail':['See sample email','Ver ejemplo del correo'],'Parar de rastrear':['Stop tracking','Dejar de seguir'],'Notificação no celular':['Phone notification','Notificación en el celular'],
+'Sempre que cair':['Whenever it drops','Siempre que baje'],'✓ Rastreando':['✓ Tracking','✓ Siguiendo'],'Avisar quando o preço cair':['Alert me when the price drops','Avisarme cuando baje el precio'],
+'Como quer ser avisado?':['How do you want to be notified?','¿Cómo quieres que te avisemos?'],'Por e-mail':['By email','Por correo'],'Chega um e-mail quando o preço baixar':['You get an email when the price drops','Te llega un correo cuando baje el precio'],
+'Seu e-mail':['Your email','Tu correo'],'Aparece na tela do celular, como uma mensagem':['Shows up on your phone screen, like a message','Aparece en la pantalla del celular, como un mensaje'],'Quando avisar?':['When to alert?','¿Cuándo avisar?'],
+'Abaixo de um valor':['Below a price','Debajo de un valor'],'Avisar quando ficar abaixo de':['Alert when it falls below','Avisar cuando baje de'],'Salvar aviso':['Save alert','Guardar aviso'],'Começar a rastrear':['Start tracking','Empezar a seguir'],
+'Prévia: o aviso fica guardado, mas os e-mails e as notificações de verdade só começam quando o app tiver servidor.':['Preview: the alert is saved, but real emails and notifications only start once the app has a server.','Vista previa: el aviso queda guardado, pero los correos y notificaciones reales solo empiezan cuando la app tenga servidor.'],
+'Escolha pelo menos um jeito de ser avisado.':['Choose at least one way to be notified.','Elige al menos una forma de aviso.'],'Digite um e-mail válido, como voce@email.com.':['Enter a valid email, like you@email.com.','Escribe un correo válido, como tu@correo.com.'],'Digite um valor maior que zero.':['Enter an amount greater than zero.','Escribe un valor mayor que cero.'],
+'Exemplo do e-mail':['Sample email','Ejemplo del correo'],'É assim que o aviso vai chegar':['This is how the alert will arrive','Así llegará el aviso'],'De:':['From:','De:'],'Para:':['To:','Para:'],'Assunto:':['Subject:','Asunto:'],'Aviso de preço':['Price alert','Aviso de precio'],
+'A passagem baixou!':['The fare dropped!','¡Bajó el pasaje!'],'Menor preço dos últimos 30 dias':['Lowest price in the last 30 days','Precio más bajo de los últimos 30 días'],'Ver o voo':['See the flight','Ver el vuelo'],
+'Você recebe este aviso porque rastreia este voo no SLOWJET.':['You get this alert because you track this flight on SLOWJET.','Recibes este aviso porque sigues este vuelo en SLOWJET.'],'Parar de receber estes avisos':['Stop receiving these alerts','Dejar de recibir estos avisos'],
+'Prévia: nenhum e-mail é enviado ainda.':['Preview: no email is sent yet.','Vista previa: aún no se envía ningún correo.'],'Pronto! Este voo aparece em "Voos rastreados", no alto da página.':['Done! This flight now appears in "Tracked flights" at the top of the page.','¡Listo! Este vuelo aparece en "Vuelos seguidos", arriba de la página.'],
+'Datas flexíveis':['Flexible dates','Fechas flexibles'],'só ida':['one way','solo ida'],'ida e volta':['round trip','ida y vuelta'],
 'Não foi possível gerar o arquivo. Tente de novo.':['Couldn\'t create the file. Please try again.','No se pudo crear el archivo. Inténtalo de nuevo.'],
 'Rubi':['Ruby','Rubí'],'Ou escolha qualquer cor na cartela':['Or pick any color from the chart','O elige cualquier color de la paleta'],'Outra cor':['Other color','Otro color'],'Escolher outra cor':['Pick another color','Elegir otro color'],'Cartela de cores':['Color chart','Paleta de colores'],
 'Desenhando os mapas…':['Drawing the maps…','Dibujando los mapas…'],'Pausa para o almoço':['Lunch break','Pausa para almorzar'],'em ingressos':['in tickets','en entradas'],'cidades':['cities','ciudades'],'cidade':['city','ciudad'],
@@ -1181,7 +1453,7 @@ const I18={
 'Abrir o Google Drive':['Open Google Drive','Abrir Google Drive'],'Roteiro de viagem':['Travel itinerary','Itinerario de viaje'],'Roteiro':['Itinerary','Itinerario'],'Resumo dos dias':['Day overview','Resumen de los días'],
 'Dia':['Day','Día'],'Paradas':['Stops','Paradas'],'Deslocamento':['Travel time','Traslados'],'Anotações':['Notes','Notas'],'Ver no mapa':['View on map','Ver en el mapa'],
 'Os preços são estimativas. Confira horários e valores antes de ir.':['Prices are estimates. Check opening hours and prices before you go.','Los precios son estimaciones. Revisa horarios y precios antes de ir.'],
-'Feito com Slow Jet':['Made with Slow Jet','Hecho con Slow Jet'],'Nenhum passeio neste dia ainda.':['No places on this day yet.','Aún no hay lugares en este día.'],'Mapa do dia':['Day map','Mapa del día'],
+'Feito com SLOWJET':['Made with SLOWJET','Hecho con SLOWJET'],'Nenhum passeio neste dia ainda.':['No places on this day yet.','Aún no hay lugares en este día.'],'Mapa do dia':['Day map','Mapa del día'],
 '🦁 África':['🦁 Africa','🦁 África'],'🐨 Oceania':['🐨 Oceania','🐨 Oceanía'],'Austrália':['Australia','Australia'],'Nova Zelândia':['New Zealand','Nueva Zelanda'],'Polinésia Francesa':['French Polynesia','Polinesia Francesa'],'Egito':['Egypt','Egipto'],'Marrocos':['Morocco','Marruecos'],'África do Sul':['South Africa','Sudáfrica'],'Zimbábue':['Zimbabwe','Zimbabue'],'Quênia':['Kenya','Kenia'],'Angola':['Angola','Angola'],'Canadá':['Canada','Canadá'],'Uruguai':['Uruguay','Uruguay'],'Cuba':['Cuba','Cuba'],'República Dominicana':['Dominican Republic','República Dominicana'],'Cidade do México':['Mexico City','Ciudad de México'],'São Francisco':['San Francisco','San Francisco'],'Montevidéu':['Montevideo','Montevideo'],'Cidade do Cabo':['Cape Town','Ciudad del Cabo'],'Cairo':['Cairo','El Cairo'],'Marrakech':['Marrakesh','Marrakech'],
 'Buscar outra cidade':['Search another city','Buscar otra ciudad'],'Digite o nome de qualquer lugar':['Type the name of any place','Escribe el nombre de cualquier lugar'],
 'Escolher passeio':['Choose a place','Elegir lugar'],'Buscar pelo nome (ex.: museu, praia…)':['Search by name (e.g. museum, beach…)','Buscar por nombre (ej.: museo, playa…)'],'Sugestões mais perto':['Closest suggestions','Sugerencias más cercanas'],
@@ -1195,6 +1467,8 @@ const I18={
 };
 // frases com partes que mudam (números, nomes): [modelo, inglês, espanhol]
 const I18P=[
+[/^Você aceitou os Termos e a Política em (.+) \(versão (.+)\)\.$/,'You accepted the Terms and the Policy on $1 (version $2).','Aceptaste los Términos y la Política el $1 (versión $2).'],[/^Cookies opcionais: aceitos em (.+)\.$/,'Optional cookies: accepted on $1.','Cookies opcionales: aceptadas el $1.'],[/^Cookies opcionais: recusados em (.+)\.$/,'Optional cookies: declined on $1.','Cookies opcionales: rechazadas el $1.'],[/^e a$/,'and the','y la'],
+[/^Você parou de rastrear (.+)\.$/,'You stopped tracking $1.','Dejaste de seguir $1.'],[/^Abaixo de (R\$ .+)$/,'Below $1','Debajo de $1'],[/^Avisar quando o preço cair$/,'Alert me when the price drops','Avisarme cuando baje el precio'],
 [/^Dia (\d+) de (\d+)$/,'Day $1 of $2','Día $1 de $2'],
 [/^1 dia$/,'1 day','1 día'],[/^(\d+) dias$/,'$1 days','$1 días'],[/^1 parada$/,'1 stop','1 parada'],[/^(\d+) paradas$/,'$1 stops','$1 paradas'],
 [/^(\d+) passeios$/,'$1 places','$1 lugares'],[/^1 adulto$/,'1 adult','1 adulto'],[/^(\d+) adultos$/,'$1 adults','$1 adultos'],
@@ -1798,8 +2072,8 @@ async function cityPhoto(c,pois){
 const regionEn=(()=>{try{const d=new Intl.DisplayNames(['en'],{type:'region'});return cc=>{try{return d.of(cc)}catch(e){return''}}}catch(e){return()=>''}})();
 
 // ---------- telas (o endereço depois do # diz qual tela mostrar) ----------
-const VIEWS={inicio:'#v-home',novo:'#v-dest',cidade:'#v-city',ajustes:'#v-setup',roteiro:'#v-trip',voos:'#view-flights',perfil:'#v-profile',config:'#v-config'};
-const PARENT={novo:'#inicio',cidade:'#novo',ajustes:'#inicio',roteiro:'#inicio',voos:'#inicio',perfil:'#config',config:'#inicio'};
+const VIEWS={inicio:'#v-home',novo:'#v-dest',cidade:'#v-city',ajustes:'#v-setup',roteiro:'#v-trip',voos:'#view-flights',perfil:'#v-profile',config:'#v-config',entrar:'#v-login',privacidade:'#v-priv',termos:'#v-terms'};
+const PARENT={novo:'#inicio',cidade:'#novo',ajustes:'#inicio',roteiro:'#inicio',voos:'#inicio',perfil:'#config',config:'#inicio',entrar:'#config',privacidade:'#config',termos:'#config'};
 let cur='',pend=null,adding=false,inApp=0;
 function route(){
   let r=location.hash.slice(1)||'inicio';
@@ -1823,6 +2097,7 @@ function route(){
   else if(r==='roteiro')renderResult();
   else if(r==='perfil')openProfile();
   else if(r==='config')openConfig();
+  else if(r==='entrar')openLogin();
   const v=$(VIEWS[r]||'#v-load');v.classList.remove('view');void v.offsetWidth;v.classList.add('view');
   if(prev!==r)scrollTo(0,0);
 }
@@ -1970,6 +2245,7 @@ function openConfig(){
   const t=themeChoice();$$('#themes input').forEach(i=>i.checked=i.value===t);
   $('#c-theme').textContent=tr({dark:'Escuro',light:'Claro',auto:'Igual ao celular'}[t]);
   const n=tripEntries().length;$('#c-trips').textContent=n?String(n):'';
+  paintPriv();
   let b=0;try{for(let k=0;k<localStorage.length;k++){const key=localStorage.key(k);b+=(key.length+(localStorage.getItem(key)||'').length)*2}}catch(e){}
   $('#c-store').textContent=b<1048576?Math.max(1,Math.round(b/1024))+' KB':(b/1048576).toFixed(1).replace('.',',')+' MB';
 }
@@ -2441,7 +2717,7 @@ function pdfHTML(opt){
     </section>`}).join('');
   return`<div class="pdoc" style="--pa:${c.a};--pb:${c.b};--ps:${c.s};--pu:${c.u}">
     <header class="pcov"><div class="pcin">
-      <div class="pctop"><span class="pkick">Roteiro de viagem</span><span class="pbrand" data-noi18n><img src="logo.png" alt="">SLOW JET</span></div>
+      <div class="pctop"><span class="pkick">Roteiro de viagem</span><span class="pbrand" data-noi18n><img src="logo.png" alt="">SLOWJET</span></div>
       <h1>${esc(title)}</h1><p class="psub">${esc(when)}</p>
       <div class="pstats"><div><b>${nd}</b><span>${nd>1?'dias':'dia'}</span></div><div><b>${cities.length}</b><span>${cities.length>1?'cidades':'cidade'}</span></div><div><b>${all.length}</b><span>passeios</span></div><div><b>${fr}</b><span>grátis</span></div><div><b>${pr.length?rngP(lo,hi):'R$ 0'}</b><span>em ingressos</span></div></div>
       ${nd>1&&nd<=8?`<div class="ptl">${info.map(({i,city})=>`<div><i></i><b>Dia ${i+1}</b><span>${esc(shortD(i)||city)}</span></div>`).join('')}</div>`:''}
@@ -2452,7 +2728,7 @@ function pdfHTML(opt){
       <p class="pnote">Os preços são estimativas. Confira horários e valores antes de ir.</p></section>
     <p class="pk psec2">02 · Dia a dia</p>
     ${days}
-    ${opt.notas?`<section class="pnotes"><p class="pk">Anotações</p><h2>Para não esquecer</h2>${'<div class="pline"></div>'.repeat(12)}<footer class="pfoot"><b>Boa viagem!</b><span>Feito com Slow Jet</span></footer></section>`:''}
+    ${opt.notas?`<section class="pnotes"><p class="pk">Anotações</p><h2>Para não esquecer</h2>${'<div class="pline"></div>'.repeat(12)}<footer class="pfoot"><b>Boa viagem!</b><span>Feito com SLOWJET</span></footer></section>`:''}
   </div>`;
 }
 let h2pP=null;
@@ -2523,7 +2799,7 @@ function docxBlob(opt){
   let b='';
   // capa
   const stats=[[nd,nd>1?'dias':'dia'],[cities.length,cities.length>1?'cidades':'cidade'],[all.length,'passeios'],[fr,'grátis'],[pr.length?rngP(lo,hi):'R$ 0','em ingressos']];
-  b+=band(cellP(run(T('Roteiro de viagem'),{caps:true,sp:40,sz:16,color:W})+tab+run('SLOW JET',{b:true,sp:20,sz:16,color:W}))
+  b+=band(cellP(run(T('Roteiro de viagem'),{caps:true,sp:40,sz:16,color:W})+tab+run('SLOWJET',{b:true,sp:20,sz:16,color:W}))
     +cellP(run(x(title),{f:SER,b:true,sz:64,color:W}),{before:200,after:60})
     +cellP(run(x(when),{sz:22,color:W}),{after:240})
     +cellP(stats.map(([v,l],k)=>(k?run('     ',{sz:20}):'')+run(x(String(v)),{f:SER,b:true,sz:34,color:LT})+run(' '+T(l),{caps:true,sp:20,sz:14,color:W})).join('')),'',{pad:360});
@@ -2560,7 +2836,7 @@ function docxBlob(opt){
     });
   });
   if(opt.notas){b+=para(run(T('Anotações'),{b:true,caps:true,sp:40,sz:16,color:B}),{brk:true,after:40});b+=para(run(T('Para não esquecer'),{f:SER,b:true,sz:44}),{after:200});for(let k=0;k<12;k++)b+=para(run(' '),{bdr:'D9DEE6',after:200})}
-  b+=para(run(T('Boa viagem!'),{f:SER,b:true,sz:30,color:B})+run('   '+T('Feito com Slow Jet'),{caps:true,sp:30,sz:15,color:'8A919C'}),{before:400,jc:'center'});
+  b+=para(run(T('Boa viagem!'),{f:SER,b:true,sz:30,color:B})+run('   '+T('Feito com SLOWJET'),{caps:true,sp:30,sz:15,color:'8A919C'}),{before:400,jc:'center'});
   const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><w:body>${b}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="850" w:right="900" w:bottom="850" w:left="900" w:header="400" w:footer="400" w:gutter="0"/></w:sectPr></w:body></w:document>`;
   const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/><w:sz w:val="21"/><w:szCs w:val="21"/><w:color w:val="1F2328"/><w:lang w:val="${LOC()}"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="60" w:line="264" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style></w:styles>`;
   return zipStore([
@@ -2732,13 +3008,14 @@ document.addEventListener('click',async e=>{
   // início
   if(a==='new'){adding=false;go('#novo')}
   else if(a==='pf-rmphoto'){pfPhoto=null;paintAv($('#pf-av'),{name:$('#pf-name').value});b.hidden=true}
-  else if(a==='login')$('#acc-msg').textContent='O login vai funcionar quando o app tiver um servidor (já está nos planos). Por enquanto seus roteiros e seu perfil ficam salvos neste aparelho.';
+  else if(a==='login')go('#entrar');
+  else if(a==='ck-change'){try{localStorage.removeItem(CKKEY)}catch(x){}ckShow();paintPriv()}
   else if(a==='logout')$('#out-msg').textContent='Você ainda não entrou em nenhuma conta, então não há do que sair.';
   else if(a==='q-focus'){const q=$('#q-city');scrollTo({top:0,behavior:reduce()?'auto':'smooth'});q.focus({preventScroll:true})}
   else if(a==='hp'){const h=$('#hpop');h.scrollBy({left:+b.dataset.d*h.clientWidth*.8,behavior:reduce()?'auto':'smooth'})}
   else if(a==='cfg-open'){const p=$('#cfg-'+b.dataset.k),o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',String(o))}
   else if(a==='my-trips'){go('#inicio');setTimeout(()=>$('#hseg')?.scrollIntoView({behavior:reduce()?'auto':'smooth'}),80)}
-  else if(a==='share'){const u=location.origin+location.pathname;if(navigator.share)navigator.share({title:'Slow Jet',text:tr('Monte o roteiro da sua viagem:'),url:u}).catch(()=>{});else navigator.clipboard?.writeText(u).then(()=>{$('#share-msg').textContent='Link do app copiado! É só colar onde quiser.'},()=>{$('#share-msg').textContent='Link do app: '+u})}
+  else if(a==='share'){const u=location.origin+location.pathname;if(navigator.share)navigator.share({title:'SLOWJET',text:tr('Monte o roteiro da sua viagem:'),url:u}).catch(()=>{});else navigator.clipboard?.writeText(u).then(()=>{$('#share-msg').textContent='Link do app copiado! É só colar onde quiser.'},()=>{$('#share-msg').textContent='Link do app: '+u})}
   else if(a==='t-open'){
     const t=homeList[k];if(!t)return;
     if(!t.cur){const x=getSaved().find(y=>y.id===t.id);if(!x)return;S={...structuredClone(DEF),...structuredClone(x.data),savedId:x.id};picker=null;menuAt=null;curDay=0;nearSel=0;$('#t-note').textContent='';save()}
@@ -3021,18 +3298,105 @@ $('#savebox').addEventListener('submit',e=>{
     const data=combos.map(([o,d])=>{let s=series(o,d);const b=best(o,d);if(b)s=s.map(p=>({d:p.d,v:p.v*b.fac}));return{o,d,s,b}}).sort((a,b)=>a.s.at(-1).v-b.s.at(-1).v);
     const pl=pax>1?` para ${pax} adultos`:'';
     const trip=flex?` · ida e volta, de ${dur.min} a ${dur.max} dias`:(back?' · ida e volta':' · só ida');
+    const dd=s=>dlab(new Date(s+'T12:00'));
+    lastFl={data,label:(flex?`Datas flexíveis · ida e volta, de ${dur.min} a ${dur.max} dias`:`${dd(go)}${back?' – '+dd(back):''} · ${back?'ida e volta':'só ida'}`)+(pax>1?` · ${pax} adultos`:'')};
     $('#fl-res').hidden=false;$('#fl-cards').innerHTML=data.map((r,k)=>{const vs=r.s.map(p=>p.v),now=vs.at(-1);return`<article class="flc">
       <h3>${r.o} → ${r.d}</h3><p class="route">${esc(name(r.o))} para ${esc(name(r.d))}${trip}</p>
       <p class="flnow">${flex?'Mais barato hoje':'Preço hoje'}${pl}: <b>${fmt(now)}</b></p>
       ${r.b?`<p class="flbest"><b>Melhor data:</b> sai ${wd(r.b.go)} e volta ${wd(r.b.back)} (${r.b.du} dias)</p>`:''}
       ${chart(r.s,'ch-'+k)}
       <p class="flstats"><span><i style="background:#047857"></i>Menor: <b>${fmt(Math.min(...vs))}</b></span><span><i style="background:#d9480f"></i>Maior: <b>${fmt(Math.max(...vs))}</b></span><span>Últimos 30 dias (exemplo)</span></p>
-      <div class="acts3"><button type="button" class="savebtn" data-act="fl-track">Rastrear este voo</button></div><p class="trackmsg hint" role="status"></p>
+      <div class="acts3"><button type="button" class="savebtn" data-act="fl-track" data-k="${k}">Rastrear este voo</button></div><p class="trackmsg hint" role="status"></p>
       <details class="fltab"><summary>Ver os preços em tabela</summary><table><tr><th>Dia</th><th>Preço</th></tr>${r.s.slice().reverse().map(p=>`<tr><td>${dlab(p.d)}</td><td>${fmt(p.v)}</td></tr>`).join('')}</table></details>
     </article>`}).join('')||'<p>Escolha aeroportos de saída e de chegada diferentes.</p>';
     data.forEach((r,k)=>hover($('#ch-'+k),r.s));
+    markCards();
     $('#fl-res').hidden=false;$('#fl-res').scrollIntoView({behavior:'smooth',block:'start'});
   });
+  // ---------- avisos de preço (prévia: fica guardado no aparelho; o envio de verdade vem com o servidor) ----------
+  let lastFl=null;
+  const TKEY='mr-rastreios',MKEY='mr-avisomail';
+  const getTr=()=>{try{return JSON.parse(localStorage.getItem(TKEY))||[]}catch(e){return[]}};
+  const setTr=l=>{try{localStorage.setItem(TKEY,JSON.stringify(l))}catch(e){}};
+  const trKey=(o,d,label)=>o+'|'+d+'|'+label;
+  const spark=(vs,col)=>{const w=300,h=44,mn=Math.min(...vs),mx=Math.max(...vs),r=mx-mn||1;
+    const pts=vs.map((v,i)=>[(i/(vs.length-1)*w),(h-4-(v-mn)/r*(h-8))]);
+    const line=pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+    return`<svg class="tspark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,${h} ${line} ${w},${h}" fill="${col}" fill-opacity=".12"/><polyline points="${line}" fill="none" stroke="${col}" stroke-width="2.2" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/></svg>`};
+  function renderTr(){
+    const l=getTr(),box=$('#fl-trk');if(!box)return;box.hidden=!l.length;
+    $('#fl-trk-l').innerHTML=l.map(t=>{const vs=t.hist,now=vs.at(-1),wk=vs.at(-8)??vs[0],dif=now-wk,pc=Math.max(1,Math.round(Math.abs(dif)/wk*100)),down=dif<0;
+      return`<li class="tcard"><div class="thd"><div class="tinfo"><h3>${t.o} → ${t.d}</h3><p>${esc(name(t.o))} para ${esc(name(t.d))}</p><p>${esc(t.label)}</p></div>
+        <div class="tnow"><b>${fmt(now)}</b><span class="${down?'tdown':'tup'}">${down?'↓':'↑'} ${pc}%</span><small>em 7 dias</small></div></div>
+        ${spark(vs,down?'#14895a':'#e2531c')}
+        <p class="tchips">${t.email?`<span>✉️ ${esc(t.email)}</span>`:''}${t.push?'<span>🔔 Notificação no celular</span>':''}<span>🎯 ${t.target?`Abaixo de ${fmt(t.target)}`:'Sempre que cair'}</span></p>
+        <div class="tacts"><button type="button" class="btn line sm" data-act="tr-edit" data-id="${t.id}">Editar aviso</button>${t.email?`<button type="button" class="btn line sm" data-act="tr-mail" data-id="${t.id}">Ver exemplo do e-mail</button>`:''}<button type="button" class="btn line sm tstop" data-act="tr-stop" data-id="${t.id}">Parar de rastrear</button></div></li>`}).join('');
+  }
+  function markCards(){
+    if(!lastFl)return;const keys=new Set(getTr().map(t=>trKey(t.o,t.d,t.label)));
+    $$('#fl-cards .flc').forEach((c,k)=>{const r=lastFl.data[k],b=c.querySelector('[data-act="fl-track"]');if(!r||!b)return;
+      const on=keys.has(trKey(r.o,r.d,lastFl.label));b.textContent=on?'✓ Rastreando':'Rastrear este voo';b.classList.toggle('on',on)});
+  }
+  function sheetOf(html){const sh=document.createElement('div');sh.className='sheet';sh.innerHTML=html;document.body.appendChild(sh);
+    const close=()=>{sh.remove();document.removeEventListener('keydown',k1)};const k1=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',k1);
+    sh.addEventListener('click',e=>{if(e.target===sh||e.target.closest('[data-x]'))close()});return{sh,close}}
+  function openAlert(t,done){
+    const now=t.hist.at(-1);let mail=t.email;if(!t.id){try{mail=localStorage.getItem(MKEY)||''}catch(e){mail=''}}
+    const tg=t.target||Math.max(50,Math.round(now*.9/50)*50),emOn=t.id?!!t.email:true;
+    const{sh,close}=sheetOf(`<div class="in pdfin" role="dialog" aria-modal="true" aria-labelledby="al-h"><header><div><h2 id="al-h">Avisar quando o preço cair</h2><small>${t.o} → ${t.d} · hoje ${fmt(now)}</small></div><button type="button" class="btn sm line" data-x>Fechar</button></header>
+      <form class="pdfbody alform" novalidate>
+        <p class="lbl">Como quer ser avisado?</p>
+        <label class="alopt"><input type="checkbox" id="al-em" ${emOn?'checked':''}><span class="alic" aria-hidden="true">✉️</span><span class="altx"><b>Por e-mail</b><small>Chega um e-mail quando o preço baixar</small></span><i class="alck" aria-hidden="true"></i></label>
+        <div class="field alemail" ${emOn?'':'hidden'}><label for="al-mail">Seu e-mail</label><input type="email" id="al-mail" autocomplete="email" inputmode="email" placeholder="voce@email.com" value="${esc(mail||'')}" aria-describedby="al-mail-e"><p class="ferr" id="al-mail-e"></p></div>
+        <label class="alopt"><input type="checkbox" id="al-push" ${t.push?'checked':''}><span class="alic" aria-hidden="true">🔔</span><span class="altx"><b>Notificação no celular</b><small>Aparece na tela do celular, como uma mensagem</small></span><i class="alck" aria-hidden="true"></i></label>
+        <p class="ferr" id="al-ch-e"></p>
+        <p class="lbl">Quando avisar?</p>
+        <div class="alseg" role="radiogroup" aria-label="Quando avisar?"><label><input type="radio" name="al-when" value="any" ${t.target?'':'checked'}><span>Sempre que cair</span></label><label><input type="radio" name="al-when" value="below" ${t.target?'checked':''}><span>Abaixo de um valor</span></label></div>
+        <div class="field altg" ${t.target?'':'hidden'}><label for="al-tg">Avisar quando ficar abaixo de</label><div class="almoney"><span aria-hidden="true">R$</span><input type="number" id="al-tg" min="1" step="10" inputmode="numeric" value="${tg}" aria-describedby="al-tg-e"></div><p class="ferr" id="al-tg-e"></p></div>
+        <button type="submit" class="btn blue big">${t.id?'Salvar aviso':'Começar a rastrear'}</button>
+        <p class="hint">Prévia: o aviso fica guardado, mas os e-mails e as notificações de verdade só começam quando o app tiver servidor.</p>
+      </form></div>`);
+    const f=$('form',sh),em=$('#al-em',sh),push=$('#al-push',sh);
+    const sync=()=>{$('.alemail',sh).hidden=!em.checked;$('.altg',sh).hidden=$('input[name=al-when]:checked',sh).value!=='below'};
+    f.addEventListener('change',sync);
+    f.addEventListener('submit',e=>{e.preventDefault();
+      const m=$('#al-mail',sh).value.trim(),below=$('input[name=al-when]:checked',sh).value==='below',v=Math.round(+$('#al-tg',sh).value);
+      const err=(id,msg)=>{const p=$('#'+id,sh);p.textContent=msg;const inp=id==='al-ch-e'?null:$('#'+id.replace('-e',''),sh);if(inp)inp.setAttribute('aria-invalid',msg?'true':'false');return!msg};
+      let ok=err('al-ch-e',em.checked||push.checked?'':'Escolha pelo menos um jeito de ser avisado.');
+      if(em.checked)ok=err('al-mail-e',/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)?'':'Digite um e-mail válido, como voce@email.com.')&&ok;else err('al-mail-e','');
+      if(below)ok=err('al-tg-e',v>0?'':'Digite um valor maior que zero.')&&ok;else err('al-tg-e','');
+      if(!ok){($('[aria-invalid=true]',sh)||em).focus();return}
+      if(em.checked){try{localStorage.setItem(MKEY,m)}catch(x){}}
+      const it={id:t.id||Date.now().toString(36),o:t.o,d:t.d,label:t.label,hist:t.hist,email:em.checked?m:'',push:push.checked,target:below?v:0,created:t.created||Date.now()};
+      const l=getTr().filter(x=>x.id!==it.id&&trKey(x.o,x.d,x.label)!==trKey(it.o,it.d,it.label));l.unshift(it);setTr(l);
+      close();renderTr();markCards();done&&done(it);
+    });
+    $('#al-em',sh).focus();
+  }
+  function openMail(t){
+    const now=t.hist.at(-1),before=Math.round(now*1.09/10)*10,low=Math.min(...t.hist)>=now;
+    sheetOf(`<div class="in pdfin" role="dialog" aria-modal="true" aria-labelledby="ml-h"><header><div><h2 id="ml-h">Exemplo do e-mail</h2><small>É assim que o aviso vai chegar</small></div><button type="button" class="btn sm line" data-x>Fechar</button></header>
+      <div class="pdfbody"><div class="mlbox">
+        <div class="mlmeta"><p><b>De:</b> SLOWJET</p><p><b>Para:</b> ${esc(t.email)}</p><p><b>Assunto:</b> ✈️ ${t.o} → ${t.d} baixou para ${fmt(now)}</p></div>
+        <div class="mlbody">
+          <div class="mlbrand"><img src="logo.png" alt=""><span data-noi18n>SLOWJET</span></div>
+          <p class="mlkick">Aviso de preço</p>
+          <h3>A passagem baixou!</h3>
+          <p class="mlroute">${esc(name(t.o))} → ${esc(name(t.d))}<br><small>${esc(t.label)}</small></p>
+          <p class="mlprice"><s>${fmt(before)}</s><b>${fmt(now)}</b></p>
+          ${low?'<p class="mltag">Menor preço dos últimos 30 dias</p>':''}
+          <span class="mlbtn">Ver o voo</span>
+          <p class="mlfoot">Você recebe este aviso porque rastreia este voo no SLOWJET.<br><u>Parar de receber estes avisos</u></p>
+        </div></div>
+        <p class="hint">Prévia: nenhum e-mail é enviado ainda.</p></div></div>`);
+  }
+  $('#fl-trk')?.addEventListener('click',e=>{
+    const b=e.target.closest('button[data-id]');if(!b)return;const t=getTr().find(x=>x.id===b.dataset.id);if(!t)return;
+    if(b.dataset.act==='tr-edit')openAlert(t);
+    else if(b.dataset.act==='tr-mail')openMail(t);
+    else if(b.dataset.act==='tr-stop'){setTr(getTr().filter(x=>x.id!==t.id));renderTr();markCards();$('#fl-trk-msg').textContent=tr(`Você parou de rastrear ${t.o} → ${t.d}.`)}
+  });
+  renderTr();
   $('#view-flights').addEventListener('click',e=>{
     const b=e.target.closest('button');if(!b)return;const a=b.dataset.act;
     if(a==='fl-add')add(b.dataset.for);
@@ -3040,10 +3404,66 @@ $('#savebox').addEventListener('submit',e=>{
     else if(a==='fl-pax'){pax=Math.min(9,Math.max(1,pax+ +b.dataset.d));$('#fl-pax').textContent=pax+(pax>1?' adultos':' adulto')}
     else if(a==='fl-dur'){const k=b.dataset.k;dur[k]=Math.min(30,Math.max(1,dur[k]+ +b.dataset.d));if(dur.min>dur.max){if(k==='min')dur.max=dur.min;else dur.min=dur.max}
       $('#fl-dmin').textContent=dur.min+(dur.min>1?' dias':' dia');$('#fl-dmax').textContent=dur.max+(dur.max>1?' dias':' dia')}
-    else if(a==='fl-track'){const m=b.closest('.flc').querySelector('.trackmsg');m.textContent='O rastreio automático vai funcionar quando o app tiver um servidor. Por enquanto é só a prévia.'}
+    else if(a==='fl-track'&&lastFl){const r=lastFl.data[+b.dataset.k];if(!r)return;const m=b.closest('.flc').querySelector('.trackmsg');
+      const old=getTr().find(x=>trKey(x.o,x.d,x.label)===trKey(r.o,r.d,lastFl.label));
+      openAlert(old||{o:r.o,d:r.d,label:lastFl.label,hist:r.s.map(p=>Math.round(p.v))},()=>{m.textContent=tr('Pronto! Este voo aparece em "Voos rastreados", no alto da página.')})}
   });
 }
 
+// ---------- conta (prévia), aceite dos termos e aviso de cookies ----------
+const TERMS_V='1',TERMS_D='2026-12-28',AKEY='mr-aceites',CKKEY='mr-cookies';
+const getAce=()=>{try{return JSON.parse(localStorage.getItem(AKEY))||[]}catch(e){return[]}};
+function saveAce(rec){const l=getAce();l.unshift(rec);try{localStorage.setItem(AKEY,JSON.stringify(l.slice(0,20)))}catch(e){}}
+const getCk=()=>{try{return JSON.parse(localStorage.getItem(CKKEY))}catch(e){return null}};
+// quando houver estatística, ela só liga se isto for verdadeiro
+function cookiesOk(){const c=getCk();return!!c&&c.escolha==='aceito'}
+const dtFull=iso=>{const d=new Date(iso);return d.toLocaleDateString(LOC(),{day:'2-digit',month:'2-digit',year:'numeric'})+' · '+d.toLocaleTimeString(LOC(),{hour:'2-digit',minute:'2-digit'})};
+function ckShow(){$('#ckbar').hidden=!!getCk()}
+function ckSet(v){try{localStorage.setItem(CKKEY,JSON.stringify({escolha:v,em:new Date().toISOString(),versao:TERMS_V,vigencia:TERMS_D}))}catch(e){}$('#ckbar').hidden=true;paintPriv()}
+$('#ckbar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ckSet(b.dataset.act==='ck-yes'?'aceito':'recusado')});
+function paintPriv(){
+  const a=getAce()[0],c=getCk();if(!$('#c-acc'))return;
+  $('#c-acc').textContent=a?tr(`Você aceitou os Termos e a Política em ${dtFull(a.em)} (versão ${a.versao}).`):tr('Você ainda não aceitou os termos. O aceite acontece ao criar uma conta.');
+  $('#c-ck').textContent=c?tr(c.escolha==='aceito'?`Cookies opcionais: aceitos em ${dtFull(c.em)}.`:`Cookies opcionais: recusados em ${dtFull(c.em)}.`):tr('Cookies opcionais: você ainda não escolheu.');
+}
+let lgMode='in';
+function lgSet(m){lgMode=m;
+  $('#lg-tab-in').setAttribute('aria-selected',String(m==='in'));$('#lg-tab-up').setAttribute('aria-selected',String(m==='up'));
+  $$('#v-login .lgup').forEach(x=>x.hidden=m!=='up');$$('#v-login .lgin').forEach(x=>x.hidden=m!=='in');
+  $('#lg-go').textContent=tr(m==='up'?'Criar conta':'Entrar');$('#h-login').textContent=tr(m==='up'?'Crie sua conta':'Entre no SLOWJET');
+  $('#lg-pw').autocomplete=m==='up'?'new-password':'current-password';
+  $$('#lg-f .ferr').forEach(p=>p.textContent='');$$('#lg-f [aria-invalid]').forEach(i=>i.removeAttribute('aria-invalid'));$('#lg-msg').textContent='';
+}
+function openLogin(){lgSet(lgMode)}
+function lgErr(id,msg){$('#'+id+'-e').textContent=msg?tr(msg):'';const i=$('#'+id);if(msg)i.setAttribute('aria-invalid','true');else i.removeAttribute('aria-invalid');return!msg}
+function lgTermsOk(){return lgErr('lg-terms',$('#lg-terms').checked?'':'Para criar a conta, marque que aceita os Termos de Uso e a Política de Privacidade.')}
+function lgAccept(via,mail){
+  saveAce({tipo:'cadastro',via,email:mail||'',versao:TERMS_V,vigencia:TERMS_D,novidades:$('#lg-news').checked,idioma:LANG,em:new Date().toISOString()});paintPriv();
+}
+$('#v-login').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const a=b.dataset.act;
+  if(a==='lg-mode')lgSet(b.dataset.m);
+  else if(a==='lg-eye'){const i=$('#lg-pw'),on=i.type==='password';i.type=on?'text':'password';b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',tr(on?'Esconder senha':'Mostrar senha'));b.classList.toggle('on',on)}
+  else if(a==='lg-forgot')$('#lg-msg').textContent=tr('Prévia: quando o app tiver servidor, enviaremos um link para você criar uma nova senha.');
+  else if(a==='lg-google'){
+    if(lgMode==='up'){if(!lgTermsOk()){$('#lg-terms').focus();return}lgAccept('Google','');$('#lg-msg').textContent=tr('Seu aceite dos termos foi registrado. Prévia: o login com Google começa quando o app tiver servidor.')}
+    else $('#lg-msg').textContent=tr('Prévia: o login com Google começa quando o app tiver servidor.');
+  }
+});
+$('#lg-f').addEventListener('submit',e=>{e.preventDefault();
+  const up=lgMode==='up',m=$('#lg-mail').value.trim(),pw=$('#lg-pw').value;
+  let ok=true;
+  if(up)ok=lgErr('lg-name',$('#lg-name').value.trim()?'':'Digite seu nome.')&&ok;
+  ok=lgErr('lg-mail',/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)?'':'Digite um e-mail válido, como voce@email.com.')&&ok;
+  ok=lgErr('lg-pw',!pw?'Digite sua senha.':(up&&pw.length<8?'A senha precisa ter pelo menos 8 caracteres.':''))&&ok;
+  if(up)ok=lgTermsOk()&&ok;
+  if(!ok){$('#lg-f [aria-invalid=true]').focus();return}
+  $('#lg-pw').value='';// a senha nunca é guardada
+  if(up){lgAccept('e-mail',m);$('#lg-msg').textContent=tr('Seu aceite dos termos foi registrado. Prévia: a conta de verdade será criada quando o app tiver servidor.')}
+  else $('#lg-msg').textContent=tr('Prévia: o login começa quando o app tiver servidor.');
+});
+ckShow();
+document.addEventListener('click',e=>{if(e.target.closest('a[href="#termos"],a[href="#privacidade"]'))inApp++});
 // ---------- app instalável (PWA) ----------
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
