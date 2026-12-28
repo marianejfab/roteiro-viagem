@@ -539,10 +539,13 @@ details.fltab td,details.fltab th{text-align:left;padding:3px 8px;border-bottom:
 .nexts{display:grid;gap:10px;margin:0 16px 16px}
 .nxt{position:relative;display:flex;align-items:center;min-height:74px;width:100%;padding:12px 16px;border:1px solid var(--line);border-radius:22px;overflow:hidden;text-align:left;color:var(--ink);
   background:var(--card2) linear-gradient(160deg,var(--gl1),transparent 55%);box-shadow:inset 0 1px 0 var(--glrim)}
-.nmap{position:absolute;inset:0 0 0 auto;width:48%;background-color:var(--card2);background-repeat:no-repeat;filter:saturate(.6) brightness(.8);
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 55%);mask-image:linear-gradient(90deg,transparent,#000 55%)}
-:root[data-theme=light] .nmap{filter:saturate(.7)}
-.nmap i{position:absolute;left:60px;top:36px;width:14px;height:14px;margin:-7px;border-radius:50%;background:var(--blue);border:3px solid #fff;box-shadow:0 0 0 4px rgba(59,130,246,.3)}
+.nmap{position:absolute;inset:0 0 0 auto;width:56%;overflow:hidden;background-color:var(--card2);filter:saturate(.8) brightness(.88) contrast(.95);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.08) 12%,rgba(0,0,0,.3) 26%,rgba(0,0,0,.62) 42%,rgba(0,0,0,.88) 58%,#000 72%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.08) 12%,rgba(0,0,0,.3) 26%,rgba(0,0,0,.62) 42%,rgba(0,0,0,.88) 58%,#000 72%)}
+.nmap img{position:absolute;width:256px;height:256px;max-width:none;pointer-events:none}
+.nmap::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--card2) 0%,transparent 45%),linear-gradient(0deg,rgba(0,0,0,.18),transparent 40%)}
+:root[data-theme=light] .nmap{filter:saturate(.75)}
+:root[data-theme=light] .nmap::after{background:linear-gradient(90deg,var(--card2) 0%,transparent 45%)}
+.nmap i{position:absolute;z-index:1;left:62%;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:var(--blue);border:3px solid #fff;box-shadow:0 0 0 4px rgba(59,130,246,.3)}
 .ntx{position:relative;flex:1;min-width:0}
 .ntx small{display:block;color:var(--mute);font-size:14px}
 .ntx small b{color:var(--blue3)}
@@ -649,6 +652,116 @@ input[type=date]{cursor:pointer}
 #popular .hmore small{color:var(--mute)}
 .sarw>#popular~.hparr{top:calc(50% - 12px)}
 .sarw>#regs~.hparr{top:25px}.sarw>#regs~.hparr.prev{left:-8px}.sarw>#regs~.hparr.next{right:-8px}
+/* campo de busca sem a linha azul quando está ativo */
+.search input[type=search]:focus{border-color:var(--line);box-shadow:inset 0 1px 0 var(--glrim),0 0 0 3px rgba(127,140,160,.14),var(--glsh)}
+input:focus,select:focus,textarea:focus{border-color:rgba(127,140,160,.55);box-shadow:0 0 0 3px rgba(127,140,160,.14)}
+/* região escolhida: azul por igual, sem a faixa escura embaixo */
+.regs button[aria-pressed=true]{border:1px solid transparent;background-color:#3b82f6;background-image:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 60%);background-repeat:no-repeat;background-clip:padding-box;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 12px rgba(59,130,246,.18)}
+/* todos os botões azuis: azul por igual, sem faixa escura embaixo e com sombra leve */
+.btn.blue,.newtrip .plus,.hpop .hmore b,.flights button.primary,#popular .hmore b{background-color:#3b82f6;background-image:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 60%);background-repeat:no-repeat;background-clip:padding-box;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 12px rgba(59,130,246,.18)}
+/* ===== botão e janela do PDF ===== */
+.pdfbtn{display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;column-gap:14px;align-items:center;width:100%;margin:14px 0 4px;padding:14px 16px;border:1px solid var(--line);border-radius:20px;text-align:left;color:var(--ink);cursor:pointer;
+  background:var(--card) linear-gradient(160deg,var(--gl1),transparent 60%);box-shadow:inset 0 1px 0 var(--glrim),var(--glsh)}
+.pdfbtn>span{grid-row:1/3;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(var(--tt-green),.15)}
+.pdfbtn>span svg{width:22px;height:22px;stroke:var(--tt-gtx)}
+.pdfbtn b{font-size:16px}.pdfbtn small{grid-column:2;color:var(--mute);font-size:13px}
+.pdfbtn i{grid-row:1/3;grid-column:3;font-style:normal;font-size:22px;color:var(--mute)}
+.sheet .in.pdfin{height:auto;max-height:92vh;overflow:auto}
+.pdfbody{padding:0 20px max(24px,env(safe-area-inset-bottom))}
+.pdfbody .lbl{margin:4px 0 10px;font-weight:700}
+.pdfcols{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:14px}
+.pdfbody .lbl.sm{font-size:14px;margin:2px 0 8px;color:var(--mute);font-weight:600}
+.pdfsw{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:12px}
+.pdfsw .sw{position:relative;cursor:pointer}
+.pdfsw input[type=radio]{position:absolute;opacity:0;pointer-events:none}
+.pdfsw span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.7);box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform .15s;font-weight:700;font-size:20px;color:var(--mute)}
+.pdfsw .cst span{background:conic-gradient(#ef4444,#f59e0b,#22c55e,#06b6d4,#6366f1,#d946ef,#ef4444);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.pdfsw input[type=color]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0}
+.pdfsw input:checked+span{transform:scale(1.12);box-shadow:0 0 0 3px var(--bg),0 0 0 5px #3b82f6}
+.pdfsw input:focus-visible+span{outline:3px solid #3b82f6;outline-offset:3px}
+.pdfc{display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer}
+.pdfc input{position:absolute;opacity:0;pointer-events:none}
+.pv{position:relative;display:block;width:100%;aspect-ratio:3/4;border-radius:12px;background:#fff;border:2px solid var(--line);overflow:hidden;box-shadow:0 6px 16px rgba(0,0,0,.18);transition:transform .15s}
+.pv i{position:absolute;display:block}
+.pvb{left:0;right:0;top:0;height:30%;background:var(--pa)}
+.pvt{left:12%;top:11%;width:56%;height:7%;border-radius:3px;background:#fff;opacity:.9}
+.pvl{left:12%;top:40%;width:76%;height:5%;border-radius:3px;background:var(--ps)}
+.pvl.s{top:50%;width:52%}
+.pvd{left:12%;right:12%;top:62%;display:flex!important;flex-direction:column;gap:7%;height:30%}
+.pvd u{display:flex;align-items:center;height:22%;border-radius:3px;background:var(--ps);position:relative}
+.pvd u::before{content:"";width:16%;aspect-ratio:1;border-radius:50%;background:var(--pb);margin-left:4%}
+.pvn{font-weight:700;font-size:14px;color:var(--mute)}
+.pdfc input:checked+.pv{border-color:var(--blue);transform:translateY(-3px);box-shadow:0 0 0 3px rgba(59,130,246,.25),0 10px 22px rgba(0,0,0,.22)}
+.pdfc input:checked~.pvn{color:var(--ink)}
+.pdfc input:focus-visible+.pv{outline:3px solid var(--blue);outline-offset:2px}
+.pdfopt{display:flex;align-items:center;gap:10px;padding:10px 2px;font-weight:600;cursor:pointer}
+.pdfopt input{width:20px;height:20px;accent-color:#3b82f6}
+.pdfbody .btn.big{width:100%;margin-top:12px}
+.pdfbody .btn.line.big{margin-top:10px}
+.pdfbody .hint{text-align:center;margin:10px 0 0}
+/* ===== o documento do PDF (montado escondido e baixado direto) ===== */
+#pdfdoc{display:none}
+#pdfdoc.pdfgen{display:block;position:fixed;left:-12000px;top:0;width:703px;background:#fff;z-index:-1}
+.pdoc{--serif:Georgia,"Times New Roman",serif;width:100%;max-width:703px;margin:0 auto;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1f2328;background:#fff;font-size:12px;line-height:1.45}
+.pdoc *{box-sizing:border-box}
+.pcov{background:var(--pa);color:#fff;border-radius:14px;padding:9px}
+.pcin{border:1px solid rgba(255,255,255,.35);border-radius:9px;padding:24px 28px 20px}
+.pctop{display:flex;justify-content:space-between;align-items:center}
+.pkick{text-transform:uppercase;letter-spacing:.3em;font-size:9.5px;opacity:.85}
+.pbrand{display:flex;align-items:center;gap:7px;font-weight:800;letter-spacing:.14em;font-size:9.5px}
+.pbrand img{width:22px;height:22px;border-radius:6px;background:#fff;padding:2px}
+.pcov h1{font-family:var(--serif);font-weight:700;font-size:44px;line-height:1.05;margin:16px 0 6px;color:#fff;letter-spacing:-.01em}
+.psub{font-size:13.5px;margin:0;opacity:.92}
+.pstats{display:flex;gap:30px;margin:20px 0 0;flex-wrap:wrap}
+.pstats b{display:block;font-family:var(--serif);font-size:24px;line-height:1;color:var(--ps)}
+.pstats span{display:block;margin-top:6px;text-transform:uppercase;letter-spacing:.16em;font-size:8.5px;opacity:.85}
+.ptl{display:flex;margin-top:24px;position:relative}
+.ptl::before{content:"";position:absolute;left:6%;right:6%;top:7px;border-top:1px dashed rgba(255,255,255,.5)}
+.ptl div{flex:1;text-align:center;position:relative}
+.ptl i{display:block;width:14px;height:14px;border-radius:50%;background:var(--ps);margin:0 auto 7px;box-shadow:0 0 0 3px var(--pa)}
+.ptl b{display:block;font-size:10.5px}
+.ptl span{display:block;font-size:9.5px;opacity:.8;margin-top:1px}
+.pk{margin:0 0 4px;color:var(--pb);text-transform:uppercase;letter-spacing:.22em;font-size:9px;font-weight:700}
+.psec{margin-top:24px}
+.psec2{margin:26px 0 0}
+.pdoc h2{font-family:var(--serif);font-size:25px;font-weight:700;margin:0 0 3px;color:#1f2328;line-height:1.15}
+.plead{color:#5b616b;margin:0 0 12px;font-size:12px}
+.ptab{width:100%;border-collapse:collapse;font-size:11.5px}
+.ptab th{text-align:left;font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:#7a808a;font-weight:600;padding:0 8px 7px;border-bottom:1.5px solid #1f2328}
+.ptab td{padding:8px;border-bottom:1px solid #e7e3dc}
+.ptab .pn{color:var(--pb);font-weight:700;width:34px}
+.ptab .r{text-align:right}.ptab .c{text-align:center}
+.pnote{color:#80868f;font-size:10px;margin:7px 0 0}
+.pday{margin-top:12px}
+.pdh{background:var(--pa);color:#fff;border-radius:12px;padding:15px 20px;display:flex;justify-content:space-between;align-items:flex-end;gap:14px}
+.pdh .pk{color:var(--ps);opacity:.95}
+.pdh h2{color:#fff;font-size:22px}
+.pds{margin:3px 0 0;font-size:11px;opacity:.9}
+.pdp{text-align:right;flex:none}
+.pdp b{display:block;font-family:var(--serif);font-size:21px;line-height:1.1;color:var(--ps)}
+.pdp span{font-size:8px;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+.pmimg{display:block;width:100%;height:auto;aspect-ratio:1000/360;object-fit:cover;border-radius:10px;margin-top:8px;border:1px solid #e3e6ea}
+.prows{list-style:none;margin:4px 0 0;padding:0}
+.prow{display:flex;gap:14px;align-items:flex-start;padding:10px 2px 9px;border-bottom:1px solid #ebe7e0}
+.ptime{flex:none;width:38px;font-weight:700;color:var(--pb);font-size:11px;padding-top:2px}
+.pinf{flex:1;min-width:0}
+.pinf h3{margin:0 0 3px;font-size:13px;font-weight:700;color:#1f2328}
+.pinf h3 span{border-bottom:1.5px solid var(--pu);padding-bottom:1px}
+.pinf p{margin:0;color:#6b717b;font-size:10.5px}
+.pinf a{color:var(--pb);font-weight:600;text-decoration:none}
+.ppr{flex:none;text-align:right;padding-top:1px}
+.ppr .pval{font-family:var(--serif);font-size:13.5px;font-weight:700;color:#1f2328}
+.pfree{color:#2e7d32;font-weight:700;font-size:11.5px}
+.pq{color:#80868f;font-weight:600;font-size:11px}
+.pleg{list-style:none;padding:5px 0 4px 54px;color:#80868f;font-size:10px}
+.plun{color:var(--pb);font-weight:600}
+.pempty{color:#80868f;margin:10px 0 0}
+.pnotes{margin-top:24px}
+.pline{height:26px;border-bottom:1px solid #dcd8d0}
+.pfoot{margin-top:24px;padding-top:12px;border-top:1px solid #e3e0da;display:flex;justify-content:center;gap:12px;align-items:baseline;color:#8a909a;font-size:9px;letter-spacing:.2em;text-transform:uppercase}
+.pfoot b{font-family:var(--serif);font-size:16px;letter-spacing:0;text-transform:none;color:var(--pb)}
+/* fotos de Meus roteiros mais baixas */
+.trip .ph{aspect-ratio:21/9}
 </style>
 </head>
 <body>
@@ -674,10 +787,10 @@ input[type=date]{cursor:pointer}
     <span><span class="ttl">Criar um roteiro</span><br><span class="sub">Escolha a cidade e o app monta <b>todos os dias</b></span></span>
     <span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" class="ico"><path d="M12 5v14M5 12h14"/></svg></span>
   </button>
-  <h2 class="hsec">Inspire-se</h2>
-  <div class="hpopw"><div class="hpop" id="hpop"></div><button type="button" class="hparr prev" data-act="hp" data-d="-1" aria-label="Ver sugestões anteriores" hidden><svg viewBox="0 0 24 24" class="ico"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="hparr next" data-act="hp" data-d="1" aria-label="Ver mais sugestões"><svg viewBox="0 0 24 24" class="ico"><path d="M9 5l7 7-7 7"/></svg></button></div>
   <h2 class="hsec" id="hseg">Meus roteiros</h2>
   <div class="trips" id="trips"></div>
+  <h2 class="hsec">Inspire-se</h2>
+  <div class="hpopw"><div class="hpop" id="hpop"></div><button type="button" class="hparr prev" data-act="hp" data-d="-1" aria-label="Ver sugestões anteriores" hidden><svg viewBox="0 0 24 24" class="ico"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="hparr next" data-act="hp" data-d="1" aria-label="Ver mais sugestões"><svg viewBox="0 0 24 24" class="ico"><path d="M9 5l7 7-7 7"/></svg></button></div>
 </section>
 
 <!-- PERFIL -->
@@ -765,7 +878,7 @@ input[type=date]{cursor:pointer}
     <button type="button" class="clear" id="q-clear" aria-label="Limpar" hidden>×</button>
   </div>
   <div id="q-box" hidden><p class="lbl" id="q-lbl">Cidades</p><ul class="results" id="q-res" role="listbox" aria-labelledby="q-lbl"></ul></div>
-  <div id="pop-box"><div class="regs" id="regs" role="group" aria-label="Filtrar por região"><button type="button" data-r="" aria-pressed="true">🌎 Todos</button><button type="button" data-r="br" aria-pressed="false">🏖️ Brasil</button><button type="button" data-r="am" aria-pressed="false">🌄 Américas</button><button type="button" data-r="eu" aria-pressed="false">🏰 Europa</button><button type="button" data-r="as" aria-pressed="false">⛩️ Ásia e Oriente</button></div><p class="lbl">Destinos populares</p><div class="dest" id="popular"></div></div>
+  <div id="pop-box"><div class="regs" id="regs" role="group" aria-label="Filtrar por região"><button type="button" data-r="" aria-pressed="true">🌎 Todos</button><button type="button" data-r="br" aria-pressed="false">🏖️ Brasil</button><button type="button" data-r="am" aria-pressed="false">🌄 Américas</button><button type="button" data-r="eu" aria-pressed="false">🏰 Europa</button><button type="button" data-r="as" aria-pressed="false">⛩️ Ásia</button><button type="button" data-r="af" aria-pressed="false">🦁 África</button><button type="button" data-r="oc" aria-pressed="false">🐨 Oceania</button></div><p class="lbl">Destinos populares</p><div class="dest" id="popular"></div></div>
 </section>
 
 <!-- PRÉVIA DA CIDADE -->
@@ -840,13 +953,14 @@ input[type=date]{cursor:pointer}
         <a class="icon-btn glass" href="#inicio" aria-label="Voltar ao início"><svg viewBox="0 0 24 24" class="ico"><path d="M15 5l-7 7 7 7"/></svg></a>
         <div class="grp glass">
           <button type="button" class="icon-btn" data-act="full" aria-label="Mapa em tela cheia"><svg viewBox="0 0 24 24" class="ico"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
-          <button type="button" class="icon-btn" data-act="print" aria-label="Imprimir"><svg viewBox="0 0 24 24" class="ico"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg></button>
+          <button type="button" class="icon-btn" data-act="print" aria-label="Gerar PDF"><svg viewBox="0 0 24 24" class="ico"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg></button>
         </div>
       </div>
       <a class="vm glass" id="gm" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" class="ico" style="width:18px;height:18px"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>Abrir no Google Maps</a>
     </div>
     <div>
       <div class="ttl2"><h1 id="t-name"></h1><div class="kp" id="kpis"></div></div>
+      <button type="button" class="pdfbtn" data-act="pdf"><span aria-hidden="true"><svg viewBox="0 0 24 24" class="ico"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><b>Gerar PDF do roteiro</b><small>Escolha as cores e salve</small><i aria-hidden="true">›</i></button>
       <p class="hint" id="t-note"></p>
       <div class="daytabs" id="daytabs" role="group" aria-label="Escolher o dia"></div>
       <div id="day"></div>
@@ -978,7 +1092,7 @@ const I18={
 // explorar
 'Para onde você vai?':['Where are you going?','¿A dónde vas?'],'Qual a próxima cidade?':["What's the next city?",'¿Cuál es la próxima ciudad?'],'Digite 2 letras ou escolha um destino.':['Type 2 letters or pick a destination.','Escribe 2 letras o elige un destino.'],
 'Buscar uma cidade':['Search for a city','Buscar una ciudad'],'Cidade':['City','Ciudad'],'Cidades':['Cities','Ciudades'],'Limpar':['Clear','Borrar'],'Filtrar por região':['Filter by region','Filtrar por región'],
-'🌎 Todos':['🌎 All','🌎 Todos'],'🏖️ Brasil':['🏖️ Brazil','🏖️ Brasil'],'🌄 Américas':['🌄 Americas','🌄 Américas'],'🏰 Europa':['🏰 Europe','🏰 Europa'],'⛩️ Ásia e Oriente':['⛩️ Asia & Middle East','⛩️ Asia y Oriente'],
+'🌎 Todos':['🌎 All','🌎 Todos'],'🏖️ Brasil':['🏖️ Brazil','🏖️ Brasil'],'🌄 Américas':['🌄 Americas','🌄 Américas'],'🏰 Europa':['🏰 Europe','🏰 Europa'],'⛩️ Ásia':['⛩️ Asia','⛩️ Asia'],
 'Destinos populares':['Popular destinations','Destinos populares'],'Procurando…':['Searching…','Buscando…'],'Nenhuma cidade encontrada.':['No city found.','No se encontró ninguna ciudad.'],
 'Não foi possível buscar agora. Confira a internet e tente de novo.':["Couldn't search right now. Check your internet and try again.",'No se pudo buscar ahora. Revisa tu internet e inténtalo de nuevo.'],
 'Carregando…':['Loading…','Cargando…'],'Mapa da cidade com os lugares mais famosos. Arraste para os lados para girar.':['City map with the most famous places. Drag sideways to rotate.','Mapa de la ciudad con los lugares más famosos. Arrastra hacia los lados para girar.'],
@@ -1048,6 +1162,27 @@ const I18={
 'Rastrear este voo':['Track this flight','Seguir este vuelo'],'Ver os preços em tabela':['See prices as a table','Ver los precios en tabla'],
 'O rastreio automático vai funcionar quando o app tiver um servidor. Por enquanto é só a prévia.':['Automatic tracking will work once the app has a server. For now this is just a preview.','El seguimiento automático funcionará cuando la app tenga un servidor. Por ahora es solo una vista previa.'],
 'Data':['Date','Fecha'],
+'Não foi possível gerar o arquivo. Tente de novo.':['Couldn\'t create the file. Please try again.','No se pudo crear el archivo. Inténtalo de nuevo.'],
+'Rubi':['Ruby','Rubí'],'Ou escolha qualquer cor na cartela':['Or pick any color from the chart','O elige cualquier color de la paleta'],'Outra cor':['Other color','Otro color'],'Escolher outra cor':['Pick another color','Elegir otro color'],'Cartela de cores':['Color chart','Paleta de colores'],
+'Desenhando os mapas…':['Drawing the maps…','Dibujando los mapas…'],'Pausa para o almoço':['Lunch break','Pausa para almorzar'],'em ingressos':['in tickets','en entradas'],'cidades':['cities','ciudades'],'cidade':['city','ciudad'],
+'01 · Visão geral':['01 · Overview','01 · Visión general'],'Os dias':['The days','Los días'],'Resumo de cada dia da viagem.':['A summary of each day of the trip.','Resumen de cada día del viaje.'],'02 · Dia a dia':['02 · Day by day','02 · Día a día'],
+'Para não esquecer':['Don\'t forget','Para no olvidar'],'Boa viagem!':['Have a great trip!','¡Buen viaje!'],'Ingressos':['Tickets','Entradas'],'Personalizada':['Custom','Personalizada'],'Consultar':['Check','Consultar'],'Pago':['Paid','Pago'],
+'O PDF é baixado direto no seu aparelho.':['The PDF downloads straight to your device.','El PDF se descarga directo en tu dispositivo.'],'Gerando PDF…':['Creating PDF…','Creando PDF…'],
+'Montando o seu roteiro, só um instante…':['Putting your itinerary together, just a moment…','Armando tu itinerario, un momento…'],
+'Não foi possível gerar o PDF. Confira a internet e tente de novo.':['Couldn\'t create the PDF. Check your internet and try again.','No se pudo crear el PDF. Revisa tu internet e inténtalo de nuevo.'],
+'Gerar PDF':['Create PDF','Crear PDF'],'Gerar PDF do roteiro':['Create itinerary PDF','Crear PDF del itinerario'],'Escolha as cores e salve':['Pick the colors and save','Elige los colores y guarda'],
+'Um documento organizado para guardar, imprimir ou enviar':['A tidy document to keep, print or send','Un documento ordenado para guardar, imprimir o enviar'],
+'Escolha as cores do seu PDF':['Choose your PDF colors','Elige los colores de tu PDF'],'Oceano':['Ocean','Océano'],'Floresta':['Forest','Bosque'],'Pôr do sol':['Sunset','Atardecer'],
+'Incluir o mapa de cada dia':['Include each day\'s map','Incluir el mapa de cada día'],'Incluir página para anotações':['Include a notes page','Incluir página para notas'],
+'Baixar PDF':['Download PDF','Descargar PDF'],'Vai abrir a janela de impressão. Em "Destino", escolha "Salvar como PDF".':['The print window will open. Under "Destination", choose "Save as PDF".','Se abrirá la ventana de impresión. En "Destino", elige "Guardar como PDF".'],
+'Baixar para editar no Google Docs':['Download to edit in Google Docs','Descargar para editar en Google Docs'],
+'Baixa um arquivo do Word (.docx) com as mesmas cores, que abre no Google Docs.':['Downloads a Word file (.docx) with the same colors that opens in Google Docs.','Descarga un archivo de Word (.docx) con los mismos colores, que se abre en Google Docs.'],
+'Para editar: abra o Google Drive, envie o arquivo e toque em "Abrir com Documentos Google".':['To edit: open Google Drive, upload the file and tap "Open with Google Docs".','Para editar: abre Google Drive, sube el archivo y toca "Abrir con Documentos de Google".'],
+'Abrir o Google Drive':['Open Google Drive','Abrir Google Drive'],'Roteiro de viagem':['Travel itinerary','Itinerario de viaje'],'Roteiro':['Itinerary','Itinerario'],'Resumo dos dias':['Day overview','Resumen de los días'],
+'Dia':['Day','Día'],'Paradas':['Stops','Paradas'],'Deslocamento':['Travel time','Traslados'],'Anotações':['Notes','Notas'],'Ver no mapa':['View on map','Ver en el mapa'],
+'Os preços são estimativas. Confira horários e valores antes de ir.':['Prices are estimates. Check opening hours and prices before you go.','Los precios son estimaciones. Revisa horarios y precios antes de ir.'],
+'Feito com Slow Jet':['Made with Slow Jet','Hecho con Slow Jet'],'Nenhum passeio neste dia ainda.':['No places on this day yet.','Aún no hay lugares en este día.'],'Mapa do dia':['Day map','Mapa del día'],
+'🦁 África':['🦁 Africa','🦁 África'],'🐨 Oceania':['🐨 Oceania','🐨 Oceanía'],'Austrália':['Australia','Australia'],'Nova Zelândia':['New Zealand','Nueva Zelanda'],'Polinésia Francesa':['French Polynesia','Polinesia Francesa'],'Egito':['Egypt','Egipto'],'Marrocos':['Morocco','Marruecos'],'África do Sul':['South Africa','Sudáfrica'],'Zimbábue':['Zimbabwe','Zimbabue'],'Quênia':['Kenya','Kenia'],'Angola':['Angola','Angola'],'Canadá':['Canada','Canadá'],'Uruguai':['Uruguay','Uruguay'],'Cuba':['Cuba','Cuba'],'República Dominicana':['Dominican Republic','República Dominicana'],'Cidade do México':['Mexico City','Ciudad de México'],'São Francisco':['San Francisco','San Francisco'],'Montevidéu':['Montevideo','Montevideo'],'Cidade do Cabo':['Cape Town','Ciudad del Cabo'],'Cairo':['Cairo','El Cairo'],'Marrakech':['Marrakesh','Marrakech'],
 'Buscar outra cidade':['Search another city','Buscar otra ciudad'],'Digite o nome de qualquer lugar':['Type the name of any place','Escribe el nombre de cualquier lugar'],
 'Escolher passeio':['Choose a place','Elegir lugar'],'Buscar pelo nome (ex.: museu, praia…)':['Search by name (e.g. museum, beach…)','Buscar por nombre (ej.: museo, playa…)'],'Sugestões mais perto':['Closest suggestions','Sugerencias más cercanas'],
 '© colaboradores do OpenStreetMap':['© OpenStreetMap contributors','© colaboradores de OpenStreetMap'],'colaboradores do OpenStreetMap':['OpenStreetMap contributors','colaboradores de OpenStreetMap'],'Opções':['Options','Opciones'],
@@ -1060,6 +1195,7 @@ const I18={
 };
 // frases com partes que mudam (números, nomes): [modelo, inglês, espanhol]
 const I18P=[
+[/^Dia (\d+) de (\d+)$/,'Day $1 of $2','Día $1 de $2'],
 [/^1 dia$/,'1 day','1 día'],[/^(\d+) dias$/,'$1 days','$1 días'],[/^1 parada$/,'1 stop','1 parada'],[/^(\d+) paradas$/,'$1 stops','$1 paradas'],
 [/^(\d+) passeios$/,'$1 places','$1 lugares'],[/^1 adulto$/,'1 adult','1 adulto'],[/^(\d+) adultos$/,'$1 adults','$1 adultos'],
 [/^(\d+) roteiros?$/,'$1 trips','$1 itinerarios'],[/^Dia (\d+)$/,'Day $1','Día $1'],[/^em (\d+) dias$/,'in $1 days','en $1 días'],
@@ -1095,6 +1231,7 @@ const I18P=[
 [/^Com esse filtro achamos poucos passeios em (.+); alguns dias ficaram mais curtos\. Você pode adicionar passeios ou escolher "Misturados"\.$/,'With this filter we found few places in $1; some days are shorter. You can add places or choose "Mixed".','Con este filtro encontramos pocos lugares en $1; algunos días quedaron más cortos. Puedes agregar lugares o elegir "Mezclados".'],
 [/^Não encontramos a cidade "(.+)"\. Toque em "Adicionar outra cidade" e escolha da lista\.$/,'We couldn\'t find the city "$1". Tap "Add another city" and pick from the list.','No encontramos la ciudad "$1". Toca "Agregar otra ciudad" y elige de la lista.'],
 [/^Procurando (.+) no mapa…$/,'Looking for $1 on the map…','Buscando $1 en el mapa…'],
+[/^Pronto! O arquivo "(.+)" foi baixado\.$/,'Done! The file "$1" was downloaded.','¡Listo! Se descargó el archivo "$1".'],
 [/^Opções para (.+)$/,'Options for $1','Opciones para $1'],[/^Dias em (.+)$/,'Days in $1','Días en $1'],[/^Um dia a menos em (.+)$/,'One day less in $1','Un día menos en $1'],[/^Um dia a mais em (.+)$/,'One more day in $1','Un día más en $1'],
 [/^(.+) ·$/,'$1 ·','$1 ·'],
 [/^(.+) para (.+)$/,'$1 to $2','$1 a $2'],
@@ -1766,10 +1903,12 @@ function homeExtras(all){
   const start=t=>{const[y,m,d]=t.data.set.date.split('-').map(Number);return new Date(y,m-1,d)};
   const up=all.map((t,k)=>({...t,k})).filter(t=>t.data.set?.date&&!t.w.past).sort((a,b)=>start(a)-start(b)).slice(0,2);
   const when=t=>{const n=Math.round((start(t)-today)/864e5);return n<=0?'acontecendo agora':n===1?'amanhã':`em ${n} dias`};
-  const pin=c=>{if(!c?.lat)return'';const z=13,n=2**z,x=(c.lon+180)/360*n,r=c.lat*Math.PI/180,y=(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n;
-    return` style="background-image:url('${tileUrl(z,Math.floor(x),Math.floor(y))}');background-position:${-Math.round((x%1)*256-60)}px ${-Math.round((y%1)*256-36)}px"`};
+  // mapinha: 3x3 quadradinhos no zoom 14, com o ponto no meio da parte visível
+  const pin=c=>{if(!c?.lat)return'';const z=14,n=2**z,x=(c.lon+180)/360*n,r=c.lat*Math.PI/180,y=(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n,fx=Math.floor(x),fy=Math.floor(y);let h='';
+    for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const tx=fx+i,ty=fy+j;h+=tileImg(z,((tx%n)+n)%n,ty,`left:calc(62% + ${Math.round((tx-x)*256)}px);top:calc(50% + ${Math.round((ty-y)*256)}px)`)}
+    return h};
   const NX='<span class="nchev" aria-hidden="true">›</span>';
-  $('#nexts').innerHTML=up.length?up.map((t,i)=>`<button type="button" class="nxt" data-act="t-open" data-k="${t.k}"><span class="nmap"${pin(t.data.cities[0])}><i></i></span>
+  $('#nexts').innerHTML=up.length?up.map((t,i)=>`<button type="button" class="nxt" data-act="t-open" data-k="${t.k}"><span class="nmap">${pin(t.data.cities[0])}<i></i></span>
       <span class="ntx"><small>${i?'Depois':'Próxima viagem'} · <b>${when(t)}</b></small><strong>${esc(t.name)}</strong></span>${NX}</button>`).join('')
     :all.length?`<button type="button" class="nxt" data-act="my-trips"><span class="ntx"><small>Próxima viagem</small><strong>Marque a data de um roteiro</strong></span>${NX}</button>`
     :`<button type="button" class="nxt" data-act="new"><span class="ntx"><small>Próxima viagem</small><strong>Planeje a primeira</strong></span>${NX}</button>`;
@@ -1871,7 +2010,48 @@ const POP=[
   ['Bogotá','Colômbia','CO',4.5981,-74.0758,'Bogotá','am'],
   ['Pequim','China','CN',39.9042,116.4074,'Cidade Proibida','as'],
   ['Hong Kong','China','HK',22.2783,114.1747,'Ilha de Hong Kong','as'],
-  ['Hanói','Vietnã','VN',21.0278,105.8342,'Hanói','as']
+  ['Hanói','Vietnã','VN',21.0278,105.8342,'Hanói','as'],
+  ['São Paulo','Brasil','BR',-23.5614,-46.6559,'Museu de Arte de São Paulo','br'],
+  ['Brasília','Brasil','BR',-15.7939,-47.8828,'Catedral Metropolitana de Brasília','br'],
+  ['Bonito','Brasil','BR',-21.1261,-56.4836,'Gruta do Lago Azul','br'],
+  ['Lençóis Maranhenses','Brasil','BR',-2.7469,-42.8264,'Parque Nacional dos Lençóis Maranhenses','br'],
+  ['Ouro Preto','Brasil','BR',-20.3856,-43.5035,'Ouro Preto','br'],
+  ['Porto de Galinhas','Brasil','BR',-8.5039,-35.0067,'Porto de Galinhas','br'],
+  ['Manaus','Brasil','BR',-3.13,-60.0234,'Teatro Amazonas','br'],
+  ['Paraty','Brasil','BR',-23.2178,-44.7131,'Paraty','br'],
+  ['Jericoacoara','Brasil','BR',-2.7975,-40.5137,'Parque Nacional de Jericoacoara','br'],
+  ['Curitiba','Brasil','BR',-25.4284,-49.2733,'Jardim Botânico de Curitiba','br'],
+  ['Cidade do México','México','MX',19.4326,-99.1332,'Zócalo','am'],
+  ['Orlando','Estados Unidos','US',28.5383,-81.3792,'Walt Disney World','am'],
+  ['Miami','Estados Unidos','US',25.7617,-80.1918,'Miami Beach','am'],
+  ['Las Vegas','Estados Unidos','US',36.1147,-115.1728,'Las Vegas Strip','am'],
+  ['São Francisco','Estados Unidos','US',37.7749,-122.4194,'Ponte Golden Gate','am'],
+  ['Toronto','Canadá','CA',43.6532,-79.3832,'CN Tower','am'],
+  ['Montevidéu','Uruguai','UY',-34.9011,-56.1645,'Montevidéu','am'],
+  ['Punta del Este','Uruguai','UY',-34.9475,-54.9338,'Punta del Este','am'],
+  ['Havana','Cuba','CU',23.1136,-82.3666,'Havana','am'],
+  ['Punta Cana','República Dominicana','DO',18.5601,-68.3725,'Punta Cana','am'],
+  ['Lima','Peru','PE',-12.0464,-77.0428,'Lima','am'],
+  ['San Pedro de Atacama','Chile','CL',-22.9087,-68.1997,'San Pedro de Atacama','am'],
+  ['Ushuaia','Argentina','AR',-54.8019,-68.303,'Ushuaia','am'],
+  ['Cairo','Egito','EG',30.0444,31.2357,'Pirâmides de Gizé','af'],
+  ['Marrakech','Marrocos','MA',31.6295,-7.9811,'Praça Jemaa el-Fna','af'],
+  ['Cidade do Cabo','África do Sul','ZA',-33.9249,18.4241,'Montanha da Mesa','af'],
+  ['Casablanca','Marrocos','MA',33.5731,-7.5898,'Mesquita Hassan II','af'],
+  ['Chefchaouen','Marrocos','MA',35.1688,-5.2636,'Chefchaouen','af'],
+  ['Victoria Falls','Zimbábue','ZW',-17.9243,25.8572,'Cataratas Vitória','af'],
+  ['Sharm el-Sheikh','Egito','EG',27.9158,34.33,'Sharm el-Sheikh','af'],
+  ['Masai Mara','Quênia','KE',-1.4061,35.0081,'Masai Mara','af'],
+  ['Luanda','Angola','AO',-8.839,13.2894,'Luanda','af'],
+  ['Sydney','Austrália','AU',-33.8568,151.2153,'Ópera de Sydney','oc'],
+  ['Melbourne','Austrália','AU',-37.8136,144.9631,'Melbourne','oc'],
+  ['Brisbane','Austrália','AU',-27.4698,153.0251,'Brisbane','oc'],
+  ['Cairns','Austrália','AU',-16.9186,145.7781,'Grande Barreira de Coral','oc'],
+  ['Uluru','Austrália','AU',-25.3444,131.0369,'Uluru','oc'],
+  ['Auckland','Nova Zelândia','NZ',-36.8485,174.7633,'Auckland','oc'],
+  ['Wellington','Nova Zelândia','NZ',-41.2865,174.7762,'Wellington','oc'],
+  ['Rotorua','Nova Zelândia','NZ',-38.1368,176.2497,'Rotorua','oc'],
+  ['Bora Bora','Polinésia Francesa','PF',-16.5004,-151.7415,'Bora Bora','oc']
 ];
 function openDest(){
   $('#h-dest').textContent=adding?'Qual a próxima cidade?':'Para onde você vai?';
@@ -2156,6 +2336,299 @@ function drawMap(i){
   tmap=m;
 }
 
+// ---------- PDF do roteiro (4 conjuntos de cores + cartela) ----------
+const PDFC={
+  oceano:{n:'Oceano',a:'#1e3a8a',b:'#2f6fe0',s:'#eaf0ff'},
+  floresta:{n:'Floresta',a:'#0f5132',b:'#14895a',s:'#e6f4ec'},
+  sol:{n:'Pôr do sol',a:'#9a3412',b:'#e2531c',s:'#fdeee5'},
+  rubi:{n:'Rubi',a:'#a3201a',b:'#c8352b',s:'#fbecea'}
+};
+const PDFSW=['#7c3aed','#db2777','#be123c','#a16207','#4d7c0f','#0d9488','#0e7490','#1d4ed8','#7c2d12','#334155'];
+const PDFK='mr-pdfcor';
+const capF=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s,dayDateC=i=>capF(dayDate(i));
+function pdfChoice(){try{const v=localStorage.getItem(PDFK);return PDFC[v]||/^#[0-9a-f]{6}$/i.test(v||'')?v:'oceano'}catch(e){return'oceano'}}
+function mixHex(h,m,t){const p=(s,i)=>parseInt(s.slice(i,i+2),16);return'#'+[1,3,5].map(i=>Math.round(p(h,i)+(p(m,i)-p(h,i))*t).toString(16).padStart(2,'0')).join('')}
+function lumHex(h){return[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0)}
+// monta a paleta: de um conjunto pronto ou de qualquer cor escolhida
+function palOf(k){
+  let c=PDFC[k];
+  if(!c){const b=/^#[0-9a-f]{6}$/i.test(k||'')?k.toLowerCase():'#2f6fe0';let a=b,t=0;while(lumHex(a)>.09&&t<10){a=mixHex(a,'#000000',.15);t++}
+    c={n:'Personalizada',a,b:lumHex(b)>.3?a:b,s:mixHex(b,'#ffffff',.88)}}
+  return{...c,u:mixHex(c.b,'#ffffff',.55)};
+}
+// desenho simples (reserva, se o mapa real não carregar)
+function pdfMap(d,c){
+  const P=d.stops.map(id=>S.pois[id]).filter(Boolean);if(!P.length)return'';
+  const legs=(d.route?.legs||[]).map(l=>l.coords||[]).filter(x=>x.length>1);
+  const all=[...P.map(p=>[p.lat,p.lon]),...legs.flat()];
+  const la=all.map(x=>x[0]),lo=all.map(x=>x[1]),k=Math.cos((Math.min(...la)+Math.max(...la))/2*Math.PI/180);
+  const W=1000,H=360,pad=45,x0=Math.min(...lo)*k,x1=Math.max(...lo)*k,y0=Math.min(...la),y1=Math.max(...la);
+  const sc=Math.min((W-2*pad)/Math.max(x1-x0,1e-6),(H-2*pad)/Math.max(y1-y0,1e-6)),ox=(W-(x1-x0)*sc)/2,oy=(H-(y1-y0)*sc)/2;
+  const X=lon=>(ox+(lon*k-x0)*sc).toFixed(1),Y=lat=>(H-oy-(lat-y0)*sc).toFixed(1);
+  const path=legs.map(co=>`<polyline points="${co.map(p=>X(p[1])+','+Y(p[0])).join(' ')}"/>`).join('');
+  const straight=legs.length?'':`<polyline points="${P.map(p=>X(p.lon)+','+Y(p.lat)).join(' ')}" stroke-dasharray="8 10"/>`;
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Arial,sans-serif"><rect width="${W}" height="${H}" fill="${c.s}"/>
+    <g fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">${path}${straight}</g>
+    <g fill="none" stroke="${c.b}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">${path}${straight}</g>
+    ${P.map((p,i)=>`<circle cx="${X(p.lon)}" cy="${Y(p.lat)}" r="17" fill="${c.a}" stroke="#fff" stroke-width="4"/><text x="${X(p.lon)}" y="${Y(p.lat)}" dy="6" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">${i+1}</text>`).join('')}</svg>`;
+  return'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+}
+// mapa de verdade: junta os quadradinhos do mapa no zoom mais próximo que cabe o caminho todo
+function pdfTile(u){return new Promise(r=>{const im=new Image();im.crossOrigin='anonymous';const to=setTimeout(()=>r(null),8000);im.onload=()=>{clearTimeout(to);r(im)};im.onerror=()=>{clearTimeout(to);r(null)};im.src=u})}
+async function dayMapImg(d,c){
+  const P=d.stops.map(id=>S.pois[id]).filter(Boolean);if(!P.length)return'';
+  const legs=d.route?.legs||[];
+  const segs=P.slice(1).map((p,i)=>{const l=legs[i],co=l?.coords?.length>1?l.coords:null;return{co:co||[[P[i].lat,P[i].lon],[p.lat,p.lon]],dash:!co||l?.mode==='metro'||l?.approx}});
+  const pts=[...P.map(p=>[p.lat,p.lon]),...segs.flatMap(s=>s.co)];
+  const W=1000,H=360,pad=50;
+  const wx=(lon,z)=>(lon+180)/360*256*2**z,wy=(lat,z)=>{const s=Math.sin(lat*Math.PI/180);return(.5-Math.log((1+s)/(1-s))/(4*Math.PI))*256*2**z};
+  // zoom "quebrado": o caminho ocupa o máximo do quadro (quadradinhos de um zoom acima, reduzidos)
+  const x0s=pts.map(p=>wx(p[1],0)),y0s=pts.map(p=>wy(p[0],0));
+  const ew=Math.max(Math.max(...x0s)-Math.min(...x0s),1e-9),eh=Math.max(Math.max(...y0s)-Math.min(...y0s),1e-9);
+  const zf=Math.max(3,Math.min(17,Math.log2(Math.min((W-2*pad)/ew,(H-2*pad)/eh)))),z=Math.min(18,Math.ceil(zf)),k=2**(zf-z),T=256*k;
+  const WX=lon=>wx(lon,z)*k,WY=lat=>wy(lat,z)*k;
+  const xs=pts.map(p=>WX(p[1])),ys=pts.map(p=>WY(p[0]));
+  const ox=(Math.max(...xs)+Math.min(...xs))/2-W/2,oy=(Math.max(...ys)+Math.min(...ys))/2-H/2,n=2**z;
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');g.imageSmoothingQuality='high';
+  g.fillStyle='#eef0f3';g.fillRect(0,0,W,H);
+  const alt=useAlt,url=(x,y)=>alt?`https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/${z}/${y}/${x}`:`https://tile.openstreetmap.org/${z}/${x}/${y}.png`;
+  const jobs=[];
+  for(let tx=Math.floor(ox/T);tx<=Math.floor((ox+W)/T);tx++)for(let ty=Math.floor(oy/T);ty<=Math.floor((oy+H)/T);ty++){
+    if(ty<0||ty>=n)continue;const x=((tx%n)+n)%n;
+    jobs.push(pdfTile(url(x,ty)).then(im=>{if(im)g.drawImage(im,tx*T-ox,ty*T-oy,T+.6,T+.6);return!!im}));
+  }
+  if(!(await Promise.all(jobs)).some(Boolean))return'';
+  g.fillStyle='rgba(255,255,255,.14)';g.fillRect(0,0,W,H);
+  const X=lon=>WX(lon)-ox,Y=lat=>WY(lat)-oy;
+  g.lineCap=g.lineJoin='round';
+  const line=(s,w,col)=>{g.beginPath();s.co.forEach((p,i)=>i?g.lineTo(X(p[1]),Y(p[0])):g.moveTo(X(p[1]),Y(p[0])));g.lineWidth=w;g.strokeStyle=col;g.stroke()};
+  segs.forEach(s=>{g.setLineDash([]);line(s,12,'#fff')});
+  segs.forEach(s=>{g.setLineDash(s.dash?[2,12]:[]);line(s,s.dash?7:6,c.b)});g.setLineDash([]);
+  P.forEach((p,i)=>{const x=X(p.lon),y=Y(p.lat);g.beginPath();g.arc(x,y,18,0,Math.PI*2);g.fillStyle=c.a;g.fill();g.lineWidth=4;g.strokeStyle='#fff';g.stroke();
+    g.fillStyle='#fff';g.font='800 17px Arial,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(String(i+1),x,y+1)});
+  const at=alt?'Esri · © OpenStreetMap':'© OpenStreetMap';g.font='12px Arial,sans-serif';const tw=g.measureText(at).width+12;
+  g.fillStyle='rgba(255,255,255,.85)';g.fillRect(W-tw,H-20,tw,20);g.fillStyle='#555';g.textAlign='right';g.textBaseline='middle';g.fillText(at,W-6,H-10);
+  try{return cv.toDataURL('image/jpeg',.9)}catch(e){return''}
+}
+function pdfLeg(l){
+  const m=MODES[l.mode]?l.mode:'foot';let s=`${MODES[m].word} · ${fmtDur(l.dur)}`;
+  if(m==='metro'&&l.lines?.length)s+=' · '+l.lines.map(x=>`${LINEW[x.mode]||'linha'} ${esc(x.name)}${x.to?` até ${esc(x.to)}`:''}`).join(', depois ');
+  else s+=' · '+fmtDist(l.dist);
+  return s;
+}
+const hm=t=>`${String(Math.floor(t/60)%24).padStart(2,'0')}:${String(Math.round(t%60)).padStart(2,'0')}`;
+const rngP=(lo,hi)=>lo===hi?brl(lo):`${brl(lo)}–${hi.toLocaleString(LOC())}`;
+function pdfHTML(opt){
+  const c=opt.pal,own=S.savedId&&getSaved().find(x=>x.id===S.savedId),title=own?own.name:tripTitle();
+  const all=S.days.flatMap(d=>d.stops.map(id=>S.pois[id])),pr=all.filter(p=>p.price);
+  const lo=pr.reduce((s,p)=>s+p.price[0],0),hi=pr.reduce((s,p)=>s+p.price[1],0),fr=all.filter(p=>p.paid===false).length;
+  const cities=[...new Set(S.cities.map(cityShort).filter(Boolean))],nd=S.days.length,p2=n=>String(n).padStart(2,'0');
+  const d0=dayDateC(0),dN=dayDateC(nd-1),when=d0?(nd>1?`${d0} – ${dN}`:d0):cities.join(' · ');
+  const shortD=i=>{if(!S.set.date)return'';const[y,m,d]=S.set.date.split('-').map(Number);return new Date(y,m-1,d+i).toLocaleDateString(LOC(),{weekday:'short',day:'numeric',month:'short'}).replace(/\./g,'')};
+  const info=S.days.map((d,i)=>{const legs=d.route?.legs||[],ps=d.stops.map(id=>S.pois[id]),dp=ps.filter(p=>p.price);
+    return{d,i,ps,city:cityShort(S.cities[d.city]||{}),dt:dayDateC(i),mv:legs.reduce((s,l)=>s+l.dur,0),n:ps.length,dp,lo:dp.reduce((s,p)=>s+p.price[0],0),hi:dp.reduce((s,p)=>s+p.price[1],0)}});
+  const price=p=>p.paid===false?'<b class="pfree">Grátis</b>':p.paid===true&&p.price?`<b class="pval">${rngP(p.price[0],p.price[1])}</b>`:p.paid===true?'<b class="pval">Pago</b>':'<span class="pq">Consultar</span>';
+  const days=info.map(({d,i,city,dt,mv,n,dp,lo,hi})=>{
+    const tl=timeline(d);
+    const rows=tl.rows.map(({p,i:s,leg,lun,from})=>`${lun?'<li class="pleg plun">🍽️ <span>Pausa para o almoço</span></li>':''}${leg?`<li class="pleg">${LEGI[leg.mode]||'🚶'} <span>${pdfLeg(leg)}</span></li>`:''}
+      <li class="prow"><span class="ptime">${hm(from)}</span><div class="pinf"><h3><span>${esc(p.name)}</span></h3><p>${emo(p.cat)} ${esc(CATS[p.cat]?.label||'Atração')} · <a href="https://www.google.com/maps/search/?api=1&query=${p.lat.toFixed(6)},${p.lon.toFixed(6)}">Ver no mapa</a></p></div><div class="ppr">${price(p)}</div></li>`).join('');
+    const map=opt.mapa&&n?(opt.maps?.[i]||pdfMap(d,c)):'';
+    return`<section class="pday"><div class="pdtop">
+      <div class="pdh"><div><p class="pk">Dia ${p2(i+1)} de ${p2(nd)}</p><h2>${esc(dt||city)}</h2><p class="pds"><span>${esc(city)}</span> · <span>${n} ${n===1?'parada':'paradas'}</span>${n>1?` · <span>deslocamento ${fmtDur(mv)}</span>`:''}</p></div>
+        <div class="pdp"><b>${dp.length?rngP(lo,hi):'Grátis'}</b><span>em ingressos</span></div></div>
+      ${map?`<img class="pmimg" src="${map}" width="1000" height="360" alt="">`:''}</div>
+      ${n?`<ol class="prows">${rows}</ol>`:'<p class="pempty">Nenhum passeio neste dia ainda.</p>'}
+    </section>`}).join('');
+  return`<div class="pdoc" style="--pa:${c.a};--pb:${c.b};--ps:${c.s};--pu:${c.u}">
+    <header class="pcov"><div class="pcin">
+      <div class="pctop"><span class="pkick">Roteiro de viagem</span><span class="pbrand" data-noi18n><img src="logo.png" alt="">SLOW JET</span></div>
+      <h1>${esc(title)}</h1><p class="psub">${esc(when)}</p>
+      <div class="pstats"><div><b>${nd}</b><span>${nd>1?'dias':'dia'}</span></div><div><b>${cities.length}</b><span>${cities.length>1?'cidades':'cidade'}</span></div><div><b>${all.length}</b><span>passeios</span></div><div><b>${fr}</b><span>grátis</span></div><div><b>${pr.length?rngP(lo,hi):'R$ 0'}</b><span>em ingressos</span></div></div>
+      ${nd>1&&nd<=8?`<div class="ptl">${info.map(({i,city})=>`<div><i></i><b>Dia ${i+1}</b><span>${esc(shortD(i)||city)}</span></div>`).join('')}</div>`:''}
+    </div></header>
+    <section class="psec"><p class="pk">01 · Visão geral</p><h2>Os dias</h2><p class="plead">Resumo de cada dia da viagem.</p>
+      <table class="ptab"><thead><tr><th></th><th>Data</th><th>Cidade</th><th class="c">Paradas</th><th>Deslocamento</th><th class="r">Ingressos</th></tr></thead>
+      <tbody>${info.map(({i,city,dt,mv,n,dp,lo,hi})=>`<tr><td class="pn">${p2(i+1)}</td><td><b>${esc(dt||'—')}</b></td><td>${esc(city)}</td><td class="c">${n}</td><td>${n>1?fmtDur(mv):'—'}</td><td class="r">${dp.length?rngP(lo,hi):'<span class="pfree">Grátis</span>'}</td></tr>`).join('')}</tbody></table>
+      <p class="pnote">Os preços são estimativas. Confira horários e valores antes de ir.</p></section>
+    <p class="pk psec2">02 · Dia a dia</p>
+    ${days}
+    ${opt.notas?`<section class="pnotes"><p class="pk">Anotações</p><h2>Para não esquecer</h2>${'<div class="pline"></div>'.repeat(12)}<footer class="pfoot"><b>Boa viagem!</b><span>Feito com Slow Jet</span></footer></section>`:''}
+  </div>`;
+}
+let h2pP=null;
+function loadH2P(){return h2pP||(h2pP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';s.onload=()=>window.html2pdf?ok(window.html2pdf):no(new Error('h2p'));s.onerror=()=>{h2pP=null;s.remove();no(new Error('h2p'))};document.head.appendChild(s)}))}
+async function pdfBuild(opt,step){
+  const pal=palOf(opt.cor);
+  const h2pJob=loadH2P();
+  let maps=[];if(opt.mapa){step&&step(tr('Desenhando os mapas…'));maps=await Promise.all(S.days.map(d=>dayMapImg(d,pal).catch(()=>'')))}
+  const h2p=await h2pJob;step&&step(tr('Montando o seu roteiro, só um instante…'));
+  let box=$('#pdfdoc');if(!box){box=document.createElement('div');box.id='pdfdoc';document.body.appendChild(box)}
+  box.innerHTML=pdfHTML({...opt,pal,maps});box.classList.add('pdfgen');
+  await Promise.all([...box.querySelectorAll('img')].map(im=>im.complete?0:new Promise(r=>{im.onload=im.onerror=r})));
+  await new Promise(r=>setTimeout(r,60));
+  const w=h2p().set({margin:[12,12,13,12],image:{type:'jpeg',quality:.94},
+    enableLinks:true,html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff'},
+    jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},
+    pagebreak:{mode:['css'],avoid:['.pmimg','.pdh','.prow','.pleg','.pdtop','.pcov','.ptab tr','.psec h2','.pfoot','.pnotes']}
+  }).from(box.firstElementChild);
+  return{w,done:()=>{box.innerHTML='';box.classList.remove('pdfgen')}};
+}
+async function makePdf(opt,step){
+  const own=S.savedId&&getSaved().find(x=>x.id===S.savedId);
+  const name=`${tr('Roteiro')} - ${own?own.name:tripTitle()}`.replace(/[\\/:*?"<>|]+/g,'').slice(0,80)+'.pdf';
+  const b=await pdfBuild(opt,step);
+  try{await b.w.save(name);return name}finally{b.done()}
+}
+// ---------- arquivo editável (.docx) para abrir no Google Docs ou no Word ----------
+const unEsc=s=>{const t=document.createElement("textarea");t.innerHTML=s;return t.value};
+const CRCT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(b){let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRCT[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
+function zipStore(files){
+  const enc=new TextEncoder(),parts=[],cen=[];let off=0;
+  const u16=v=>[v&255,(v>>>8)&255],u32=v=>[v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255];
+  for(const[name,data]of files){
+    const nb=enc.encode(name),db=data instanceof Uint8Array?data:enc.encode(data),crc=crc32(db);
+    const lh=new Uint8Array([...u32(0x04034b50),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(crc),...u32(db.length),...u32(db.length),...u16(nb.length),...u16(0)]);
+    parts.push(lh,nb,db);
+    cen.push(new Uint8Array([...u32(0x02014b50),...u16(20),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(crc),...u32(db.length),...u32(db.length),...u16(nb.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(off)]),nb);
+    off+=lh.length+nb.length+db.length;
+  }
+  const cl=cen.reduce((s,a)=>s+a.length,0);
+  const end=new Uint8Array([...u32(0x06054b50),...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(cl),...u32(off),...u16(0)]);
+  return new Blob([...parts,...cen,end],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+}
+function dataUrlBytes(u){const b=atob(u.split(',')[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+function docxBlob(opt){
+  const c=palOf(opt.cor),hx=v=>v.slice(1).toUpperCase(),A=hx(c.a),B=hx(c.b),SF=hx(c.s),U=hx(c.u);
+  const x=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const T=s=>x(tr(s)),SER='Georgia',TW=10106;
+  const rels=[],media=[];
+  const link=u=>{const id='rL'+(rels.length+1);rels.push(`<Relationship Id="${id}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="${x(u)}" TargetMode="External"/>`);return id};
+  const run=(t,o={})=>`<w:r><w:rPr>${o.f?`<w:rFonts w:ascii="${o.f}" w:hAnsi="${o.f}" w:cs="${o.f}"/>`:''}${o.b?'<w:b/>':''}${o.i?'<w:i/>':''}${o.caps?'<w:caps/>':''}${o.color?`<w:color w:val="${o.color}"/>`:''}${o.sp?`<w:spacing w:val="${o.sp}"/>`:''}${o.sz?`<w:sz w:val="${o.sz}"/><w:szCs w:val="${o.sz}"/>`:''}${o.u?`<w:u w:val="single" w:color="${o.u}"/>`:''}</w:rPr><w:t xml:space="preserve">${t}</w:t></w:r>`;
+  const tab='<w:r><w:tab/></w:r>';
+  const para=(runs,o={})=>`<w:p><w:pPr>${o.keep?'<w:keepNext/>':''}${o.brk?'<w:pageBreakBefore/>':''}${o.bdr?`<w:pBdr><w:bottom w:val="single" w:sz="${o.bdrSz||4}" w:space="6" w:color="${o.bdr}"/></w:pBdr>`:''}${o.fill?`<w:shd w:val="clear" w:color="auto" w:fill="${o.fill}"/>`:''}${o.tabs?`<w:tabs>${o.tabs}</w:tabs>`:''}<w:spacing w:before="${o.before??0}" w:after="${o.after??60}"/>${o.ind?`<w:ind w:left="${o.ind}"/>`:''}${o.jc?`<w:jc w:val="${o.jc}"/>`:''}</w:pPr>${runs}</w:p>`;
+  const img=(url,i)=>{const id='rI'+(media.length+1),nm=`map${media.length+1}.jpeg`;media.push([nm,dataUrlBytes(url)]);
+    rels.push(`<Relationship Id="${id}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/${nm}"/>`);
+    const cx=TW*635,cy=Math.round(cx*360/1000),n=media.length;
+    return para(`<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${n}" name="${T('Mapa do dia')} ${i+1}"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${n}" name="${nm}"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${id}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`,{before:100,after:80})};
+  const cellP=(runs,o={})=>`<w:p><w:pPr><w:spacing w:before="${o.before??0}" w:after="${o.after??0}"/>${o.jc?`<w:jc w:val="${o.jc}"/>`:''}</w:pPr>${runs}</w:p>`;
+  const band=(left,right,o={})=>`<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/><w:tblBorders><w:top w:val="nil"/><w:left w:val="nil"/><w:bottom w:val="nil"/><w:right w:val="nil"/><w:insideH w:val="nil"/><w:insideV w:val="nil"/></w:tblBorders><w:tblCellMar><w:top w:w="${o.pad??220}" w:type="dxa"/><w:left w:w="300" w:type="dxa"/><w:bottom w:w="${o.pad??220}" w:type="dxa"/><w:right w:w="300" w:type="dxa"/></w:tblCellMar></w:tblPr>
+    <w:tr>${right?`<w:tc><w:tcPr><w:tcW w:w="3700" w:type="pct"/><w:shd w:val="clear" w:color="auto" w:fill="${A}"/><w:vAlign w:val="bottom"/></w:tcPr>${left}</w:tc><w:tc><w:tcPr><w:tcW w:w="1300" w:type="pct"/><w:shd w:val="clear" w:color="auto" w:fill="${A}"/><w:vAlign w:val="bottom"/></w:tcPr>${right}</w:tc>`:`<w:tc><w:tcPr><w:tcW w:w="5000" w:type="pct"/><w:shd w:val="clear" w:color="auto" w:fill="${A}"/></w:tcPr>${left}</w:tc>`}</w:tr></w:tbl>`;
+  const own=S.savedId&&getSaved().find(v=>v.id===S.savedId),title=own?own.name:tripTitle();
+  const all=S.days.flatMap(d=>d.stops.map(id=>S.pois[id])),pr=all.filter(p=>p.price);
+  const lo=pr.reduce((s,p)=>s+p.price[0],0),hi=pr.reduce((s,p)=>s+p.price[1],0),fr=all.filter(p=>p.paid===false).length;
+  const cities=[...new Set(S.cities.map(cityShort).filter(Boolean))],nd=S.days.length,p2=n=>String(n).padStart(2,'0');
+  const d0=dayDateC(0),dN=dayDateC(nd-1),when=d0?(nd>1?`${d0} – ${dN}`:d0):cities.map(tr).join(' · ');
+  const W='FFFFFF',LT=SF,GR='6B717B',GR2='80868F';
+  let b='';
+  // capa
+  const stats=[[nd,nd>1?'dias':'dia'],[cities.length,cities.length>1?'cidades':'cidade'],[all.length,'passeios'],[fr,'grátis'],[pr.length?rngP(lo,hi):'R$ 0','em ingressos']];
+  b+=band(cellP(run(T('Roteiro de viagem'),{caps:true,sp:40,sz:16,color:W})+tab+run('SLOW JET',{b:true,sp:20,sz:16,color:W}))
+    +cellP(run(x(title),{f:SER,b:true,sz:64,color:W}),{before:200,after:60})
+    +cellP(run(x(when),{sz:22,color:W}),{after:240})
+    +cellP(stats.map(([v,l],k)=>(k?run('     ',{sz:20}):'')+run(x(String(v)),{f:SER,b:true,sz:34,color:LT})+run(' '+T(l),{caps:true,sp:20,sz:14,color:W})).join('')),'',{pad:360});
+  // visão geral
+  b+=para(run(T('01 · Visão geral'),{b:true,caps:true,sp:40,sz:16,color:B}),{before:360,after:40});
+  b+=para(run(T('Os dias'),{f:SER,b:true,sz:44}),{after:40});
+  b+=para(run(T('Resumo de cada dia da viagem.'),{color:GR,sz:20}),{after:160});
+  const th=(t,jc)=>`<w:tc><w:tcPr><w:tcBorders><w:bottom w:val="single" w:sz="12" w:color="1F2328"/></w:tcBorders></w:tcPr>${cellP(run(T(t),{b:true,caps:true,sp:20,sz:14,color:'7A808A'}),{after:80,jc})}</w:tc>`;
+  const td=(r,jc)=>`<w:tc><w:tcPr><w:tcBorders><w:bottom w:val="single" w:sz="4" w:color="E7E3DC"/></w:tcBorders></w:tcPr>${cellP(r,{before:100,after:100,jc})}</w:tc>`;
+  const info=S.days.map((d,i)=>{const legs=d.route?.legs||[],ps=d.stops.map(id=>S.pois[id]),dp=ps.filter(p=>p.price);
+    return{d,i,ps,city:tr(cityShort(S.cities[d.city]||{})),dt:dayDateC(i),mv:legs.reduce((s,l)=>s+l.dur,0),n:ps.length,dp,lo:dp.reduce((s,p)=>s+p.price[0],0),hi:dp.reduce((s,p)=>s+p.price[1],0)}});
+  b+=`<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/><w:tblCellMar><w:left w:w="100" w:type="dxa"/><w:right w:w="100" w:type="dxa"/></w:tblCellMar></w:tblPr>
+    <w:tr>${th('')}${th('Data')}${th('Cidade')}${th('Paradas','center')}${th('Deslocamento')}${th('Ingressos','right')}</w:tr>
+    ${info.map(({i,city,dt,mv,n,dp,lo,hi})=>`<w:tr>${td(run(p2(i+1),{b:true,color:B,sz:20}))}${td(run(x(dt||'—'),{b:true,sz:20}))}${td(run(x(city),{sz:20}))}${td(run(String(n),{sz:20}),'center')}${td(run(n>1?fmtDur(mv):'—',{sz:20}))}${td(dp.length?run(rngP(lo,hi),{sz:20}):run(T('Grátis'),{b:true,color:'2E7D32',sz:20}),'right')}</w:tr>`).join('')}</w:tbl>`;
+  b+=para(run(T('Os preços são estimativas. Confira horários e valores antes de ir.'),{color:GR2,sz:16}),{before:100,after:200});
+  b+=para(run(T('02 · Dia a dia'),{b:true,caps:true,sp:40,sz:16,color:B}),{before:240,after:120,keep:true});
+  // dias
+  const tabs=`<w:tab w:val="left" w:pos="900"/><w:tab w:val="right" w:pos="${TW}"/>`;
+  info.forEach(({d,i,ps,city,dt,mv,n,dp,lo,hi})=>{
+    const sub=[city,`${n} ${n===1?'parada':'paradas'}`,...(n>1?[`deslocamento ${fmtDur(mv)}`]:[])].map(tr).join(' · ');
+    b+=para('',{before:120,after:0,keep:true});
+    b+=band(cellP(run(x(tr(`Dia ${p2(i+1)} de ${p2(nd)}`)),{b:true,caps:true,sp:40,sz:16,color:LT}),{after:40})
+      +cellP(run(x(dt||city),{f:SER,b:true,sz:38,color:W}),{after:40})+cellP(run(x(sub),{sz:19,color:W})),
+      cellP(run(dp.length?rngP(lo,hi):T('Grátis'),{f:SER,b:true,sz:34,color:LT}),{jc:'right'})+cellP(run(T('em ingressos'),{caps:true,sp:20,sz:13,color:W}),{jc:'right'}));
+    if(opt.mapa&&n&&opt.maps?.[i]&&/^data:image\/jpeg/.test(opt.maps[i]))b+=img(opt.maps[i],i);
+    if(!n){b+=para(run(T('Nenhum passeio neste dia ainda.'),{i:true,color:GR2}),{before:120});return}
+    timeline(d).rows.forEach(({p,i:s,leg,lun,from})=>{
+      if(lun)b+=para(run('🍽️  '+T('Pausa para o almoço'),{b:true,color:B,sz:18}),{ind:900,before:60,after:40});
+      if(leg)b+=para(run(x(`${LEGI[leg.mode]||'🚶'}  `+tr(unEsc(pdfLeg(leg)))),{color:GR2,sz:18}),{ind:900,before:60,after:40});
+      const price=p.paid===false?run(T('Grátis'),{b:true,color:'2E7D32',sz:21}):p.paid===true&&p.price?run(rngP(p.price[0],p.price[1]),{f:SER,b:true,sz:24}):p.paid===true?run(T('Pago'),{f:SER,b:true,sz:24}):run(T('Consultar'),{b:true,color:GR2,sz:20});
+      b+=para(run(hm(from),{b:true,color:B,sz:20})+tab+run(x(p.name),{b:true,sz:24,u:U})+tab+price,{tabs,before:120,after:20,keep:true});
+      const id=link(`https://www.google.com/maps/search/?api=1&query=${p.lat.toFixed(6)},${p.lon.toFixed(6)}`);
+      b+=para(run(x(`${emo(p.cat)} ${tr(CATS[p.cat]?.label||'Atração')} · `),{color:GR,sz:19})+`<w:hyperlink r:id="${id}">${run(T('Ver no mapa'),{b:true,color:B,sz:19})}</w:hyperlink>`,{ind:900,after:60,bdr:'EBE7E0'});
+    });
+  });
+  if(opt.notas){b+=para(run(T('Anotações'),{b:true,caps:true,sp:40,sz:16,color:B}),{brk:true,after:40});b+=para(run(T('Para não esquecer'),{f:SER,b:true,sz:44}),{after:200});for(let k=0;k<12;k++)b+=para(run(' '),{bdr:'D9DEE6',after:200})}
+  b+=para(run(T('Boa viagem!'),{f:SER,b:true,sz:30,color:B})+run('   '+T('Feito com Slow Jet'),{caps:true,sp:30,sz:15,color:'8A919C'}),{before:400,jc:'center'});
+  const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><w:body>${b}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="850" w:right="900" w:bottom="850" w:left="900" w:header="400" w:footer="400" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/><w:sz w:val="21"/><w:szCs w:val="21"/><w:color w:val="1F2328"/><w:lang w:val="${LOC()}"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="60" w:line="264" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style></w:styles>`;
+  return zipStore([
+    ['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="jpeg" ContentType="image/jpeg"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>'],
+    ['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+    ['word/_rels/document.xml.rels',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rSt" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>${rels.join('')}</Relationships>`],
+    ['word/document.xml',doc],
+    ['word/styles.xml',styles],
+    ...media.map(([nm,bytes])=>['word/media/'+nm,bytes])
+  ]);
+}
+async function makeDocx(opt,step){
+  const own=S.savedId&&getSaved().find(v=>v.id===S.savedId);
+  const name=`${tr('Roteiro')} - ${own?own.name:tripTitle()}`.replace(/[\\/:*?"<>|]+/g,'').slice(0,80)+'.docx';
+  let maps=[];if(opt.mapa){step&&step(tr('Desenhando os mapas…'));const pal=palOf(opt.cor);maps=await Promise.all(S.days.map(d=>dayMapImg(d,pal).catch(()=>'')))}
+  const u=URL.createObjectURL(docxBlob({...opt,maps})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(u),4000);
+  return name;
+}
+function openPdf(){
+  if(!S.days.length)return;
+  const cur0=pdfChoice(),isSw=PDFSW.includes(cur0),isCst=!PDFC[cur0]&&!isSw;
+  const sh=document.createElement('div');sh.className='sheet';
+  sh.innerHTML=`<div class="in pdfin" role="dialog" aria-modal="true" aria-labelledby="pdf-h"><header><div><h2 id="pdf-h">Gerar PDF do roteiro</h2><small>Um documento organizado para guardar, imprimir ou enviar</small></div><button type="button" class="btn sm line" data-pdf="x">Fechar</button></header>
+    <div class="pdfbody">
+      <p class="lbl">Escolha as cores do seu PDF</p>
+      <div class="pdfcols" role="radiogroup" aria-label="Escolha as cores do seu PDF">
+        ${Object.entries(PDFC).map(([k,c])=>`<label class="pdfc"><input type="radio" name="pdfcor" value="${k}" ${k===cur0?'checked':''}>
+          <span class="pv" style="--pa:${c.a};--pb:${c.b};--ps:${c.s}" aria-hidden="true"><i class="pvb"></i><i class="pvt"></i><i class="pvl"></i><i class="pvl s"></i><i class="pvd"><u></u><u></u><u></u></i></span>
+          <span class="pvn">${c.n}</span></label>`).join('')}
+      </div>
+      <p class="lbl sm">Ou escolha qualquer cor na cartela</p>
+      <div class="pdfsw" role="radiogroup" aria-label="Cartela de cores">
+        ${PDFSW.map(h=>`<label class="sw"><input type="radio" name="pdfcor" value="${h}" ${h===cur0?'checked':''} aria-label="${h}"><span style="background:${h}"></span></label>`).join('')}
+        <label class="sw cst"><input type="radio" name="pdfcor" value="${isCst?cur0:'#6d28d9'}" id="pdf-cst-r" ${isCst?'checked':''} aria-label="Outra cor"><span id="pdf-cst-v" style="${isCst?`background:${cur0}`:''}">${isCst?'':'+'}</span><input type="color" id="pdf-cst" value="${isCst?cur0:'#6d28d9'}" aria-label="Escolher outra cor"></label>
+      </div>
+      <label class="pdfopt"><input type="checkbox" id="pdf-map" checked><span>Incluir o mapa de cada dia</span></label>
+      <label class="pdfopt"><input type="checkbox" id="pdf-notes"><span>Incluir página para anotações</span></label>
+      <button type="button" class="btn blue big" data-pdf="go">Baixar PDF</button>
+      <p class="hint" id="pdf-st" role="status">O PDF é baixado direto no seu aparelho.</p>
+      <button type="button" class="btn line big" data-pdf="docx">Baixar para editar no Google Docs</button>
+      <p class="hint" id="pdf-msg" role="status">Baixa um arquivo do Word (.docx) com as mesmas cores, que abre no Google Docs.</p>
+    </div></div>`;
+  document.body.appendChild(sh);
+  const close=()=>{sh.remove();document.removeEventListener('keydown',esc1)};
+  const esc1=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',esc1);
+  const cst=$('#pdf-cst',sh),cstR=$('#pdf-cst-r',sh),cstV=$('#pdf-cst-v',sh);
+  cst.addEventListener('input',()=>{cstR.value=cst.value;cstR.checked=true;cstV.style.background=cst.value;cstV.textContent=''});
+  const pick=()=>{const cor=$('input[name=pdfcor]:checked',sh)?.value||'oceano';try{localStorage.setItem(PDFK,cor)}catch(x){}return cor};
+  sh.addEventListener('click',e=>{
+    if(e.target===sh||e.target.closest('[data-pdf="x"]'))return close();
+    const b=e.target.closest('[data-pdf="go"]');
+    if(b){
+      if(b.disabled)return;const st=$('#pdf-st',sh);
+      const opt={cor:pick(),mapa:$('#pdf-map',sh).checked,notas:$('#pdf-notes',sh).checked};
+      b.disabled=true;b.textContent=tr('Gerando PDF…');
+      makePdf(opt,t=>st.textContent=t).then(()=>close(),()=>{b.disabled=false;b.textContent=tr('Baixar PDF');st.textContent=tr('Não foi possível gerar o PDF. Confira a internet e tente de novo.')});
+    }
+    const bd=e.target.closest('[data-pdf="docx"]');
+    if(bd&&!bd.disabled){
+      const msg=$('#pdf-msg',sh),t0=bd.textContent;bd.disabled=true;
+      makeDocx({cor:pick(),mapa:$('#pdf-map',sh).checked,notas:$('#pdf-notes',sh).checked},t=>msg.textContent=t).then(nm=>{bd.disabled=false;
+      msg.innerHTML=`${esc(tr(`Pronto! O arquivo "${nm}" foi baixado.`))}<br>${esc(tr('Para editar: abra o Google Drive, envie o arquivo e toque em "Abrir com Documentos Google".'))} <a href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener">${esc(tr('Abrir o Google Drive'))}</a>`;
+      },()=>{bd.disabled=false;msg.textContent=tr('Não foi possível gerar o arquivo. Tente de novo.')});
+    }
+  });
+  $('[data-pdf="x"]',sh).focus();
+}
 // ---------- perto daqui ----------
 const nearCache={};
 async function overpassQuick(q){
@@ -2310,7 +2783,7 @@ document.addEventListener('click',async e=>{
   else if(a==='cgo'){picker=null;menuAt=null;nearSel=0;renderDay(di)}
   else if(a==='menu'){const key=di+'-'+s;menuAt=menuAt===key?null:key;renderDay(di,`#day [data-act="menu"][data-s="${s}"]`)}
   else if(a==='full'){document.body.classList.toggle('full');setTimeout(()=>tmap?.invalidateSize(),50);b.setAttribute('aria-pressed',document.body.classList.contains('full'))}
-  else if(a==='print')window.print();
+  else if(a==='print'||a==='pdf')openPdf();
   else if(a==='redo')go('#ajustes');
   else if(a==='clear'){
     if(!b.dataset.sure){b.dataset.sure='1';b.textContent='Toque de novo para apagar';setTimeout(()=>{b.textContent='Apagar';delete b.dataset.sure},4000);return}
