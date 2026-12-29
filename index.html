@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com 'sha256-VaAwUHXzvL+DXe8zj3eSAzqP978gtmzsxy8eiZOFlr8=' 'sha256-spAdIjo97FuZYKXHPfK2J9LXrinr/yKcnY4X/bo2cQk='; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.wikipedia.org https://*.wikimedia.org https://www.wikidata.org https://query.wikidata.org https://*.openstreetmap.org https://*.openstreetmap.de https://photon.komoot.io https://overpass-api.de https://overpass.private.coffee https://maps.mail.ru https://router.project-osrm.org https://api.transitous.org https://server.arcgisonline.com https://*.arcgisonline.com https://cdnjs.cloudflare.com https://jxhkekyhwtgrbpyfonzw.supabase.co wss://jxhkekyhwtgrbpyfonzw.supabase.co; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com 'sha256-VaAwUHXzvL+DXe8zj3eSAzqP978gtmzsxy8eiZOFlr8=' 'sha256-RtPFf0J2djmefCj70uriz+Z+KhQNFVlF1MBXmzaqlfY='; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.wikipedia.org https://*.wikimedia.org https://www.wikidata.org https://query.wikidata.org https://*.openstreetmap.org https://*.openstreetmap.de https://photon.komoot.io https://overpass-api.de https://overpass.private.coffee https://maps.mail.ru https://router.project-osrm.org https://api.transitous.org https://server.arcgisonline.com https://*.arcgisonline.com https://cdnjs.cloudflare.com https://jxhkekyhwtgrbpyfonzw.supabase.co wss://jxhkekyhwtgrbpyfonzw.supabase.co; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SLOWJET</title>
 <meta name="description" content="Escolha a cidade e o app monta o roteiro de cada dia, com mapa, caminho e lugares perto.">
@@ -352,6 +352,15 @@ input[aria-invalid=true]{border-color:#ff9b8f}
 .flnow b{font-size:24px}
 .flbest{margin:6px 0 0;font-size:14px;padding:6px 10px;border-radius:10px;background:rgba(59,130,246,.14)}
 .flbest b{color:var(--blue3)}
+.flnear,.flnone{margin:6px 0 10px;font-size:14px;color:var(--mute)}
+.flwait{color:var(--mute);font-size:15px}
+.flopts{list-style:none;margin:10px 0 14px;padding:0;display:grid;gap:8px}
+.flopts li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px}
+.flod{display:grid;gap:2px;min-width:0}
+.flod span{font-size:13px;color:var(--mute)}
+.flop{display:flex;align-items:center;gap:10px;flex:none}
+.flop b{font-size:16px}
+@media (max-width:480px){.flopts li{flex-direction:column;align-items:flex-start}.flop{width:100%;justify-content:space-between}}
 .chart{position:relative;margin:10px 0 6px}
 .chart svg{width:100%;height:auto;display:block;overflow:visible}
 .chart .grid line{stroke:var(--line);stroke-width:1}
@@ -777,6 +786,11 @@ input:focus,select:focus,textarea:focus{border-color:rgba(127,140,160,.55);box-s
 .tnow b{font-size:20px}
 .tnow span{font-weight:700;font-size:13.5px;margin-top:2px}
 .tnow small{color:var(--mute);font-size:11.5px}
+.tnow .tnone{font-size:14px;color:var(--mute);font-weight:600}
+.tflat{color:var(--mute)}
+.tcard.tgood{border-color:var(--tt-gtx)}
+.talert{margin:8px 0 0;font-weight:700;color:var(--tt-gtx);font-size:14px}
+.tfirst{margin:8px 0 4px}
 .tdown{color:var(--tt-gtx)}.tup{color:var(--tt-otx)}
 .tspark{display:block;width:100%;height:44px;margin:10px 0 8px}
 .tchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
@@ -1191,6 +1205,7 @@ body:is([data-view=entrar],[data-view=privacidade],[data-view=termos],[data-view
     <h2>4. Serviços de terceiros</h2>
     <p>Para mostrar mapas, lugares, fotos e caminhos, o seu navegador busca informações diretamente em serviços abertos: OpenStreetMap (mapas, Nominatim, Overpass e OSRM), Esri (mapa reserva), Wikipédia e Wikidata, Transitous (transporte público), cdnjs (partes do código do app) e Google Fonts (as letras do app). Esses serviços recebem o seu endereço de internet (IP) e o que foi buscado, como o nome de uma cidade, e seguem as suas próprias políticas de privacidade.</p>
     <p>Quando houver conta, também usaremos um serviço de servidor e banco de dados (Supabase) e um serviço de envio de e-mails (como o Resend). Eles só tratam os dados para prestar esse serviço ao SLOWJET.</p>
+    <p>Para mostrar preços de passagens, o app envia ao nosso servidor só a rota e as datas que você buscou (sem o seu nome ou e-mail), e o servidor consulta o Travelpayouts, parceiro da Aviasales. Ao tocar em “Ver passagem”, você vai para o site do parceiro, que segue a própria política de privacidade; se você comprar por lá, o SLOWJET pode receber uma comissão, sem custo a mais para você.</p>
     <p>Nós <b>não vendemos</b> nem alugamos os seus dados.</p>
     <h2>5. Dados fora do Brasil</h2>
     <p>Alguns desses serviços ficam em outros países. Quando isso acontecer, a transferência segue as regras da LGPD (art. 33), com empresas que oferecem proteção adequada.</p>
@@ -1259,7 +1274,7 @@ body:is([data-view=entrar],[data-view=privacidade],[data-view=termos],[data-view
   <p class="hint" id="fl-trk-msg" role="status"></p>
   <div class="panel fpanel">
     <h2 id="t-fl">Rastrear voos</h2>
-    <p class="hint">Coloque um ou mais aeroportos de saída e de chegada. O app compara todas as combinações e mostra como os preços mudam.</p>
+    <p class="hint">Coloque um ou mais aeroportos de saída e de chegada. O app compara todas as combinações e mostra os preços mais baratos encontrados.</p>
     <form id="f-fl" novalidate>
       <div class="fgrid">
         <div class="fap">
@@ -1292,7 +1307,7 @@ body:is([data-view=entrar],[data-view=privacidade],[data-view=termos],[data-view
   </div>
   <div id="fl-res" hidden>
     <h2 class="flh">Preços encontrados</h2>
-    <p class="flsim">Prévia: os preços abaixo são de exemplo (simulados), só para mostrar como o gráfico vai ficar. Os preços de verdade chegam quando o app for ligado ao servidor.</p>
+    <p class="flsim">Os preços vêm de buscas que outros viajantes fizeram nos últimos dias e podem mudar na hora da compra. Em "Ver passagem" você vai para o site parceiro, onde confere o preço final.</p>
     <div class="flcards" id="fl-cards"></div>
   </div>
 </section>
@@ -1429,7 +1444,21 @@ const I18={
 'Menor':['Lowest','Mínimo'],'Maior':['Highest','Máximo'],'hoje':['today','hoy'],'Últimos 30 dias (exemplo)':['Last 30 days (sample)','Últimos 30 días (ejemplo)'],'(estimativa)':['(estimate)','(estimación)'],
 'Rastrear este voo':['Track this flight','Seguir este vuelo'],'Ver os preços em tabela':['See prices as a table','Ver los precios en tabla'],
 'O rastreio automático vai funcionar quando o app tiver um servidor. Por enquanto é só a prévia.':['Automatic tracking will work once the app has a server. For now this is just a preview.','El seguimiento automático funcionará cuando la app tenga un servidor. Por ahora es solo una vista previa.'],
-'Data':['Date','Fecha'],'Salvar nova senha':['Save new password','Guardar nueva contraseña'],'Crie uma nova senha':['Create a new password','Crea una nueva contraseña'],'Você está na sua conta':['You are signed in','Has iniciado sesión'],'Sair da conta':['Sign out','Cerrar sesión'],'Sua conta':['Your account','Tu cuenta'],'Abrindo o Google…':['Opening Google…','Abriendo Google…'],'Falta um passo: para usar a conta, aceite os Termos e a Política.':['One more step: to use your account, accept the Terms and the Policy.','Falta un paso: para usar la cuenta, acepta los Términos y la Política.'],'Aceitar e continuar':['Accept and continue','Aceptar y continuar'],'Marque que aceita os Termos de Uso e a Política de Privacidade.':['Check that you accept the Terms of Use and the Privacy Policy.','Marca que aceptas los Términos de Uso y la Política de Privacidad.'],'Tudo certo! Seus roteiros agora ficam salvos na nuvem.':['All set! Your trips are now saved to the cloud.','¡Todo listo! Tus itinerarios ahora se guardan en la nube.'],'Seus roteiros e seu perfil são salvos na nuvem automaticamente.':['Your trips and profile are saved to the cloud automatically.','Tus itinerarios y tu perfil se guardan en la nube automáticamente.'],'Seus roteiros ficam salvos neste aparelho. Com a conta, também ficam guardados na nuvem, e você os vê em qualquer celular.':['Your trips are saved on this device. With an account, they are also kept in the cloud, so you can see them on any phone.','Tus itinerarios se guardan en este dispositivo. Con una cuenta, también quedan en la nube y los ves en cualquier celular.'],'E-mail ou senha incorretos.':['Wrong email or password.','Correo o contraseña incorrectos.'],'Falta confirmar o seu e-mail. Abra a mensagem que enviamos e toque no link.':['You still need to confirm your email. Open the message we sent and tap the link.','Falta confirmar tu correo. Abre el mensaje que enviamos y toca el enlace.'],'Já existe uma conta com este e-mail. Toque em Entrar.':['An account with this email already exists. Tap Sign in.','Ya existe una cuenta con este correo. Toca Entrar.'],'Essa senha é fácil de adivinhar. Use pelo menos 8 caracteres, com letras e números.':['That password is easy to guess. Use at least 8 characters, with letters and numbers.','Esa contraseña es fácil de adivinar. Usa al menos 8 caracteres, con letras y números.'],'Muitas tentativas seguidas. Espere alguns minutos e tente de novo.':['Too many attempts. Wait a few minutes and try again.','Demasiados intentos. Espera unos minutos e inténtalo de nuevo.'],'Sem conexão com o servidor. Confira a internet e tente de novo.':['No connection to the server. Check your internet and try again.','Sin conexión con el servidor. Revisa tu internet e inténtalo de nuevo.'],'Não deu certo agora. Tente de novo em instantes.':['That did not work. Try again in a moment.','No funcionó. Inténtalo de nuevo en un momento.'],'Digite o seu e-mail acima para receber o link.':['Type your email above to get the link.','Escribe tu correo arriba para recibir el enlace.'],'O login com Google chega em breve. Por enquanto, use e-mail e senha.':['Google sign-in is coming soon. For now, use email and password.','El inicio con Google llega pronto. Por ahora, usa correo y contraseña.'],'Você saiu da conta. Seus roteiros continuam neste aparelho.':['You signed out. Your trips stay on this device.','Cerraste sesión. Tus itinerarios siguen en este dispositivo.'],'Nova senha salva. Você já está na sua conta.':['New password saved. You are signed in.','Nueva contraseña guardada. Ya iniciaste sesión.'],'Conta criada! Seus roteiros agora ficam salvos na nuvem.':['Account created! Your trips are now saved to the cloud.','¡Cuenta creada! Tus itinerarios ahora se guardan en la nube.'],'Pronto, você entrou! Seus roteiros estão sendo salvos na nuvem.':['Done, you are signed in! Your trips are being saved to the cloud.','¡Listo, entraste! Tus itinerarios se están guardando en la nube.'],
+'Data':['Date','Fecha'],
+'Buscando os preços…':['Looking up prices…','Buscando los precios…'],'Mais barato encontrado':['Cheapest found','Más barato encontrado'],'Preço encontrado':['Price found','Precio encontrado'],
+'Ver passagem':['See ticket','Ver pasaje'],'direto':['nonstop','directo'],'1 escala':['1 stop','1 escala'],'Preço por dia de ida':['Price by departure day','Precio por día de ida'],'Dia de ida':['Departure day','Día de ida'],'Menor preço':['Lowest price','Precio más bajo'],
+'Não achamos preço para o dia exato. Veja as datas mais baratas no mesmo mês:':['We found no price for that exact day. Here are the cheapest dates in the same month:','No encontramos precio para ese día exacto. Mira las fechas más baratas del mismo mes:'],
+'Ainda não temos preço para essas datas. Os preços vêm de buscas recentes de outros viajantes. Tente outras datas, ou rastreie o voo para o app conferir todo dia.':['We don\'t have a price for these dates yet. Prices come from other travelers\' recent searches. Try other dates, or track the flight so the app checks it every day.','Todavía no tenemos precio para esas fechas. Los precios vienen de búsquedas recientes de otros viajeros. Prueba otras fechas o sigue el vuelo para que la app lo revise cada día.'],
+'Não foi possível buscar os preços agora. Confira a internet e tente de novo.':['Couldn\'t look up prices right now. Check your connection and try again.','No se pudieron buscar los precios ahora. Revisa tu conexión e inténtalo de nuevo.'],
+'São muitas combinações de uma vez. Escolha menos aeroportos ou um período menor.':['That\'s too many combinations at once. Pick fewer airports or a shorter period.','Son demasiadas combinaciones a la vez. Elige menos aeropuertos o un período más corto.'],
+'Os preços vêm de buscas que outros viajantes fizeram nos últimos dias e podem mudar na hora da compra. Em "Ver passagem" você vai para o site parceiro, onde confere o preço final.':['Prices come from searches other travelers made in the last few days and may change when you buy. "See ticket" takes you to the partner site, where you check the final price.','Los precios vienen de búsquedas que otros viajeros hicieron en los últimos días y pueden cambiar al comprar. En "Ver pasaje" vas al sitio asociado, donde ves el precio final.'],
+'Coloque um ou mais aeroportos de saída e de chegada. O app compara todas as combinações e mostra os preços mais baratos encontrados.':['Add one or more departure and arrival airports. The app compares every combination and shows the cheapest prices found.','Agrega uno o más aeropuertos de salida y de llegada. La app compara todas las combinaciones y muestra los precios más baratos encontrados.'],
+'Sem preço ainda':['No price yet','Sin precio aún'],'= igual':['= same','= igual'],'desde o início':['since the start','desde el inicio'],
+'O histórico começa agora: o app confere o preço uma vez por dia.':['The history starts now: the app checks the price once a day.','El historial empieza ahora: la app revisa el precio una vez al día.'],
+'Entre na sua conta para o app conferir o preço todo dia.':['Sign in so the app can check the price every day.','Inicia sesión para que la app revise el precio cada día.'],
+'🎉 O preço baixou desde a última conferência!':['🎉 The price dropped since the last check!','🎉 ¡El precio bajó desde la última revisión!'],
+'O app confere o preço uma vez por dia e mostra aqui quando baixar. Os avisos por e-mail e no celular chegam em breve.':['The app checks the price once a day and shows here when it drops. Email and phone alerts are coming soon.','La app revisa el precio una vez al día y muestra aquí cuando baja. Los avisos por correo y en el celular llegan pronto.'],
+'Entre na sua conta para o app conferir o preço todo dia. Sem conta, o voo fica só neste aparelho.':['Sign in so the app can check the price every day. Without an account, the flight stays only on this device.','Inicia sesión para que la app revise el precio cada día. Sin cuenta, el vuelo queda solo en este dispositivo.'],'Salvar nova senha':['Save new password','Guardar nueva contraseña'],'Crie uma nova senha':['Create a new password','Crea una nueva contraseña'],'Você está na sua conta':['You are signed in','Has iniciado sesión'],'Sair da conta':['Sign out','Cerrar sesión'],'Sua conta':['Your account','Tu cuenta'],'Abrindo o Google…':['Opening Google…','Abriendo Google…'],'Falta um passo: para usar a conta, aceite os Termos e a Política.':['One more step: to use your account, accept the Terms and the Policy.','Falta un paso: para usar la cuenta, acepta los Términos y la Política.'],'Aceitar e continuar':['Accept and continue','Aceptar y continuar'],'Marque que aceita os Termos de Uso e a Política de Privacidade.':['Check that you accept the Terms of Use and the Privacy Policy.','Marca que aceptas los Términos de Uso y la Política de Privacidad.'],'Tudo certo! Seus roteiros agora ficam salvos na nuvem.':['All set! Your trips are now saved to the cloud.','¡Todo listo! Tus itinerarios ahora se guardan en la nube.'],'Seus roteiros e seu perfil são salvos na nuvem automaticamente.':['Your trips and profile are saved to the cloud automatically.','Tus itinerarios y tu perfil se guardan en la nube automáticamente.'],'Seus roteiros ficam salvos neste aparelho. Com a conta, também ficam guardados na nuvem, e você os vê em qualquer celular.':['Your trips are saved on this device. With an account, they are also kept in the cloud, so you can see them on any phone.','Tus itinerarios se guardan en este dispositivo. Con una cuenta, también quedan en la nube y los ves en cualquier celular.'],'E-mail ou senha incorretos.':['Wrong email or password.','Correo o contraseña incorrectos.'],'Falta confirmar o seu e-mail. Abra a mensagem que enviamos e toque no link.':['You still need to confirm your email. Open the message we sent and tap the link.','Falta confirmar tu correo. Abre el mensaje que enviamos y toca el enlace.'],'Já existe uma conta com este e-mail. Toque em Entrar.':['An account with this email already exists. Tap Sign in.','Ya existe una cuenta con este correo. Toca Entrar.'],'Essa senha é fácil de adivinhar. Use pelo menos 8 caracteres, com letras e números.':['That password is easy to guess. Use at least 8 characters, with letters and numbers.','Esa contraseña es fácil de adivinar. Usa al menos 8 caracteres, con letras y números.'],'Muitas tentativas seguidas. Espere alguns minutos e tente de novo.':['Too many attempts. Wait a few minutes and try again.','Demasiados intentos. Espera unos minutos e inténtalo de nuevo.'],'Sem conexão com o servidor. Confira a internet e tente de novo.':['No connection to the server. Check your internet and try again.','Sin conexión con el servidor. Revisa tu internet e inténtalo de nuevo.'],'Não deu certo agora. Tente de novo em instantes.':['That did not work. Try again in a moment.','No funcionó. Inténtalo de nuevo en un momento.'],'Digite o seu e-mail acima para receber o link.':['Type your email above to get the link.','Escribe tu correo arriba para recibir el enlace.'],'O login com Google chega em breve. Por enquanto, use e-mail e senha.':['Google sign-in is coming soon. For now, use email and password.','El inicio con Google llega pronto. Por ahora, usa correo y contraseña.'],'Você saiu da conta. Seus roteiros continuam neste aparelho.':['You signed out. Your trips stay on this device.','Cerraste sesión. Tus itinerarios siguen en este dispositivo.'],'Nova senha salva. Você já está na sua conta.':['New password saved. You are signed in.','Nueva contraseña guardada. Ya iniciaste sesión.'],'Conta criada! Seus roteiros agora ficam salvos na nuvem.':['Account created! Your trips are now saved to the cloud.','¡Cuenta creada! Tus itinerarios ahora se guardan en la nube.'],'Pronto, você entrou! Seus roteiros estão sendo salvos na nuvem.':['Done, you are signed in! Your trips are being saved to the cloud.','¡Listo, entraste! Tus itinerarios se están guardando en la nube.'],
 'Entre no SLOWJET':['Sign in to SLOWJET','Entra en SLOWJET'],'Crie sua conta':['Create your account','Crea tu cuenta'],'Salve seus roteiros na nuvem e receba avisos quando a passagem baixar.':['Save your itineraries in the cloud and get alerts when fares drop.','Guarda tus itinerarios en la nube y recibe avisos cuando baje el pasaje.'],
 'Entrar':['Sign in','Entrar'],'Criar conta':['Create account','Crear cuenta'],'Entrar ou criar conta':['Sign in or create account','Iniciar sesión o crear cuenta'],'Continuar com Google':['Continue with Google','Continuar con Google'],'ou com e-mail':['or with email','o con correo'],
 'E-mail':['Email','Correo'],'Senha':['Password','Contraseña'],'Pelo menos 8 caracteres':['At least 8 characters','Al menos 8 caracteres'],'Mostrar senha':['Show password','Mostrar contraseña'],'Esconder senha':['Hide password','Ocultar contraseña'],'Esqueci minha senha':['Forgot my password','Olvidé mi contraseña'],
@@ -1492,6 +1521,7 @@ const I18={
 };
 // frases com partes que mudam (números, nomes): [modelo, inglês, espanhol]
 const I18P=[
+[/^(\d+) escalas$/,'$1 stops','$1 escalas'],[/^🎉 Ficou abaixo de (R\$ .+)!$/,'🎉 It dropped below $1!','🎉 ¡Quedó por debajo de $1!'],
 [/^Se existir uma conta com (.+), enviamos um link para criar uma nova senha\.$/,'If there is an account for $1, we sent a link to create a new password.','Si existe una cuenta con $1, enviamos un enlace para crear una nueva contraseña.'],[/^Quase lá! Enviamos um link de confirmação para (.+)\. Abra o e-mail e toque no link para ativar a conta\.$/,'Almost there! We sent a confirmation link to $1. Open the email and tap the link to activate your account.','¡Casi listo! Enviamos un enlace de confirmación a $1. Abre el correo y toca el enlace para activar la cuenta.'],
 [/^Você aceitou os Termos e a Política em (.+) \(versão (.+)\)\.$/,'You accepted the Terms and the Policy on $1 (version $2).','Aceptaste los Términos y la Política el $1 (versión $2).'],[/^Cookies opcionais: aceitos em (.+)\.$/,'Optional cookies: accepted on $1.','Cookies opcionales: aceptadas el $1.'],[/^Cookies opcionais: recusados em (.+)\.$/,'Optional cookies: declined on $1.','Cookies opcionales: rechazadas el $1.'],[/^e a$/,'and the','y la'],
 [/^Você parou de rastrear (.+)\.$/,'You stopped tracking $1.','Dejaste de seguir $1.'],[/^Abaixo de (R\$ .+)$/,'Below $1','Debajo de $1'],[/^Avisar quando o preço cair$/,'Alert me when the price drops','Avisarme cuando baje el precio'],
@@ -3260,14 +3290,31 @@ $('#savebox').addEventListener('submit',e=>{
     u.addEventListener('mousedown',e=>e.preventDefault());
     u.addEventListener('click',e=>{const li=e.target.closest('li[data-j]');if(li)acPick(k,+li.dataset.j)});
   });
-  // preços de exemplo: sempre iguais para a mesma rota
-  function series(o,d){
-    let h=0;for(const ch of o+d)h=(h*31+ch.charCodeAt(0))>>>0;
-    const rnd=()=>((h=(h*1103515245+12345)>>>0)/4294967296);
-    const intl=!/^(GRU|CGH|VCP|GIG|SDU|BSB|CNF|SSA|REC|FOR|POA|CWB|FLN|NAT|MCZ|BEL|MAO|GYN|VIX|IGU)$/.test(o)||!/^(GRU|CGH|VCP|GIG|SDU|BSB|CNF|SSA|REC|FOR|POA|CWB|FLN|NAT|MCZ|BEL|MAO|GYN|VIX|IGU)$/.test(d);
-    let p=(intl?2600:420)+rnd()*(intl?2400:500);const out=[];
-    for(let k=29;k>=0;k--){p=Math.max(p*0.55,p*(1+(rnd()-.5)*.12));const dt=new Date(today);dt.setDate(dt.getDate()-k);out.push({d:dt,v:p*pax})}
-    return out;
+  // preços reais: o app pergunta à função "precos" do Supabase, que consulta o Travelpayouts com a chave guardada lá
+  const CIAS={LA:'LATAM',JJ:'LATAM',G3:'GOL',AD:'Azul',TP:'TAP',IB:'Iberia',UX:'Air Europa',AF:'Air France',KL:'KLM',LH:'Lufthansa',BA:'British Airways',AZ:'ITA Airways',AA:'American Airlines',UA:'United',DL:'Delta',CM:'Copa',AV:'Avianca',AR:'Aerolíneas Argentinas',H2:'Sky',JA:'JetSMART',EK:'Emirates',QR:'Qatar Airways',TK:'Turkish Airlines',ET:'Ethiopian',DT:'TAAG',LX:'Swiss',AT:'Royal Air Maroc',SA:'South African',AC:'Air Canada',AM:'Aeroméxico',FR:'Ryanair',U2:'easyJet',VY:'Vueling',OS:'Austrian',SN:'Brussels Airlines',EY:'Etihad',KE:'Korean Air',NH:'ANA',JL:'Japan Airlines',SQ:'Singapore Airlines',CX:'Cathay Pacific',MS:'EgyptAir'};
+  const cia=c=>CIAS[c]||c||'';
+  async function precos(q){
+    const r=await fetch(SB_URL+'/functions/v1/precos',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY},body:JSON.stringify(q)});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(j.erro||'erro '+r.status);
+    return j.voos||[];
+  }
+  const months=(a,b)=>{const out=[];let y=+a.slice(0,4),m=+a.slice(5,7);const y2=+b.slice(0,4),m2=+b.slice(5,7);while(y<y2||(y===y2&&m<=m2)){out.push(y+'-'+String(m).padStart(2,'0'));if(++m>12){m=1;y++}}return out};
+  const ndays=(a,b)=>Math.round((new Date(b.slice(0,10)+'T12:00')-new Date(a.slice(0,10)+'T12:00'))/864e5);
+  // busca uma rota e fica só com as ofertas que servem para as datas pedidas
+  async function route(o,d,Q){
+    let offers=[],near=false;
+    if(!Q.flex){
+      offers=await precos({o,d,ida:Q.go,volta:Q.back||undefined});
+      if(!offers.length){offers=await precos({o,d,ida:Q.go.slice(0,7),idaVolta:!!Q.back});if(Q.back)offers=offers.filter(v=>v.volta);near=offers.length>0}
+    }else{
+      const all=await Promise.all(months(Q.from,Q.to).map(m=>precos({o,d,ida:m,idaVolta:true})));
+      offers=all.flat().filter(v=>{const a=String(v.ida).slice(0,10);if(!v.volta||a<Q.from||a>Q.to)return false;const n=ndays(v.ida,v.volta);return n>=Q.min&&n<=Q.max});
+    }
+    offers=offers.filter(v=>v.preco>0&&String(v.ida).slice(0,10)>=iso(today)).sort((a,b)=>a.preco-b.preco);
+    const byDay={};offers.forEach(v=>{const k=String(v.ida).slice(0,10);if(!(k in byDay)||v.preco<byDay[k])byDay[k]=v.preco});
+    const s=Object.keys(byDay).sort().map(k=>({d:new Date(k+'T12:00'),v:byDay[k]*pax}));
+    return{o,d,offers,s,near,best:offers[0]||null};
   }
   const dlab=d=>d.toLocaleDateString(LOC(),{day:'numeric',month:'short'}).replace('.','');
   function chart(s,id){
@@ -3278,9 +3325,9 @@ $('#savebox').addEventListener('submit',e=>{
     const ticks=[0,.5,1].map(t=>lo+(hi-lo)*t);
     const dot=(i,c)=>`<circle cx="${x(i)}" cy="${y(s[i].v)}" r="6" fill="${c}" stroke="var(--card)" stroke-width="2"/>`;
     const lab=(i,t,up)=>{const tx=Math.min(Math.max(x(i),ml+62),W-mr-62);return`<text class="lbl" x="${tx}" y="${y(s[i].v)+(up?-12:22)}" text-anchor="middle">${t}</text>`};
-    return`<div class="chart" id="${id}"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Preço nos últimos 30 dias, de ${fmt(Math.min(...vs))} a ${fmt(Math.max(...vs))}">
+    return`<div class="chart" id="${id}"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Preço por dia de ida, de ${fmt(Math.min(...vs))} a ${fmt(Math.max(...vs))}">
       <g class="grid">${ticks.map(t=>`<line x1="${ml}" x2="${W-mr}" y1="${y(t)}" y2="${y(t)}"/><text class="ax" x="${ml-8}" y="${y(t)+4}" text-anchor="end">${fmt(t)}</text>`).join('')}</g>
-      <text class="ax" x="${ml}" y="${H-6}">${dlab(s[0].d)}</text><text class="ax" x="${W-mr}" y="${H-6}" text-anchor="end">hoje</text>
+      <text class="ax" x="${ml}" y="${H-6}">${dlab(s[0].d)}</text><text class="ax" x="${W-mr}" y="${H-6}" text-anchor="end">${dlab(s.at(-1).d)}</text>
       <polyline class="pl" points="${s.map((p,i)=>x(i)+','+y(p.v)).join(' ')}"/>
       ${dot(imax,'#d9480f')}${dot(imin,'#047857')}${lab(imax,'Maior '+fmt(s[imax].v),true)}${lab(imin,'Menor '+fmt(s[imin].v),false)}
       <line class="cross" y1="${mt}" y2="${H-mb}" visibility="hidden"/><circle class="cdot" r="5" fill="light-dark(#1d4ed8,#93b4ff)" stroke="var(--card)" stroke-width="2" visibility="hidden"/>
@@ -3296,7 +3343,7 @@ $('#savebox').addEventListener('submit',e=>{
     const hide=()=>{tip.hidden=true;cr.setAttribute('visibility','hidden');cd.setAttribute('visibility','hidden')};
     svg.querySelector('.hit').addEventListener('pointermove',show);svg.querySelector('.hit').addEventListener('pointerleave',hide);
   }
-  $('#f-fl').addEventListener('submit',e=>{
+  $('#f-fl').addEventListener('submit',async e=>{
     e.preventDefault();
     ['o','d'].forEach(k=>{if($('#fl-'+k).value.trim())add(k)});
     let ok=ferr('fl-o',L.o.length?'':'Adicione pelo menos um aeroporto de saída.');
@@ -3314,52 +3361,84 @@ $('#savebox').addEventListener('submit',e=>{
     if(!ok){$('#f-fl [aria-invalid=true]').focus();return}
     const combos=[];L.o.forEach(o=>L.d.forEach(d=>{if(o!==d)combos.push([o,d])}));
     const wd=d=>d.toLocaleDateString(LOC(),{weekday:'short',day:'numeric',month:'short'}).replace(/\./g,'');
-    // datas flexíveis: procura o dia e a duração mais baratos (preços de exemplo)
-    function best(o,d){
-      if(!flex)return null;
-      let h=0;for(const ch of d+o+from)h=(h*33+ch.charCodeAt(0))>>>0;
-      const f0=new Date(from+'T12:00'),n=Math.round((new Date(to+'T12:00')-f0)/864e5);let b=null;
-      for(let i=0;i<=n;i++)for(let du=dur.min;du<=dur.max;du++){
-        const wk=new Date(f0);wk.setDate(wk.getDate()+i);
-        const k=((h^(i*2654435761)^(du*40503))>>>0)%1000/1000,fac=.82+k*.22+([5,6].includes(wk.getDay())?.05:0);
-        if(!b||fac<b.fac)b={fac,go:wk,du};
-      }
-      b.back=new Date(b.go);b.back.setDate(b.back.getDate()+b.du);return b;
-    }
-    const data=combos.map(([o,d])=>{let s=series(o,d);const b=best(o,d);if(b)s=s.map(p=>({d:p.d,v:p.v*b.fac}));return{o,d,s,b}}).sort((a,b)=>a.s.at(-1).v-b.s.at(-1).v);
+    const wdi=s=>wd(new Date(String(s).slice(0,10)+'T12:00'));
+    const Q={flex,go,back,from,to,min:dur.min,max:dur.max};
+    const calls=combos.length*(flex?months(from,to).length:1);
+    if(!combos.length){$('#fl-res').hidden=false;$('#fl-cards').innerHTML='<p>Escolha aeroportos de saída e de chegada diferentes.</p>';return}
+    if(calls>16){ferr('fl-d','São muitas combinações de uma vez. Escolha menos aeroportos ou um período menor.');$('#fl-d').focus();return}
+    const btn=$('#f-fl button[type=submit]');btn.disabled=true;btn.classList.add('busy');
+    $('#fl-res').hidden=false;$('#fl-cards').innerHTML='<p class="flwait" role="status">Buscando os preços…</p>';
+    const res=await Promise.all(combos.map(([o,d])=>route(o,d,Q).catch(()=>({o,d,err:true,offers:[],s:[]}))));
+    btn.disabled=false;btn.classList.remove('busy');
+    const data=res.sort((a,b)=>(a.best?a.best.preco:1e12)-(b.best?b.best.preco:1e12));
     const pl=pax>1?` para ${pax} adultos`:'';
     const trip=flex?` · ida e volta, de ${dur.min} a ${dur.max} dias`:(back?' · ida e volta':' · só ida');
     const dd=s=>dlab(new Date(s+'T12:00'));
-    lastFl={data,label:(flex?`Datas flexíveis · ida e volta, de ${dur.min} a ${dur.max} dias`:`${dd(go)}${back?' – '+dd(back):''} · ${back?'ida e volta':'só ida'}`)+(pax>1?` · ${pax} adultos`:'')};
-    $('#fl-res').hidden=false;$('#fl-cards').innerHTML=data.map((r,k)=>{const vs=r.s.map(p=>p.v),now=vs.at(-1);return`<article class="flc">
-      <h3>${r.o} → ${r.d}</h3><p class="route">${esc(name(r.o))} para ${esc(name(r.d))}${trip}</p>
-      <p class="flnow">${flex?'Mais barato hoje':'Preço hoje'}${pl}: <b>${fmt(now)}</b></p>
-      ${r.b?`<p class="flbest"><b>Melhor data:</b> sai ${wd(r.b.go)} e volta ${wd(r.b.back)} (${r.b.du} dias)</p>`:''}
-      ${chart(r.s,'ch-'+k)}
-      <p class="flstats"><span><i style="background:#047857"></i>Menor: <b>${fmt(Math.min(...vs))}</b></span><span><i style="background:#d9480f"></i>Maior: <b>${fmt(Math.max(...vs))}</b></span><span>Últimos 30 dias (exemplo)</span></p>
-      <div class="acts3"><button type="button" class="savebtn" data-act="fl-track" data-k="${k}">Rastrear este voo</button></div><p class="trackmsg hint" role="status"></p>
-      <details class="fltab"><summary>Ver os preços em tabela</summary><table><tr><th>Dia</th><th>Preço</th></tr>${r.s.slice().reverse().map(p=>`<tr><td>${dlab(p.d)}</td><td>${fmt(p.v)}</td></tr>`).join('')}</table></details>
-    </article>`}).join('')||'<p>Escolha aeroportos de saída e de chegada diferentes.</p>';
-    data.forEach((r,k)=>hover($('#ch-'+k),r.s));
+    const stops=n=>n===0?'direto':n===1?'1 escala':n+' escalas';
+    lastFl={data,q:Q,pax,label:(flex?`Datas flexíveis · ida e volta, de ${dur.min} a ${dur.max} dias`:`${dd(go)}${back?' – '+dd(back):''} · ${back?'ida e volta':'só ida'}`)+(pax>1?` · ${pax} adultos`:'')};
+    $('#fl-cards').innerHTML=data.map((r,k)=>{
+      const head=`<h3>${r.o} → ${r.d}</h3><p class="route">${esc(name(r.o))} para ${esc(name(r.d))}${trip}</p>`;
+      const trackBtn=`<div class="acts3"><button type="button" class="savebtn" data-act="fl-track" data-k="${k}">Rastrear este voo</button></div><p class="trackmsg hint" role="status"></p>`;
+      if(r.err)return`<article class="flc">${head}<p class="flnone">Não foi possível buscar os preços agora. Confira a internet e tente de novo.</p></article>`;
+      if(!r.best)return`<article class="flc">${head}<p class="flnone">Ainda não temos preço para essas datas. Os preços vêm de buscas recentes de outros viajantes. Tente outras datas, ou rastreie o voo para o app conferir todo dia.</p>${trackBtn}</article>`;
+      const seen=new Set(),vs=r.s.map(p=>p.v),top=r.offers.filter(v=>{const k=String(v.ida).slice(0,10)+String(v.volta||'').slice(0,10)+v.cia+v.escalas;if(seen.has(k))return false;seen.add(k);return true}).slice(0,5);
+      return`<article class="flc">${head}
+      ${r.near?'<p class="flnear">Não achamos preço para o dia exato. Veja as datas mais baratas no mesmo mês:</p>':''}
+      <p class="flnow">${flex||r.near?'Mais barato encontrado':'Preço encontrado'}${pl}: <b>${fmt(r.best.preco*pax)}</b></p>
+      <ul class="flopts">${top.map(v=>`<li><div class="flod"><b>${wdi(v.ida)}${v.volta?' → '+wdi(v.volta):''}</b><span>${esc(cia(v.cia))}${v.cia?' · ':''}<span>${stops(v.escalas)}</span>${v.volta?` · <span>${ndays(v.ida,v.volta)} dias</span>`:''}</span></div><div class="flop"><b>${fmt(v.preco*pax)}</b>${v.link?`<a class="btn sm line" href="${esc(v.link)}" target="_blank" rel="noopener sponsored">Ver passagem</a>`:''}</div></li>`).join('')}</ul>
+      ${r.s.length>1?chart(r.s,'ch-'+k):''}
+      ${r.s.length>1?`<p class="flstats"><span><i style="background:#047857"></i>Menor: <b>${fmt(Math.min(...vs))}</b></span><span><i style="background:#d9480f"></i>Maior: <b>${fmt(Math.max(...vs))}</b></span><span>Preço por dia de ida</span></p>`:''}
+      ${trackBtn}
+      ${r.s.length>1?`<details class="fltab"><summary>Ver os preços em tabela</summary><table><tr><th>Dia de ida</th><th>Menor preço</th></tr>${r.s.map(p=>`<tr><td>${dlab(p.d)}</td><td>${fmt(p.v)}</td></tr>`).join('')}</table></details>`:''}
+    </article>`}).join('');
+    data.forEach((r,k)=>{const el=$('#ch-'+k);if(el)hover(el,r.s)});
     markCards();
-    $('#fl-res').hidden=false;$('#fl-res').scrollIntoView({behavior:'smooth',block:'start'});
+    $('#fl-res').scrollIntoView({behavior:'smooth',block:'start'});
   });
-  // ---------- avisos de preço (prévia: fica guardado no aparelho; o envio de verdade vem com o servidor) ----------
+  // ---------- voos rastreados: ficam no aparelho e, com conta, na nuvem; o Supabase confere o preço todo dia ----------
   let lastFl=null;
   const TKEY='mr-rastreios',MKEY='mr-avisomail';
   const getTr=()=>{try{return JSON.parse(localStorage.getItem(TKEY))||[]}catch(e){return[]}};
   const setTr=l=>{try{localStorage.setItem(TKEY,JSON.stringify(l))}catch(e){}};
   const trKey=(o,d,label)=>o+'|'+d+'|'+label;
+  const trOn=()=>typeof sb!=='undefined'&&sb&&typeof me!=='undefined'&&me&&aceiteOk;
+  async function trPush(t){if(!trOn()||!t.q)return;
+    const {error}=await sb.from('rastreios').upsert({dona:me.id,chave:t.id,origem:t.o,destino:t.d,descricao:t.label,alvo:t.target||null,avisar_email:!!t.email,email:t.email||null,
+      dados:{q:t.q,pax:t.pax||1,push:!!t.push,created:t.created,hist0:t.hist0||[]}},{onConflict:'dona,chave'});
+    if(error)console.warn('nuvem: rastreio',error.message)}
+  async function trDel(t){if(!trOn())return;const {error}=await sb.from('rastreios').delete().eq('chave',t.id);if(error)console.warn('nuvem: parar rastreio',error.message)}
+  // depois de entrar: traz os voos rastreados e o histórico de preços da nuvem, e envia os que só existem aqui
+  window.trCloudPull=async function(){
+    if(!trOn())return;
+    const r=await sb.from('rastreios').select('chave,origem,destino,descricao,alvo,email,dados,precos(dia,valor)');
+    if(r.error){console.warn('nuvem: rastreios',r.error.message);return}
+    const m=new Map(getTr().map(t=>[t.id,t])),have=new Set();
+    for(const x of r.data||[]){
+      const dd=x.dados||{},pax=dd.pax||1,pr=(x.precos||[]).slice().sort((a,b)=>a.dia<b.dia?-1:1);have.add(x.chave);
+      const t=m.get(x.chave)||{id:x.chave,o:x.origem,d:x.destino,label:x.descricao||'',email:x.email||'',push:!!dd.push,target:+x.alvo||0,created:dd.created||Date.now(),q:dd.q||null,pax,hist0:dd.hist0||[]};
+      const h0=(t.hist0||[]).filter(p=>!pr.some(q=>q.dia===p[0]));
+      const all=[...h0,...pr.map(p=>[p.dia,Math.round(p.valor*pax)])].sort((a,b)=>a[0]<b[0]?-1:1);
+      if(all.length){t.hist=all.map(p=>p[1]);t.days=all.map(p=>p[0])}
+      m.set(t.id,t);
+    }
+    setTr([...m.values()]);renderTr();markCards();
+    getTr().filter(t=>!have.has(t.id)).forEach(trPush);
+  };
   const spark=(vs,col)=>{const w=300,h=44,mn=Math.min(...vs),mx=Math.max(...vs),r=mx-mn||1;
     const pts=vs.map((v,i)=>[(i/(vs.length-1)*w),(h-4-(v-mn)/r*(h-8))]);
     const line=pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
     return`<svg class="tspark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,${h} ${line} ${w},${h}" fill="${col}" fill-opacity=".12"/><polyline points="${line}" fill="none" stroke="${col}" stroke-width="2.2" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/></svg>`};
   function renderTr(){
     const l=getTr(),box=$('#fl-trk');if(!box)return;box.hidden=!l.length;
-    $('#fl-trk-l').innerHTML=l.map(t=>{const vs=t.hist,now=vs.at(-1),wk=vs.at(-8)??vs[0],dif=now-wk,pc=Math.max(1,Math.round(Math.abs(dif)/wk*100)),down=dif<0;
-      return`<li class="tcard"><div class="thd"><div class="tinfo"><h3>${t.o} → ${t.d}</h3><p>${esc(name(t.o))} para ${esc(name(t.d))}</p><p>${esc(t.label)}</p></div>
-        <div class="tnow"><b>${fmt(now)}</b><span class="${down?'tdown':'tup'}">${down?'↓':'↑'} ${pc}%</span><small>em 7 dias</small></div></div>
-        ${spark(vs,down?'#14895a':'#e2531c')}
+    $('#fl-trk-l').innerHTML=l.map(t=>{const vs=(t.hist||[]).filter(v=>v>0),now=vs.at(-1),n=vs.length;
+      let trend='';
+      if(n>1){const wk=vs.at(-8)??vs[0],dif=now-wk,pc=Math.max(1,Math.round(Math.abs(dif)/wk*100)),down=dif<0;
+        trend=dif===0?'<span class="tflat">= igual</span>':`<span class="${down?'tdown':'tup'}">${down?'↓':'↑'} ${pc}%</span><small>${n>=8?'em 7 dias':'desde o início'}</small>`}
+      const drop=n>1&&now<vs.at(-2),hit=t.target&&now&&now<=t.target;
+      return`<li class="tcard${drop||hit?' tgood':''}"><div class="thd"><div class="tinfo"><h3>${t.o} → ${t.d}</h3><p>${esc(name(t.o))} para ${esc(name(t.d))}</p><p>${esc(t.label)}</p></div>
+        <div class="tnow">${now?`<b>${fmt(now)}</b>`:'<b class="tnone">Sem preço ainda</b>'}${trend}</div></div>
+        ${hit?`<p class="talert">🎉 Ficou abaixo de ${fmt(t.target)}!</p>`:drop?'<p class="talert">🎉 O preço baixou desde a última conferência!</p>':''}
+        ${n>1?spark(vs,now<=vs[0]?'#14895a':'#e2531c'):`<p class="hint tfirst">${trOn()?'O histórico começa agora: o app confere o preço uma vez por dia.':'Entre na sua conta para o app conferir o preço todo dia.'}</p>`}
         <p class="tchips">${t.email?`<span>✉️ ${esc(t.email)}</span>`:''}${t.push?'<span>🔔 Notificação no celular</span>':''}<span>🎯 ${t.target?`Abaixo de ${fmt(t.target)}`:'Sempre que cair'}</span></p>
         <div class="tacts"><button type="button" class="btn line sm" data-act="tr-edit" data-id="${t.id}">Editar aviso</button><button type="button" class="btn line sm tstop" data-act="tr-stop" data-id="${t.id}">Parar de rastrear</button></div></li>`}).join('');
   }
@@ -3372,9 +3451,9 @@ $('#savebox').addEventListener('submit',e=>{
     const close=()=>{sh.remove();document.removeEventListener('keydown',k1)};const k1=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',k1);
     sh.addEventListener('click',e=>{if(e.target===sh||e.target.closest('[data-x]'))close()});return{sh,close}}
   function openAlert(t,done){
-    const now=t.hist.at(-1);let mail=t.email;if(!t.id){try{mail=localStorage.getItem(MKEY)||''}catch(e){mail=''}}
+    const now=(t.hist||[]).at(-1)||0;let mail=t.email;if(!t.id){try{mail=localStorage.getItem(MKEY)||''}catch(e){mail=''}}
     const tg=t.target||Math.max(50,Math.round(now*.9/50)*50),emOn=t.id?!!t.email:true;
-    const{sh,close}=sheetOf(`<div class="in pdfin" role="dialog" aria-modal="true" aria-labelledby="al-h"><header><div><h2 id="al-h">Avisar quando o preço cair</h2><small>${t.o} → ${t.d} · hoje ${fmt(now)}</small></div><button type="button" class="btn sm line" data-x>Fechar</button></header>
+    const{sh,close}=sheetOf(`<div class="in pdfin" role="dialog" aria-modal="true" aria-labelledby="al-h"><header><div><h2 id="al-h">Avisar quando o preço cair</h2><small>${t.o} → ${t.d}${now?` · hoje ${fmt(now)}`:``}</small></div><button type="button" class="btn sm line" data-x>Fechar</button></header>
       <form class="pdfbody alform" novalidate>
         <p class="lbl">Como quer ser avisado?</p>
         <label class="alopt"><input type="checkbox" id="al-em" ${emOn?'checked':''}><span class="alic" aria-hidden="true">✉️</span><span class="altx"><b>Por e-mail</b><small>Chega um e-mail quando o preço baixar</small></span><i class="alck" aria-hidden="true"></i></label>
@@ -3385,7 +3464,7 @@ $('#savebox').addEventListener('submit',e=>{
         <div class="alseg" role="radiogroup" aria-label="Quando avisar?"><label><input type="radio" name="al-when" value="any" ${t.target?'':'checked'}><span>Sempre que cair</span></label><label><input type="radio" name="al-when" value="below" ${t.target?'checked':''}><span>Abaixo de um valor</span></label></div>
         <div class="field altg" ${t.target?'':'hidden'}><label for="al-tg">Avisar quando ficar abaixo de</label><div class="almoney"><span aria-hidden="true">R$</span><input type="number" id="al-tg" min="1" step="10" inputmode="numeric" value="${tg}" aria-describedby="al-tg-e"></div><p class="ferr" id="al-tg-e"></p></div>
         <button type="submit" class="btn blue big">${t.id?'Salvar aviso':'Começar a rastrear'}</button>
-        <p class="hint">Prévia: o aviso fica guardado, mas os e-mails e as notificações de verdade só começam quando o app tiver servidor.</p>
+        <p class="hint">${trOn()?`O app confere o preço uma vez por dia e mostra aqui quando baixar. Os avisos por e-mail e no celular chegam em breve.`:`Entre na sua conta para o app conferir o preço todo dia. Sem conta, o voo fica só neste aparelho.`}</p>
       </form></div>`);
     const f=$('form',sh),em=$('#al-em',sh),push=$('#al-push',sh);
     const sync=()=>{$('.alemail',sh).hidden=!em.checked;$('.altg',sh).hidden=$('input[name=al-when]:checked',sh).value!=='below'};
@@ -3398,9 +3477,9 @@ $('#savebox').addEventListener('submit',e=>{
       if(below)ok=err('al-tg-e',v>0?'':'Digite um valor maior que zero.')&&ok;else err('al-tg-e','');
       if(!ok){($('[aria-invalid=true]',sh)||em).focus();return}
       if(em.checked){try{localStorage.setItem(MKEY,m)}catch(x){}}
-      const it={id:t.id||Date.now().toString(36),o:t.o,d:t.d,label:t.label,hist:t.hist,email:em.checked?m:'',push:push.checked,target:below?v:0,created:t.created||Date.now()};
+      const it={...t,id:t.id||Date.now().toString(36),hist:t.hist||[],email:em.checked?m:'',push:push.checked,target:below?v:0,created:t.created||Date.now()};
       const l=getTr().filter(x=>x.id!==it.id&&trKey(x.o,x.d,x.label)!==trKey(it.o,it.d,it.label));l.unshift(it);setTr(l);
-      close();renderTr();markCards();done&&done(it);
+      close();renderTr();markCards();trPush(it);done&&done(it);
     });
     $('#al-em',sh).focus();
   }
@@ -3425,7 +3504,7 @@ $('#savebox').addEventListener('submit',e=>{
     const b=e.target.closest('button[data-id]');if(!b)return;const t=getTr().find(x=>x.id===b.dataset.id);if(!t)return;
     if(b.dataset.act==='tr-edit')openAlert(t);
     else if(b.dataset.act==='tr-mail')openMail(t);
-    else if(b.dataset.act==='tr-stop'){setTr(getTr().filter(x=>x.id!==t.id));renderTr();markCards();$('#fl-trk-msg').textContent=tr(`Você parou de rastrear ${t.o} → ${t.d}.`)}
+    else if(b.dataset.act==='tr-stop'){setTr(getTr().filter(x=>x.id!==t.id));trDel(t);renderTr();markCards();$('#fl-trk-msg').textContent=tr(`Você parou de rastrear ${t.o} → ${t.d}.`)}
   });
   renderTr();
   $('#view-flights').addEventListener('click',e=>{
@@ -3437,7 +3516,8 @@ $('#savebox').addEventListener('submit',e=>{
       $('#fl-dmin').textContent=dur.min+(dur.min>1?' dias':' dia');$('#fl-dmax').textContent=dur.max+(dur.max>1?' dias':' dia')}
     else if(a==='fl-track'&&lastFl){const r=lastFl.data[+b.dataset.k];if(!r)return;const m=b.closest('.flc').querySelector('.trackmsg');
       const old=getTr().find(x=>trKey(x.o,x.d,x.label)===trKey(r.o,r.d,lastFl.label));
-      openAlert(old||{o:r.o,d:r.d,label:lastFl.label,hist:r.s.map(p=>Math.round(p.v))},()=>{m.textContent=tr('Pronto! Este voo aparece em "Voos rastreados", no alto da página.')})}
+      const p0=r.best?Math.round(r.best.preco*lastFl.pax):0;
+      openAlert(old||{o:r.o,d:r.d,label:lastFl.label,q:lastFl.q,pax:lastFl.pax,hist:p0?[p0]:[],days:p0?[iso(today)]:[],hist0:p0?[[iso(today),p0]]:[]},()=>{m.textContent=tr('Pronto! Este voo aparece em "Voos rastreados", no alto da página.')})}
   });
 }
 
@@ -3528,6 +3608,7 @@ async function cloudAfterLogin(){
   if(!p.error&&p.data&&p.data.dados&&!Object.keys(loc).length){putProfRaw(p.data.dados);if(typeof paintProfile==='function')paintProfile()}
   else if(!Object.keys(loc).length&&me.user_metadata&&me.user_metadata.nome){putProfRaw({name:me.user_metadata.nome})}
   cloudPush();cloudProf();
+  if(window.trCloudPull)trCloudPull();
 }
 if(sb){
   sb.auth.onAuthStateChange((ev,session)=>{
