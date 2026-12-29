@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com 'sha256-VaAwUHXzvL+DXe8zj3eSAzqP978gtmzsxy8eiZOFlr8=' 'sha256-hAMePNbORk78vpaN7/GIpkjStTbAoiCB98xHE0EVFUg='; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.wikipedia.org https://*.wikimedia.org https://www.wikidata.org https://query.wikidata.org https://*.openstreetmap.org https://*.openstreetmap.de https://photon.komoot.io https://overpass-api.de https://overpass.private.coffee https://maps.mail.ru https://router.project-osrm.org https://api.transitous.org https://server.arcgisonline.com https://*.arcgisonline.com https://cdnjs.cloudflare.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com 'sha256-VaAwUHXzvL+DXe8zj3eSAzqP978gtmzsxy8eiZOFlr8=' 'sha256-VBHBKjZcc6nWI8UqHwr8m3P0hg217Hl2MOPDAg837Oc='; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.wikipedia.org https://*.wikimedia.org https://www.wikidata.org https://query.wikidata.org https://*.openstreetmap.org https://*.openstreetmap.de https://photon.komoot.io https://overpass-api.de https://overpass.private.coffee https://maps.mail.ru https://router.project-osrm.org https://api.transitous.org https://server.arcgisonline.com https://*.arcgisonline.com https://cdnjs.cloudflare.com https://jxhkekyhwtgrbpyfonzw.supabase.co wss://jxhkekyhwtgrbpyfonzw.supabase.co; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SLOWJET</title>
 <meta name="description" content="Escolha a cidade e o app monta o roteiro de cada dia, com mapa, caminho e lugares perto.">
@@ -890,6 +890,15 @@ body:is([data-view=entrar],[data-view=privacidade],[data-view=termos],[data-view
 .ckbar a{color:var(--blue3);font-weight:600}
 .ckacts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .ckacts .btn{min-height:46px;font-weight:700}
+/* espaço entre Criar um roteiro e o cartão vazio */
+#hseg[hidden]+.trips{margin-top:18px}
+/* conta na nuvem */
+.lgmsg.err{color:var(--bad,#d64545)}
+.btn.busy{opacity:.6;pointer-events:none}
+#lg-on{text-align:center;display:grid;gap:10px}
+#lg-on[hidden]{display:none}
+.lgonhi{margin:0;font-weight:700;font-size:1.1rem}
+.lgonmail{margin:0;word-break:break-all;opacity:.85}
 </style>
 </head>
 <body>
@@ -965,7 +974,7 @@ body:is([data-view=entrar],[data-view=privacidade],[data-view=termos],[data-view
   <h2 class="hsec">Configurações</h2>
   <ul class="cfg">
     <li><a href="#perfil"><span class="ci"><svg viewBox="0 0 24 24" class="ico"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg></span>Editar perfil<span class="chev" aria-hidden="true">›</span></a></li>
-    <li><button type="button" data-act="login"><span class="ci"><svg viewBox="0 0 24 24" class="ico"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg></span>Entrar ou criar conta<span class="chev" aria-hidden="true">›</span></button></li>
+    <li><button type="button" data-act="login"><span class="ci"><svg viewBox="0 0 24 24" class="ico"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg></span><span id="c-login">Entrar ou criar conta</span><span class="chev" aria-hidden="true">›</span></button></li>
     <li><button type="button" data-act="my-trips"><span class="ci"><svg viewBox="0 0 24 24" class="ico"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span>Meus roteiros<span class="val" id="c-trips"></span><span class="chev" aria-hidden="true">›</span></button></li>
     <li><a href="#voos"><span class="ci"><svg viewBox="0 0 24 24" class="ico"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span>Rastrear voos<span class="chev" aria-hidden="true">›</span></a></li>
   </ul>
@@ -1126,10 +1135,10 @@ body:is([data-view=entrar],[data-view=privacidade],[data-view=termos],[data-view
     <button type="button" role="tab" id="lg-tab-up" aria-selected="false" data-act="lg-mode" data-m="up">Criar conta</button>
   </div>
   <form id="lg-f" class="card lgcard" novalidate>
-    <button type="button" class="btn line lggoogle" data-act="lg-google"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.7z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.6-4.9h-4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.4 14.4a7.2 7.2 0 0 1 0-4.7V6.6h-4a12 12 0 0 0 0 10.9l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.7 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.4 6.6l4 3.1C6.3 6.9 8.9 4.8 12 4.8z"/></svg><span>Continuar com Google</span></button>
-    <p class="lgor"><span>ou com e-mail</span></p>
+    <button type="button" class="btn line lggoogle lgnopw" data-act="lg-google"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.7z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.6-4.9h-4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.4 14.4a7.2 7.2 0 0 1 0-4.7V6.6h-4a12 12 0 0 0 0 10.9l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.7 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.4 6.6l4 3.1C6.3 6.9 8.9 4.8 12 4.8z"/></svg><span>Continuar com Google</span></button>
+    <p class="lgor lgnopw"><span>ou com e-mail</span></p>
     <div class="field lgup" hidden><label for="lg-name">Seu nome</label><input type="text" id="lg-name" maxlength="40" autocomplete="name" placeholder="Como quer ser chamado(a)" aria-describedby="lg-name-e"><p class="ferr" id="lg-name-e"></p></div>
-    <div class="field"><label for="lg-mail">E-mail</label><input type="email" id="lg-mail" autocomplete="email" inputmode="email" placeholder="voce@email.com" aria-describedby="lg-mail-e"><p class="ferr" id="lg-mail-e"></p></div>
+    <div class="field lgnopw"><label for="lg-mail">E-mail</label><input type="email" id="lg-mail" autocomplete="email" inputmode="email" placeholder="voce@email.com" aria-describedby="lg-mail-e"><p class="ferr" id="lg-mail-e"></p></div>
     <div class="field"><label for="lg-pw">Senha</label><div class="lgpw"><input type="password" id="lg-pw" autocomplete="current-password" placeholder="Pelo menos 8 caracteres" aria-describedby="lg-pw-e"><button type="button" class="lgeye" data-act="lg-eye" aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24" class="ico"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div><p class="ferr" id="lg-pw-e"></p></div>
     <p class="lgin lgforgot"><button type="button" class="lglink" data-act="lg-forgot">Esqueci minha senha</button></p>
     <div class="lgup" hidden>
@@ -1139,8 +1148,14 @@ body:is([data-view=entrar],[data-view=privacidade],[data-view=termos],[data-view
     </div>
     <button type="submit" class="btn blue big" id="lg-go">Entrar</button>
     <p class="hint lgmsg" id="lg-msg" role="status"></p>
-    <p class="hint lgnote">Prévia: as contas de verdade começam quando o app tiver servidor. Por enquanto, seus roteiros continuam salvos neste aparelho.</p>
+    <p class="hint lgnote lgnopw">Seus roteiros ficam salvos neste aparelho. Com a conta, também ficam guardados na nuvem, e você os vê em qualquer celular.</p>
   </form>
+  <div class="card lgcard" id="lg-on" hidden>
+    <p class="lgonhi">Você está na sua conta</p>
+    <p class="lgonmail" id="lg-on-mail"></p>
+    <p class="hint">Seus roteiros e seu perfil são salvos na nuvem automaticamente.</p>
+    <button type="button" class="btn line big" data-act="lg-out">Sair da conta</button>
+  </div>
   <p class="lglegal"><a href="#termos">Termos de Uso</a><span aria-hidden="true">·</span><a href="#privacidade">Política de Privacidade</a></p>
 </section>
 
@@ -1285,6 +1300,7 @@ body:is([data-view=entrar],[data-view=privacidade],[data-view=termos],[data-view
 </nav>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="vendor/supabase.js"></script>
 <script>
 {
 // ---------- idiomas (português, inglês e espanhol) ----------
@@ -1406,7 +1422,7 @@ const I18={
 'Menor':['Lowest','Mínimo'],'Maior':['Highest','Máximo'],'hoje':['today','hoy'],'Últimos 30 dias (exemplo)':['Last 30 days (sample)','Últimos 30 días (ejemplo)'],'(estimativa)':['(estimate)','(estimación)'],
 'Rastrear este voo':['Track this flight','Seguir este vuelo'],'Ver os preços em tabela':['See prices as a table','Ver los precios en tabla'],
 'O rastreio automático vai funcionar quando o app tiver um servidor. Por enquanto é só a prévia.':['Automatic tracking will work once the app has a server. For now this is just a preview.','El seguimiento automático funcionará cuando la app tenga un servidor. Por ahora es solo una vista previa.'],
-'Data':['Date','Fecha'],
+'Data':['Date','Fecha'],'Salvar nova senha':['Save new password','Guardar nueva contraseña'],'Crie uma nova senha':['Create a new password','Crea una nueva contraseña'],'Você está na sua conta':['You are signed in','Has iniciado sesión'],'Sair da conta':['Sign out','Cerrar sesión'],'Sua conta':['Your account','Tu cuenta'],'Seus roteiros e seu perfil são salvos na nuvem automaticamente.':['Your trips and profile are saved to the cloud automatically.','Tus itinerarios y tu perfil se guardan en la nube automáticamente.'],'Seus roteiros ficam salvos neste aparelho. Com a conta, também ficam guardados na nuvem, e você os vê em qualquer celular.':['Your trips are saved on this device. With an account, they are also kept in the cloud, so you can see them on any phone.','Tus itinerarios se guardan en este dispositivo. Con una cuenta, también quedan en la nube y los ves en cualquier celular.'],'E-mail ou senha incorretos.':['Wrong email or password.','Correo o contraseña incorrectos.'],'Falta confirmar o seu e-mail. Abra a mensagem que enviamos e toque no link.':['You still need to confirm your email. Open the message we sent and tap the link.','Falta confirmar tu correo. Abre el mensaje que enviamos y toca el enlace.'],'Já existe uma conta com este e-mail. Toque em Entrar.':['An account with this email already exists. Tap Sign in.','Ya existe una cuenta con este correo. Toca Entrar.'],'Essa senha é fácil de adivinhar. Use pelo menos 8 caracteres, com letras e números.':['That password is easy to guess. Use at least 8 characters, with letters and numbers.','Esa contraseña es fácil de adivinar. Usa al menos 8 caracteres, con letras y números.'],'Muitas tentativas seguidas. Espere alguns minutos e tente de novo.':['Too many attempts. Wait a few minutes and try again.','Demasiados intentos. Espera unos minutos e inténtalo de nuevo.'],'Sem conexão com o servidor. Confira a internet e tente de novo.':['No connection to the server. Check your internet and try again.','Sin conexión con el servidor. Revisa tu internet e inténtalo de nuevo.'],'Não deu certo agora. Tente de novo em instantes.':['That did not work. Try again in a moment.','No funcionó. Inténtalo de nuevo en un momento.'],'Digite o seu e-mail acima para receber o link.':['Type your email above to get the link.','Escribe tu correo arriba para recibir el enlace.'],'O login com Google chega em breve. Por enquanto, use e-mail e senha.':['Google sign-in is coming soon. For now, use email and password.','El inicio con Google llega pronto. Por ahora, usa correo y contraseña.'],'Você saiu da conta. Seus roteiros continuam neste aparelho.':['You signed out. Your trips stay on this device.','Cerraste sesión. Tus itinerarios siguen en este dispositivo.'],'Nova senha salva. Você já está na sua conta.':['New password saved. You are signed in.','Nueva contraseña guardada. Ya iniciaste sesión.'],'Conta criada! Seus roteiros agora ficam salvos na nuvem.':['Account created! Your trips are now saved to the cloud.','¡Cuenta creada! Tus itinerarios ahora se guardan en la nube.'],'Pronto, você entrou! Seus roteiros estão sendo salvos na nuvem.':['Done, you are signed in! Your trips are being saved to the cloud.','¡Listo, entraste! Tus itinerarios se están guardando en la nube.'],
 'Entre no SLOWJET':['Sign in to SLOWJET','Entra en SLOWJET'],'Crie sua conta':['Create your account','Crea tu cuenta'],'Salve seus roteiros na nuvem e receba avisos quando a passagem baixar.':['Save your itineraries in the cloud and get alerts when fares drop.','Guarda tus itinerarios en la nube y recibe avisos cuando baje el pasaje.'],
 'Entrar':['Sign in','Entrar'],'Criar conta':['Create account','Crear cuenta'],'Entrar ou criar conta':['Sign in or create account','Iniciar sesión o crear cuenta'],'Continuar com Google':['Continue with Google','Continuar con Google'],'ou com e-mail':['or with email','o con correo'],
 'E-mail':['Email','Correo'],'Senha':['Password','Contraseña'],'Pelo menos 8 caracteres':['At least 8 characters','Al menos 8 caracteres'],'Mostrar senha':['Show password','Mostrar contraseña'],'Esconder senha':['Hide password','Ocultar contraseña'],'Esqueci minha senha':['Forgot my password','Olvidé mi contraseña'],
@@ -1469,6 +1485,7 @@ const I18={
 };
 // frases com partes que mudam (números, nomes): [modelo, inglês, espanhol]
 const I18P=[
+[/^Se existir uma conta com (.+), enviamos um link para criar uma nova senha\.$/,'If there is an account for $1, we sent a link to create a new password.','Si existe una cuenta con $1, enviamos un enlace para crear una nueva contraseña.'],[/^Quase lá! Enviamos um link de confirmação para (.+)\. Abra o e-mail e toque no link para ativar a conta\.$/,'Almost there! We sent a confirmation link to $1. Open the email and tap the link to activate your account.','¡Casi listo! Enviamos un enlace de confirmación a $1. Abre el correo y toca el enlace para activar la cuenta.'],
 [/^Você aceitou os Termos e a Política em (.+) \(versão (.+)\)\.$/,'You accepted the Terms and the Policy on $1 (version $2).','Aceptaste los Términos y la Política el $1 (versión $2).'],[/^Cookies opcionais: aceitos em (.+)\.$/,'Optional cookies: accepted on $1.','Cookies opcionales: aceptadas el $1.'],[/^Cookies opcionais: recusados em (.+)\.$/,'Optional cookies: declined on $1.','Cookies opcionales: rechazadas el $1.'],[/^e a$/,'and the','y la'],
 [/^Você parou de rastrear (.+)\.$/,'You stopped tracking $1.','Dejaste de seguir $1.'],[/^Abaixo de (R\$ .+)$/,'Below $1','Debajo de $1'],[/^Avisar quando o preço cair$/,'Alert me when the price drops','Avisarme cuando baje el precio'],
 [/^Dia (\d+) de (\d+)$/,'Day $1 of $2','Día $1 de $2'],
@@ -1577,7 +1594,7 @@ const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY));return s&&s.set?s:null}catch(e){return null}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(S.savedId)cloudQueue()}
 let S=load()||structuredClone(DEF);
 if(!S.set.modes)S.set.modes=[S.set.mode||'foot'];
 
@@ -2166,7 +2183,8 @@ $('#trips').addEventListener('submit',e=>{
 // ---------- perfil, números do início e configurações ----------
 const PKEY='mr-perfil';
 function getProf(){try{return JSON.parse(localStorage.getItem(PKEY))||{}}catch(e){return{}}}
-function putProf(p){try{localStorage.setItem(PKEY,JSON.stringify(p));return true}catch(e){return false}}
+function putProfRaw(p){try{localStorage.setItem(PKEY,JSON.stringify(p));return true}catch(e){return false}}
+function putProf(p){const ok=putProfRaw(p);if(ok)cloudProf();return ok}
 const initials=n=>String(n||'').trim().split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'🙂';
 function paintAv(el,p){
   if(!el)return;
@@ -3042,7 +3060,7 @@ document.addEventListener('click',async e=>{
   else if(a==='t-cancel')renderHome();
   else if(a==='t-del-yes'){
     const t=homeList[k];if(!t)return;
-    if(t.id){putSaved(getSaved().filter(y=>y.id!==t.id));if(S.savedId===t.id){delete S.savedId;save()}}
+    if(t.id){putSaved(getSaved().filter(y=>y.id!==t.id));cloudDel([t.id]);if(S.savedId===t.id){delete S.savedId;save()}}
     if(t.cur){S.days=[];S.cities=[];S.pois={};S.cands={};delete S.savedId;save()}
     renderHome();
   }
@@ -3130,7 +3148,8 @@ document.addEventListener('submit',async e=>{
 // ---------- salvar ----------
 const SKEY='meu-roteiro-salvos-v1';
 function getSaved(){try{const a=JSON.parse(localStorage.getItem(SKEY));return Array.isArray(a)?a:[]}catch(e){return[]}}
-function putSaved(a){try{localStorage.setItem(SKEY,JSON.stringify(a));return true}catch(e){return false}}
+function rawPutSaved(a){try{localStorage.setItem(SKEY,JSON.stringify(a));return true}catch(e){return false}}
+function putSaved(a){const ok=rawPutSaved(a);if(ok)cloudQueue();return ok}
 function tripName(){
   const n=S.days.length;return `${tripTitle()} · ${n} ${n>1?'dias':'dia'}`;
 }
@@ -3434,10 +3453,10 @@ function paintPriv(){
 let lgMode='in';
 function lgSet(m){lgMode=m;
   $('#lg-tab-in').setAttribute('aria-selected',String(m==='in'));$('#lg-tab-up').setAttribute('aria-selected',String(m==='up'));
-  $$('#v-login .lgup').forEach(x=>x.hidden=m!=='up');$$('#v-login .lgin').forEach(x=>x.hidden=m!=='in');
-  $('#lg-go').textContent=tr(m==='up'?'Criar conta':'Entrar');$('#h-login').textContent=tr(m==='up'?'Crie sua conta':'Entre no SLOWJET');
-  $('#lg-pw').autocomplete=m==='up'?'new-password':'current-password';
-  $$('#lg-f .ferr').forEach(p=>p.textContent='');$$('#lg-f [aria-invalid]').forEach(i=>i.removeAttribute('aria-invalid'));$('#lg-msg').textContent='';
+  $$('#v-login .lgup').forEach(x=>x.hidden=m!=='up');$$('#v-login .lgin').forEach(x=>x.hidden=m!=='in');$$('#v-login .lgnopw').forEach(x=>x.hidden=m==='pw');
+  $('#lg-go').textContent=tr(m==='pw'?'Salvar nova senha':m==='up'?'Criar conta':'Entrar');$('#h-login').textContent=tr(m==='pw'?'Crie uma nova senha':m==='up'?'Crie sua conta':'Entre no SLOWJET');
+  $('#lg-pw').autocomplete=m==='in'?'current-password':'new-password';
+  $$('#lg-f .ferr').forEach(p=>p.textContent='');$$('#lg-f [aria-invalid]').forEach(i=>i.removeAttribute('aria-invalid'));$('#lg-msg').textContent='';$('#lg-msg').classList.remove('err');paintAcc();
 }
 function openLogin(){lgSet(lgMode)}
 function lgErr(id,msg){$('#'+id+'-e').textContent=msg?tr(msg):'';const i=$('#'+id);if(msg)i.setAttribute('aria-invalid','true');else i.removeAttribute('aria-invalid');return!msg}
@@ -3445,27 +3464,111 @@ function lgTermsOk(){return lgErr('lg-terms',$('#lg-terms').checked?'':'Para cri
 function lgAccept(via,mail){
   saveAce({tipo:'cadastro',via,email:mail||'',versao:TERMS_V,vigencia:TERMS_D,novidades:$('#lg-news').checked,idioma:LANG,em:new Date().toISOString()});paintPriv();
 }
-$('#v-login').addEventListener('click',e=>{
+// ---------- nuvem: conta e roteiros salvos no Supabase ----------
+const SB_URL='https://jxhkekyhwtgrbpyfonzw.supabase.co',SB_KEY='sb_publishable_PUKKFVS40oJiNVlmRhY6Xg_f6zKNnd6',PENDK='mr-aceite-pend';
+var sb=window.supabase&&window.supabase.createClient?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
+var me=null,syncT=null;
+const BACK=location.origin+location.pathname;
+function errPt(e){
+  const c=(e&&(e.code||''))+' '+(e&&e.message||'');
+  if(/invalid_credentials|Invalid login/i.test(c))return'E-mail ou senha incorretos.';
+  if(/email_not_confirmed|not confirmed/i.test(c))return'Falta confirmar o seu e-mail. Abra a mensagem que enviamos e toque no link.';
+  if(/user_already_exists|already registered/i.test(c))return'Já existe uma conta com este e-mail. Toque em Entrar.';
+  if(/weak_password|Password should/i.test(c))return'Essa senha é fácil de adivinhar. Use pelo menos 8 caracteres, com letras e números.';
+  if(/rate|429|security purposes/i.test(c)||(e&&e.status===429))return'Muitas tentativas seguidas. Espere alguns minutos e tente de novo.';
+  if(/fetch|network|Failed/i.test(c))return'Sem conexão com o servidor. Confira a internet e tente de novo.';
+  return'Não deu certo agora. Tente de novo em instantes.';
+}
+function lgBusy(on){const b=$('#lg-go');b.disabled=on;b.classList.toggle('busy',on)}
+function lgSay(msg,bad){const p=$('#lg-msg');p.textContent=msg?tr(msg):'';p.classList.toggle('err',!!bad)}
+function paintAcc(){
+  const on=!!me,l=$('#c-login');if(l)l.textContent=on?me.email:tr('Entrar ou criar conta');
+  $('#lg-on').hidden=!on;$('#lg-f').hidden=on;$('#v-login .lgseg').hidden=on||lgMode==='pw';
+  if(on){$('#lg-on-mail').textContent=me.email;$('#h-login').textContent=tr('Sua conta')}else $('#h-login').textContent=tr(lgMode==='pw'?'Crie uma nova senha':lgMode==='up'?'Crie sua conta':'Entre no SLOWJET');
+}
+// roteiros: envia os salvos (e o aberto) para a nuvem, um pouco depois da última mudança
+function cloudQueue(){if(!me||!sb)return;clearTimeout(syncT);syncT=setTimeout(cloudPush,1500)}
+async function cloudPush(){
+  if(!me||!sb)return;
+  const list=getSaved().map(x=>x.id===S.savedId?{...x,data:S}:x);
+  if(!list.length)return;
+  const {error}=await sb.from('roteiros').upsert(list.map(x=>({dona:me.id,chave:String(x.id),dados:x})),{onConflict:'dona,chave'});
+  if(error)console.warn('nuvem: roteiros',error.message);
+}
+async function cloudDel(ids){if(!me||!sb||!ids.length)return;const {error}=await sb.from('roteiros').delete().in('chave',ids.map(String));if(error)console.warn('nuvem: apagar',error.message)}
+async function cloudProf(){if(!me||!sb)return;const {error}=await sb.from('perfis').upsert({id:me.id,dados:getProf()});if(error)console.warn('nuvem: perfil',error.message)}
+// depois de entrar: grava o aceite pendente, traz o que está na nuvem e envia o que só existe aqui
+async function cloudAfterLogin(){
+  if(!me||!sb)return;
+  let pend=null;try{pend=JSON.parse(localStorage.getItem(PENDK))}catch(e){}
+  if(pend&&pend.email&&pend.email.toLowerCase()===String(me.email).toLowerCase()){
+    const {error}=await sb.from('aceites').insert({dona:me.id,versao:pend.versao,vigencia:pend.vigencia});
+    if(!error)try{localStorage.removeItem(PENDK)}catch(e){}
+  }
+  const r=await sb.from('roteiros').select('chave,dados');
+  if(!r.error){
+    const local=getSaved(),ids=new Set(local.map(x=>String(x.id)));
+    const add=(r.data||[]).map(x=>x.dados).filter(x=>x&&x.id!=null&&!ids.has(String(x.id)));
+    if(add.length){rawPutSaved([...local,...add]);renderHome()}
+  }
+  const p=await sb.from('perfis').select('dados').eq('id',me.id).maybeSingle();
+  const loc=getProf();
+  if(!p.error&&p.data&&p.data.dados&&!Object.keys(loc).length){putProfRaw(p.data.dados);if(typeof paintProfile==='function')paintProfile()}
+  else if(!Object.keys(loc).length&&me.user_metadata&&me.user_metadata.nome){putProfRaw({name:me.user_metadata.nome})}
+  cloudPush();cloudProf();
+}
+if(sb){
+  sb.auth.onAuthStateChange((ev,session)=>{
+    const u=session&&session.user||null,was=me;me=u;paintAcc();
+    if(ev==='PASSWORD_RECOVERY'){go('#entrar');lgSet('pw');return}
+    if(u&&(!was||was.id!==u.id))setTimeout(cloudAfterLogin,0);
+  });
+}
+$('#v-login').addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b)return;const a=b.dataset.act;
   if(a==='lg-mode')lgSet(b.dataset.m);
   else if(a==='lg-eye'){const i=$('#lg-pw'),on=i.type==='password';i.type=on?'text':'password';b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',tr(on?'Esconder senha':'Mostrar senha'));b.classList.toggle('on',on)}
-  else if(a==='lg-forgot')$('#lg-msg').textContent=tr('Prévia: quando o app tiver servidor, enviaremos um link para você criar uma nova senha.');
-  else if(a==='lg-google'){
-    if(lgMode==='up'){if(!lgTermsOk()){$('#lg-terms').focus();return}lgAccept('Google','');$('#lg-msg').textContent=tr('Seu aceite dos termos foi registrado. Prévia: o login com Google começa quando o app tiver servidor.')}
-    else $('#lg-msg').textContent=tr('Prévia: o login com Google começa quando o app tiver servidor.');
+  else if(a==='lg-forgot'){
+    const m=$('#lg-mail').value.trim();
+    if(!lgErr('lg-mail',/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)?'':'Digite o seu e-mail acima para receber o link.')){$('#lg-mail').focus();return}
+    if(!sb){lgSay('Sem conexão com o servidor. Confira a internet e tente de novo.',true);return}
+    const {error}=await sb.auth.resetPasswordForEmail(m,{redirectTo:BACK});
+    lgSay(error?errPt(error):`Se existir uma conta com ${m}, enviamos um link para criar uma nova senha.`,!!error);
   }
+  else if(a==='lg-google')lgSay('O login com Google chega em breve. Por enquanto, use e-mail e senha.');
+  else if(a==='lg-out'){if(sb)await sb.auth.signOut();me=null;paintAcc();lgSet('in');lgSay('Você saiu da conta. Seus roteiros continuam neste aparelho.')}
 });
-$('#lg-f').addEventListener('submit',e=>{e.preventDefault();
-  const up=lgMode==='up',m=$('#lg-mail').value.trim(),pw=$('#lg-pw').value;
+$('#lg-f').addEventListener('submit',async e=>{e.preventDefault();
+  const up=lgMode==='up',pwm=lgMode==='pw',m=$('#lg-mail').value.trim(),pw=$('#lg-pw').value;
   let ok=true;
   if(up)ok=lgErr('lg-name',$('#lg-name').value.trim()?'':'Digite seu nome.')&&ok;
-  ok=lgErr('lg-mail',/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)?'':'Digite um e-mail válido, como voce@email.com.')&&ok;
-  ok=lgErr('lg-pw',!pw?'Digite sua senha.':(up&&pw.length<8?'A senha precisa ter pelo menos 8 caracteres.':''))&&ok;
+  if(!pwm)ok=lgErr('lg-mail',/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)?'':'Digite um e-mail válido, como voce@email.com.')&&ok;
+  ok=lgErr('lg-pw',!pw?'Digite sua senha.':((up||pwm)&&pw.length<8?'A senha precisa ter pelo menos 8 caracteres.':''))&&ok;
   if(up)ok=lgTermsOk()&&ok;
   if(!ok){$('#lg-f [aria-invalid=true]').focus();return}
-  $('#lg-pw').value='';// a senha nunca é guardada
-  if(up){lgAccept('e-mail',m);$('#lg-msg').textContent=tr('Seu aceite dos termos foi registrado. Prévia: a conta de verdade será criada quando o app tiver servidor.')}
-  else $('#lg-msg').textContent=tr('Prévia: o login começa quando o app tiver servidor.');
+  if(!sb){lgSay('Sem conexão com o servidor. Confira a internet e tente de novo.',true);return}
+  lgBusy(true);lgSay('');
+  try{
+    if(pwm){
+      const {error}=await sb.auth.updateUser({password:pw});
+      $('#lg-pw').value='';
+      if(error)lgSay(errPt(error),true);else{lgSet('in');paintAcc();lgSay('Nova senha salva. Você já está na sua conta.')}
+    }else if(up){
+      const nome=$('#lg-name').value.trim();
+      try{localStorage.setItem(PENDK,JSON.stringify({email:m,versao:TERMS_V,vigencia:TERMS_D}))}catch(x){}
+      const {data,error}=await sb.auth.signUp({email:m,password:pw,options:{data:{nome,novidades:$('#lg-news').checked},emailRedirectTo:BACK}});
+      $('#lg-pw').value='';
+      if(error){lgSay(errPt(error),true);return}
+      lgAccept('e-mail',m);
+      if(!Object.keys(getProf()).length)putProfRaw({name:nome});
+      if(data.session)lgSay('Conta criada! Seus roteiros agora ficam salvos na nuvem.');
+      else lgSay(`Quase lá! Enviamos um link de confirmação para ${m}. Abra o e-mail e toque no link para ativar a conta.`);
+    }else{
+      const {error}=await sb.auth.signInWithPassword({email:m,password:pw});
+      $('#lg-pw').value='';
+      if(error)lgSay(errPt(error),true);else lgSay('Pronto, você entrou! Seus roteiros estão sendo salvos na nuvem.');
+    }
+  }finally{lgBusy(false)}
 });
 ckShow();
 document.addEventListener('click',e=>{if(e.target.closest('a[href="#termos"],a[href="#privacidade"]'))inApp++});
