@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com 'sha256-VaAwUHXzvL+DXe8zj3eSAzqP978gtmzsxy8eiZOFlr8=' 'sha256-RtPFf0J2djmefCj70uriz+Z+KhQNFVlF1MBXmzaqlfY='; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.wikipedia.org https://*.wikimedia.org https://www.wikidata.org https://query.wikidata.org https://*.openstreetmap.org https://*.openstreetmap.de https://photon.komoot.io https://overpass-api.de https://overpass.private.coffee https://maps.mail.ru https://router.project-osrm.org https://api.transitous.org https://server.arcgisonline.com https://*.arcgisonline.com https://cdnjs.cloudflare.com https://jxhkekyhwtgrbpyfonzw.supabase.co wss://jxhkekyhwtgrbpyfonzw.supabase.co; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com 'sha256-VaAwUHXzvL+DXe8zj3eSAzqP978gtmzsxy8eiZOFlr8=' 'sha256-ASNXYovEG9i6AxTEyYa1FX52NnmCpK8DXXWff+gTMUY='; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.wikipedia.org https://*.wikimedia.org https://www.wikidata.org https://query.wikidata.org https://*.openstreetmap.org https://*.openstreetmap.de https://photon.komoot.io https://overpass-api.de https://overpass.private.coffee https://maps.mail.ru https://router.project-osrm.org https://api.transitous.org https://server.arcgisonline.com https://*.arcgisonline.com https://cdnjs.cloudflare.com https://jxhkekyhwtgrbpyfonzw.supabase.co wss://jxhkekyhwtgrbpyfonzw.supabase.co; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SLOWJET</title>
 <meta name="description" content="Escolha a cidade e o app monta o roteiro de cada dia, com mapa, caminho e lugares perto.">
@@ -1521,7 +1521,7 @@ const I18={
 };
 // frases com partes que mudam (números, nomes): [modelo, inglês, espanhol]
 const I18P=[
-[/^(\d+) escalas$/,'$1 stops','$1 escalas'],[/^🎉 Ficou abaixo de (R\$ .+)!$/,'🎉 It dropped below $1!','🎉 ¡Quedó por debajo de $1!'],
+[/^(\d+) escalas$/,'$1 stops','$1 escalas'],[/^Não achamos viagens de (\d+) a (\d+) dias nesse período\. Veja as mais baratas com outras durações:$/,'We found no $1 to $2 day trips in this period. Here are the cheapest with other lengths:','No encontramos viajes de $1 a $2 días en ese período. Mira los más baratos con otras duraciones:'],[/^🎉 Ficou abaixo de (R\$ .+)!$/,'🎉 It dropped below $1!','🎉 ¡Quedó por debajo de $1!'],
 [/^Se existir uma conta com (.+), enviamos um link para criar uma nova senha\.$/,'If there is an account for $1, we sent a link to create a new password.','Si existe una cuenta con $1, enviamos un enlace para crear una nueva contraseña.'],[/^Quase lá! Enviamos um link de confirmação para (.+)\. Abra o e-mail e toque no link para ativar a conta\.$/,'Almost there! We sent a confirmation link to $1. Open the email and tap the link to activate your account.','¡Casi listo! Enviamos un enlace de confirmación a $1. Abre el correo y toca el enlace para activar la cuenta.'],
 [/^Você aceitou os Termos e a Política em (.+) \(versão (.+)\)\.$/,'You accepted the Terms and the Policy on $1 (version $2).','Aceptaste los Términos y la Política el $1 (versión $2).'],[/^Cookies opcionais: aceitos em (.+)\.$/,'Optional cookies: accepted on $1.','Cookies opcionales: aceptadas el $1.'],[/^Cookies opcionais: recusados em (.+)\.$/,'Optional cookies: declined on $1.','Cookies opcionales: rechazadas el $1.'],[/^e a$/,'and the','y la'],
 [/^Você parou de rastrear (.+)\.$/,'You stopped tracking $1.','Dejaste de seguir $1.'],[/^Abaixo de (R\$ .+)$/,'Below $1','Debajo de $1'],[/^Avisar quando o preço cair$/,'Alert me when the price drops','Avisarme cuando baje el precio'],
@@ -3309,7 +3309,9 @@ $('#savebox').addEventListener('submit',e=>{
       if(!offers.length){offers=await precos({o,d,ida:Q.go.slice(0,7),idaVolta:!!Q.back});if(Q.back)offers=offers.filter(v=>v.volta);near=offers.length>0}
     }else{
       const all=await Promise.all(months(Q.from,Q.to).map(m=>precos({o,d,ida:m,idaVolta:true})));
-      offers=all.flat().filter(v=>{const a=String(v.ida).slice(0,10);if(!v.volta||a<Q.from||a>Q.to)return false;const n=ndays(v.ida,v.volta);return n>=Q.min&&n<=Q.max});
+      const inP=all.flat().filter(v=>{const a=String(v.ida).slice(0,10);return v.volta&&a>=Q.from&&a<=Q.to});
+      offers=inP.filter(v=>{const n=ndays(v.ida,v.volta);return n>=Q.min&&n<=Q.max});
+      if(!offers.length&&inP.length){offers=inP;near='dur'}
     }
     offers=offers.filter(v=>v.preco>0&&String(v.ida).slice(0,10)>=iso(today)).sort((a,b)=>a.preco-b.preco);
     const byDay={};offers.forEach(v=>{const k=String(v.ida).slice(0,10);if(!(k in byDay)||v.preco<byDay[k])byDay[k]=v.preco});
@@ -3383,7 +3385,7 @@ $('#savebox').addEventListener('submit',e=>{
       if(!r.best)return`<article class="flc">${head}<p class="flnone">Ainda não temos preço para essas datas. Os preços vêm de buscas recentes de outros viajantes. Tente outras datas, ou rastreie o voo para o app conferir todo dia.</p>${trackBtn}</article>`;
       const seen=new Set(),vs=r.s.map(p=>p.v),top=r.offers.filter(v=>{const k=String(v.ida).slice(0,10)+String(v.volta||'').slice(0,10)+v.cia+v.escalas;if(seen.has(k))return false;seen.add(k);return true}).slice(0,5);
       return`<article class="flc">${head}
-      ${r.near?'<p class="flnear">Não achamos preço para o dia exato. Veja as datas mais baratas no mesmo mês:</p>':''}
+      ${r.near==='dur'?`<p class="flnear">Não achamos viagens de ${dur.min} a ${dur.max} dias nesse período. Veja as mais baratas com outras durações:</p>`:r.near?'<p class="flnear">Não achamos preço para o dia exato. Veja as datas mais baratas no mesmo mês:</p>':''}
       <p class="flnow">${flex||r.near?'Mais barato encontrado':'Preço encontrado'}${pl}: <b>${fmt(r.best.preco*pax)}</b></p>
       <ul class="flopts">${top.map(v=>`<li><div class="flod"><b>${wdi(v.ida)}${v.volta?' → '+wdi(v.volta):''}</b><span>${esc(cia(v.cia))}${v.cia?' · ':''}<span>${stops(v.escalas)}</span>${v.volta?` · <span>${ndays(v.ida,v.volta)} dias</span>`:''}</span></div><div class="flop"><b>${fmt(v.preco*pax)}</b>${v.link?`<a class="btn sm line" href="${esc(v.link)}" target="_blank" rel="noopener sponsored">Ver passagem</a>`:''}</div></li>`).join('')}</ul>
       ${r.s.length>1?chart(r.s,'ch-'+k):''}
